@@ -1,0 +1,48 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake
+          key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
+          restore-keys: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-
+
+      - name: Fetch dependencies and apply OpenAI's compatibility patches
+        run: |
+          lake exe cache get || true
+          scripts/apply-oai-patches.sh
+          lake exe cache get
+
+      - name: Build (time-boxed so that the cache is saved and a re-run resumes)
+        run: timeout 320m lake build Erdos824.Squarefree Erdos824.Theorem
+
+      - name: Save build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .lake
+          key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
+
+      - name: Check axioms
+        run: lake env lean Verification/SquarefreeAxioms.lean
