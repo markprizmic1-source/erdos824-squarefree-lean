@@ -2,6 +2,8 @@ name: palomar-preflight
 
 on:
   workflow_dispatch:
+  push:
+    branches: [palomar-v436]
 
 jobs:
   palomar-preflight:
