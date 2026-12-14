@@ -25,21 +25,29 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .lake
-          key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
-          restore-keys: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-
+          key: lake-v2-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
+          restore-keys: lake-v2-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-
 
       - name: Fetch Mathlib's build cache
-        run: lake exe cache get
+        id: deps
+        run: |
+          # a cache saved by a cancelled run can hold stale git lock files
+          find .lake -name '*.lock' -path '*/.git/*' -delete 2>/dev/null || true
+          for i in 1 2 3; do
+            lake exe cache get && exit 0
+            echo "cache get failed (attempt $i), retrying in 30s"; sleep 30
+          done
+          exit 1
 
       - name: Build (time-boxed so that the cache is saved and a re-run resumes)
         run: timeout 320m lake build Challenge Solution Erdos824.Theorem
 
       - name: Save build cache
-        if: always()
+        if: always() && steps.deps.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: .lake
-          key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
+          key: lake-v2-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
 
       - name: Check axioms
         run: lake env lean Verification/SquarefreeAxioms.lean
