@@ -1,11 +1,15 @@
-import Mathlib
-import Erdos821.Prelim.BlockSieve
-import Erdos821.Prelim.SieveGeometry
-import Erdos821.Prelim.SieveExpectation
-import Erdos821.Prelim.SieveProduct
-import Erdos821.Prelim.SieveTransfer
-import Erdos821.Prelim.SieveLevel
-import Erdos821.Blueprint.Sieve
+module
+
+public import Mathlib
+public import Erdos821.Prelim.BlockSieve
+public import Erdos821.Prelim.SieveGeometry
+public import Erdos821.Prelim.SieveExpectation
+public import Erdos821.Prelim.SieveProduct
+public import Erdos821.Prelim.SieveTransfer
+public import Erdos821.Prelim.SieveLevel
+public import Erdos821.Blueprint.Sieve
+
+@[expose] public section
 
 /-!
 # Sieve counting, upper part (`lem:sieve`, `eq:block-sieve`)

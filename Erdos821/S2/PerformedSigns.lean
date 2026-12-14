@@ -1,4 +1,8 @@
-import Erdos821.S2.Births
+module
+
+public import Erdos821.S2.Births
+
+@[expose] public section
 
 /-! Distinctness on performed addresses as a signed permutation sum. -/
 

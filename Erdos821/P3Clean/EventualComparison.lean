@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.QuantitativeScales
-import Erdos821.P3Clean.UniformComparison
+module
+
+public import Erdos821.P3Clean.QuantitativeScales
+public import Erdos821.P3Clean.UniformComparison
+
+@[expose] public section
 
 /-! Big-prime exponential separation makes the signed perturbation negligible. -/
 

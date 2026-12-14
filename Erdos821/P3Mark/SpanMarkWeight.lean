@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanMarkWeightTask
+module
+
+public import Erdos821.S2.SpanMarkWeightTask
+
+@[expose] public section
 
 /-! The original mark coefficient, separated into its V normalization and
 the prime's single reciprocal baseline charge. -/

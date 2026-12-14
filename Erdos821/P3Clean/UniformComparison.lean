@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.TiltedAdjoint
+module
+
+public import Erdos821.P3Clean.TiltedAdjoint
+
+@[expose] public section
 
 /-! The same quantitative comparison holds in both signed directions. -/
 

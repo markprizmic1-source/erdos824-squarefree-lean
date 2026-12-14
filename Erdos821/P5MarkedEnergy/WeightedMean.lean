@@ -1,5 +1,9 @@
-import Erdos821.P5.Basic
-import Erdos821.Classical.DirichletMean
+module
+
+public import Erdos821.P5.Basic
+public import Erdos821.Classical.DirichletMean
+
+@[expose] public section
 
 /-! A weighted mean value for Dirichlet polynomials, uniform under shifts,
 from the proved mean-square input on unit-scale intervals. -/

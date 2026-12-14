@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.CleanCoefficients
+module
+
+public import Erdos821.P3Clean.CleanCoefficients
+
+@[expose] public section
 
 /-! The exact conditioned signed kernel, retaining every big auxiliary draw. -/
 

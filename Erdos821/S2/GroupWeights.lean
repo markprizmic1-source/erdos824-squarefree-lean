@@ -1,5 +1,9 @@
-import Erdos821.S2.MassDecomposition
-import Erdos821.S2.SpanMarkWeightTask
+module
+
+public import Erdos821.S2.MassDecomposition
+public import Erdos821.S2.SpanMarkWeightTask
+
+@[expose] public section
 
 /-! Assemble per-prime lifespan costs across all big groups and operations. -/
 

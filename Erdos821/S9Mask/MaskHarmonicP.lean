@@ -1,5 +1,9 @@
-import Erdos821.S9.EulerTasks
-import Erdos821.S9Mask.HarmonicP
+module
+
+public import Erdos821.S9.EulerTasks
+public import Erdos821.S9Mask.HarmonicP
+
+@[expose] public section
 
 /-! Proof of the frozen `MaskHarmonicPTask`: the Boolean mask average of the allowed-prime
 compensation is at most the literal `harmonicP`. -/

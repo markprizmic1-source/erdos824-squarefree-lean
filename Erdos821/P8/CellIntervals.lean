@@ -1,5 +1,9 @@
-import Erdos821.P8.MellinVariation
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import Erdos821.P8.MellinVariation
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

@@ -1,4 +1,8 @@
-import Erdos821.P8Grid.Base
+module
+
+public import Erdos821.P8Grid.Base
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

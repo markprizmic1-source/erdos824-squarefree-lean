@@ -1,6 +1,10 @@
-import Erdos824.Succ.P6Off.PulledCutoff
-import Erdos824.Succ.P6Off.Discrepancy
-import Erdos824.Succ.P6Off.Twists
+module
+
+public import Erdos824.Succ.P6Off.PulledCutoff
+public import Erdos824.Succ.P6Off.Discrepancy
+public import Erdos824.Succ.P6Off.Twists
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators ContDiff
 

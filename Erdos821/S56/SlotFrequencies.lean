@@ -1,4 +1,8 @@
-import Erdos821.S56.Definitions
+module
+
+public import Erdos821.S56.Definitions
+
+@[expose] public section
 
 namespace Erdos821.S56
 open scoped BigOperators

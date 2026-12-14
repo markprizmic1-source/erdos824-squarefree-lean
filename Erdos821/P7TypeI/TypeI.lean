@@ -1,5 +1,9 @@
-import Erdos821.Blueprint.Candidate
-import Erdos821.S56.WeightBound
+module
+
+public import Erdos821.Blueprint.Candidate
+public import Erdos821.S56.WeightBound
+
+@[expose] public section
 
 /-! Initial P7 Type I lemmas. -/
 noncomputable section

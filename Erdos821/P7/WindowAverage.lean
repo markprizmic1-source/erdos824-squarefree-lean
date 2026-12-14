@@ -1,6 +1,10 @@
-import Erdos821.P7.ConditionedMass
-import Erdos821.P7.HarmonicPTruncation
-import Erdos821.P7.PrefixHarmonicTask
+module
+
+public import Erdos821.P7.ConditionedMass
+public import Erdos821.P7.HarmonicPTruncation
+public import Erdos821.P7.PrefixHarmonicTask
+
+@[expose] public section
 
 noncomputable section
 open Filter

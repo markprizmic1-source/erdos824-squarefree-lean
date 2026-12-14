@@ -1,5 +1,9 @@
-import Erdos821.S9.AssignmentHarmonic
-import Erdos821.P7.FreeCoordinate
+module
+
+public import Erdos821.S9.AssignmentHarmonic
+public import Erdos821.P7.FreeCoordinate
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

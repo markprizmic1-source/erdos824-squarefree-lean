@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Converse reconstruction for §6. Coprimality retains exact divisibility. -/
 

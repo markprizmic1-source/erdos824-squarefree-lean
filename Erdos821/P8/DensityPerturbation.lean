@@ -1,4 +1,8 @@
-import Erdos821.P8.DensityBounds
+module
+
+public import Erdos821.P8.DensityBounds
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -38,20 +42,20 @@ lemma densityRemainder_continuousAt {gamma w : ℝ} (hgamma : 0 < gamma)
   (roughDensity_continuousAt hgamma hgw).sub
     (continuous_snd.continuousAt.inv₀ (ne_of_gt (hgamma.trans hgw)))
 
-private def densityCompactRegion (b wMax gap : ℝ) : Set (ℝ × ℝ) :=
+def densityCompactRegion (b wMax gap : ℝ) : Set (ℝ × ℝ) :=
   (Set.Icc b wMax ×ˢ Set.Icc b wMax) ∩ {v | v.1 + gap ≤ v.2}
 
-private lemma densityCompactRegion_compact (b wMax gap : ℝ) :
+lemma densityCompactRegion_compact (b wMax gap : ℝ) :
     IsCompact (densityCompactRegion b wMax gap) :=
   (isCompact_Icc.prod isCompact_Icc).inter_right
     (isClosed_le (continuous_fst.add_const gap) continuous_snd)
 
-private lemma mem_densityCompactRegion {b wMax gap gamma w : ℝ}
+lemma mem_densityCompactRegion {b wMax gap gamma w : ℝ}
     (hgap : 0 < gap) (hbg : b ≤ gamma) (hgw : gamma + gap ≤ w) (hww : w ≤ wMax) :
     (gamma, w) ∈ densityCompactRegion b wMax gap := by
   exact ⟨⟨⟨hbg, by linarith⟩, ⟨by linarith, hww⟩⟩, hgw⟩
 
-private lemma densityRemainder_region_continuous {b wMax gap : ℝ}
+lemma densityRemainder_region_continuous {b wMax gap : ℝ}
     (hb : 0 < b) (hgap : 0 < gap) :
     ContinuousOn (fun v : ℝ × ℝ => densityRemainder v.1 v.2)
       (densityCompactRegion b wMax gap) := by

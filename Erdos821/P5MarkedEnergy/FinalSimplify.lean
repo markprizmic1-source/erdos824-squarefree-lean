@@ -1,4 +1,8 @@
-import Erdos821.P5MarkedEnergy.FinalAux
+module
+
+public import Erdos821.P5MarkedEnergy.FinalAux
+
+@[expose] public section
 
 /-! Uniform simplifications of the piece bound. -/
 

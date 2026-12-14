@@ -1,5 +1,9 @@
-import Erdos821.P9.PairGrid
-import Erdos824.Succ.P9.CRT
+module
+
+public import Erdos821.P9.PairGrid
+public import Erdos824.Succ.P9.CRT
+
+@[expose] public section
 
 open scoped BigOperators
 open Filter

@@ -1,4 +1,8 @@
-import Erdos821.S56.Determinant
+module
+
+public import Erdos821.S56.Determinant
+
+@[expose] public section
 
 namespace Erdos821.S56
 

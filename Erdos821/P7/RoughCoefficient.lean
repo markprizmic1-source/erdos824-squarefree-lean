@@ -1,5 +1,9 @@
-import Erdos821.P6Slot.SlotMultiplicity
-import Erdos821.S56.RoughDivisorBound
+module
+
+public import Erdos821.P6Slot.SlotMultiplicity
+public import Erdos821.S56.RoughDivisorBound
+
+@[expose] public section
 
 noncomputable section
 open Filter

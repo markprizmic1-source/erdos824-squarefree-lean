@@ -1,6 +1,10 @@
-import Erdos821.S2.ScalarAssembly
-import Erdos821.S2.ActualStructures
-import Erdos821.S2.HistoryDamping
+module
+
+public import Erdos821.S2.ScalarAssembly
+public import Erdos821.S2.ActualStructures
+public import Erdos821.S2.HistoryDamping
+
+@[expose] public section
 
 /-! Exact complex history coefficients retain every signed factor and phase. -/
 

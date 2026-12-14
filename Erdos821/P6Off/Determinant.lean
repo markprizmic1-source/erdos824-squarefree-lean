@@ -1,7 +1,11 @@
-import Erdos821.P6Off.Task
-import Erdos821.S56.DeterminantExistence
-import Erdos821.S56.DeterminantConverse
-import Erdos821.S56.CharacterCongruence
+module
+
+public import Erdos821.P6Off.Task
+public import Erdos821.S56.DeterminantExistence
+public import Erdos821.S56.DeterminantConverse
+public import Erdos821.S56.CharacterCongruence
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

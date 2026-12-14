@@ -1,6 +1,10 @@
-import Erdos824.Succ.S9.AssignmentSiftedTask
-import Erdos821.S9.SieveAggregation
-import Erdos824.Succ.S9.BoxGeometry
+module
+
+public import Erdos824.Succ.S9.AssignmentSiftedTask
+public import Erdos821.S9.SieveAggregation
+public import Erdos824.Succ.S9.BoxGeometry
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

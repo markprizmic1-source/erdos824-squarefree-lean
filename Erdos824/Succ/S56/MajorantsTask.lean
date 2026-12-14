@@ -1,4 +1,8 @@
-import Erdos824.Succ.S56.Separated
+module
+
+public import Erdos824.Succ.S56.Separated
+
+@[expose] public section
 noncomputable section
 open Filter
 open scoped ContDiff

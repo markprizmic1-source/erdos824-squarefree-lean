@@ -1,5 +1,9 @@
-import Erdos821.S2Root.AbsoluteClosedRoot
-import Erdos821.S2.RootMemoryBound
+module
+
+public import Erdos821.S2Root.AbsoluteClosedRoot
+public import Erdos821.S2.RootMemoryBound
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -12,7 +16,7 @@ open Erdos821.Blueprint.Graph
     absoluteScaledMemoryGhostKernel
 open Erdos821.S2Core
 
-private theorem memoryHistory_norm_le_doubledWeight
+theorem memoryHistory_norm_le_doubledWeight
     {F : FixedData} {P : PrimeGroups} {J m n : ℕ} {A : Model F P J m}
     (H : MemoryHistory A n) (rho theta : ℝ) (hH : H.Valid) :
     ‖H.Weight rho theta‖ ≤ Erdos821.P3Tail.doubledWeight H rho theta := by
@@ -24,7 +28,7 @@ private theorem memoryHistory_norm_le_doubledWeight
     _ = Erdos821.P3Tail.doubledWeight H rho theta :=
       Erdos821.P3Tail.norm_weight_mul_pow H rho theta hH
 
-private theorem reconstructed_batch_norm_sum
+theorem reconstructed_batch_norm_sum
     {F : FixedData} {P : PrimeGroups} {J m n : ℕ} {A : Model F P J m}
     (Q : ResiduePath A n) (S : LifespanAssignment P n) (hS : Q.lifespanValid S)
     (y : P.SmallResidues) (rho theta : ℝ) :
@@ -56,7 +60,7 @@ private theorem reconstructed_batch_norm_sum
       push_cast
       rfl
 
-private theorem path_norm_le_configuration_fiber
+theorem path_norm_le_configuration_fiber
     {F : FixedData} {P : PrimeGroups} {J m n : ℕ} {A : Model F P J m}
     (hGhost : SpanGhostWeightTask) (hMark : SpanMarkWeightTask) (hSpan : SpanSumTask)
     (hRes : ResidueFactorizationTask)
@@ -150,7 +154,7 @@ private theorem path_norm_le_configuration_fiber
     _ = _ := one_mul _
     _ ≤ _ := htriangle.trans_eq hsigma
 
-private theorem validHistory_norm_sum_le_doubled_bound
+theorem validHistory_norm_sum_le_doubled_bound
     {F : FixedData} {P : PrimeGroups} {J m n : ℕ} {A : Model F P J m}
     (rho v CG CE : ℝ) (hv : 1 ≤ v) (hCG : 0 ≤ CG) (hCE : 0 ≤ CE)
     (hG : ∀ (i : Fin (n + 1)) (s : P.MemoryState (J + F.ell)),

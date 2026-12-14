@@ -1,4 +1,8 @@
-import Erdos821.S2.PhysicalPathTask
+module
+
+public import Erdos821.S2.PhysicalPathTask
+
+@[expose] public section
 
 /-! Finite root averaging preserves the relative CRT error term by term. -/
 
@@ -80,7 +84,7 @@ theorem closed_replacement_bound (X epsilon : ℝ)
       by_cases hv : Q.Valid ∧ Q.offset (Fin.last n) = 0
       · simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs]
         exact mul_le_mul_of_nonneg_left (hreplace Q hv.1) (norm_nonneg _)
-      · simp only [closedPathCoefficient, ite_eq_right hv, norm_zero, zero_mul, le_refl]
+      · simp only [closedPathCoefficient, ite_eq_right hv, and_self, norm_zero, zero_mul, le_refl]
     _ = epsilon * closedAbsoluteResidueExpression A n := by
       unfold closedAbsoluteResidueExpression
       rw [Finset.mul_sum]

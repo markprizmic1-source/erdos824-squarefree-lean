@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.RawNormAssembly
-import Erdos821.P3Clean.Baseline
+module
+
+public import Erdos821.P3Clean.RawNormAssembly
+public import Erdos821.P3Clean.Baseline
+
+@[expose] public section
 
 /-! Positivity of the between-map measure once all big baselines are positive. -/
 

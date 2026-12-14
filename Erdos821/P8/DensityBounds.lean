@@ -1,4 +1,8 @@
-import Erdos821.P8.Continuity
+module
+
+public import Erdos821.P8.Continuity
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

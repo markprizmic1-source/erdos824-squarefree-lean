@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Conditioning
+module
+
+public import Erdos821.P3Clean.Conditioning
+
+@[expose] public section
 
 /-! Converting a constant per small group into the fixed logarithmic exponent. -/
 

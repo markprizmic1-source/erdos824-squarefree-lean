@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.Precision
+module
+
+public import Erdos824.Succ.P6Off.Precision
+
+@[expose] public section
 noncomputable section
 open Filter
 

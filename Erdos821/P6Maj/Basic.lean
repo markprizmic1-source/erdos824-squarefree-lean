@@ -1,5 +1,9 @@
-import Erdos821.Blueprint.Analytic
-import Mathlib
+module
+
+public import Erdos821.Blueprint.Analytic
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 open Filter
@@ -26,37 +30,37 @@ def DyadicMajorantsTask : Prop :=
 
 -- Helpers for the smoothTransition construction.
 
-private lemma S_eventually_zero {y : ℝ} (hy : y < 0) :
+lemma S_eventually_zero {y : ℝ} (hy : y < 0) :
     Real.smoothTransition =ᶠ[nhds y] fun _ => 0 := by
   have hmem : Set.Iio (0 : ℝ) ∈ nhds y := Iio_mem_nhds hy
   filter_upwards [hmem] with z hz
   exact Real.smoothTransition.zero_of_nonpos (le_of_lt hz)
 
-private lemma S_eventually_one {y : ℝ} (hy : 1 < y) :
+lemma S_eventually_one {y : ℝ} (hy : 1 < y) :
     Real.smoothTransition =ᶠ[nhds y] fun _ => 1 := by
   have hmem : Set.Ioi (1 : ℝ) ∈ nhds y := Ioi_mem_nhds hy
   filter_upwards [hmem] with z hz
   exact Real.smoothTransition.one_of_one_le (le_of_lt hz)
 
-private lemma iteratedDeriv_S_zero_left {j : ℕ} (hj : j ≠ 0) {y : ℝ} (hy : y < 0) :
+lemma iteratedDeriv_S_zero_left {j : ℕ} (hj : j ≠ 0) {y : ℝ} (hy : y < 0) :
     iteratedDeriv j Real.smoothTransition y = 0 := by
   have h := (S_eventually_zero hy).iteratedDeriv_eq j
   simpa [hj] using h
 
-private lemma iteratedDeriv_S_zero_right {j : ℕ} (hj : j ≠ 0) {y : ℝ} (hy : 1 < y) :
+lemma iteratedDeriv_S_zero_right {j : ℕ} (hj : j ≠ 0) {y : ℝ} (hy : 1 < y) :
     iteratedDeriv j Real.smoothTransition y = 0 := by
   have h := (S_eventually_one hy).iteratedDeriv_eq j
   rw [iteratedDeriv_const] at h
   simp [hj] at h
   exact h
 
-private lemma S_norm_le_one (y : ℝ) : ‖Real.smoothTransition y‖ ≤ 1 := by
+lemma S_norm_le_one (y : ℝ) : ‖Real.smoothTransition y‖ ≤ 1 := by
   have h0 := Real.smoothTransition.nonneg y
   have h1 := Real.smoothTransition.le_one y
   rw [Real.norm_eq_abs, abs_of_nonneg h0]
   exact h1
 
-private lemma exists_Sbound (j : ℕ) :
+lemma exists_Sbound (j : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ y, ‖iteratedDeriv j Real.smoothTransition y‖ ≤ B := by
   by_cases hj : j = 0
   · subst hj
@@ -81,18 +85,18 @@ private lemma exists_Sbound (j : ℕ) :
           _ ≤ max C 0 := le_max_left _ _
 
 -- Uniform bounds for the transition function itself.
-private noncomputable def Sbound : ℕ → ℝ :=
+noncomputable def Sbound : ℕ → ℝ :=
   fun j => Classical.choose (exists_Sbound j)
 
-private lemma hSbound_nonneg (j : ℕ) : 0 ≤ Sbound j :=
+lemma hSbound_nonneg (j : ℕ) : 0 ≤ Sbound j :=
   (Classical.choose_spec (exists_Sbound j)).1
 
-private lemma hSbound_le (j : ℕ) (y : ℝ) :
+lemma hSbound_le (j : ℕ) (y : ℝ) :
     ‖iteratedDeriv j Real.smoothTransition y‖ ≤ Sbound j :=
   (Classical.choose_spec (exists_Sbound j)).2 y
 
 -- Affine reparametrizations.
-private lemma iteratedDeriv_affine (a b : ℝ) (j : ℕ) (y : ℝ) :
+lemma iteratedDeriv_affine (a b : ℝ) (j : ℕ) (y : ℝ) :
     iteratedDeriv j (fun y : ℝ => Real.smoothTransition (a * y + b)) y =
       a ^ j * iteratedDeriv j Real.smoothTransition (a * y + b) := by
   have hg : ContDiff ℝ ((j : ℕ) : ℕ∞ω)
@@ -112,7 +116,7 @@ private lemma iteratedDeriv_affine (a b : ℝ) (j : ℕ) (y : ℝ) :
   have h2 := congrFun htrans (a * y)
   simpa using h2
 
-private lemma norm_iteratedDeriv_affine_le (a b : ℝ) (i : ℕ) (y : ℝ) :
+lemma norm_iteratedDeriv_affine_le (a b : ℝ) (i : ℕ) (y : ℝ) :
     ‖iteratedDeriv i (fun y : ℝ => Real.smoothTransition (a * y + b)) y‖ ≤
       |a| ^ i * Sbound i := by
   rw [iteratedDeriv_affine a b i y]
@@ -124,17 +128,17 @@ private lemma norm_iteratedDeriv_affine_le (a b : ℝ) (i : ℕ) (y : ℝ) :
         exact mul_le_mul_of_nonneg_left (hSbound_le i _)
           (pow_nonneg (abs_nonneg _) _)
 
-private lemma contDiff_affine_S (a b : ℝ) :
+lemma contDiff_affine_S (a b : ℝ) :
     ContDiff ℝ (∞ : ℕ∞ω) (fun y : ℝ => Real.smoothTransition (a * y + b)) :=
   Real.smoothTransition.contDiff.comp (by fun_prop)
 
-private lemma contDiffAt_affine_S (a b : ℝ) (j : ℕ) (y : ℝ) :
+lemma contDiffAt_affine_S (a b : ℝ) (j : ℕ) (y : ℝ) :
     ContDiffAt ℝ ((j : ℕ) : ℕ∞ω)
       (fun y : ℝ => Real.smoothTransition (a * y + b)) y :=
   ((contDiff_affine_S a b).contDiffAt).of_le (by exact_mod_cast le_top)
 
 -- Product bound in terms of the uniform transition bounds.
-private lemma norm_iteratedDeriv_mul_affine (a1 b1 a2 b2 : ℝ) (j : ℕ) (y : ℝ) :
+lemma norm_iteratedDeriv_mul_affine (a1 b1 a2 b2 : ℝ) (j : ℕ) (y : ℝ) :
     ‖iteratedDeriv j
         (fun y : ℝ => Real.smoothTransition (a1 * y + b1) *
           Real.smoothTransition (a2 * y + b2)) y‖ ≤
@@ -176,61 +180,61 @@ private lemma norm_iteratedDeriv_mul_affine (a1 b1 a2 b2 : ℝ) (j : ℕ) (y : �
           _ = _ := by ring
 
 -- The concrete bump functions.
-private noncomputable def riseE (δ : ℝ) : ℝ → ℝ :=
+noncomputable def riseE (δ : ℝ) : ℝ → ℝ :=
   fun y => Real.smoothTransition ((2 / δ) * y + (-1))
 
-private noncomputable def fallE : ℝ → ℝ :=
+noncomputable def fallE : ℝ → ℝ :=
   fun y => Real.smoothTransition ((-1) * y + 2)
 
-private noncomputable def riseN : ℝ → ℝ :=
+noncomputable def riseN : ℝ → ℝ :=
   fun y => Real.smoothTransition (2 * y + (-1))
 
-private noncomputable def fallN : ℝ → ℝ :=
+noncomputable def fallN : ℝ → ℝ :=
   fun y => Real.smoothTransition (((-1) / 2) * y + 2)
 
-private noncomputable def etaeOf (δ : ℝ) : ℝ → ℝ :=
+noncomputable def etaeOf (δ : ℝ) : ℝ → ℝ :=
   fun y => riseE δ y * fallE y
 
-private noncomputable def etanOf : ℝ → ℝ :=
+noncomputable def etanOf : ℝ → ℝ :=
   fun y => riseN y * fallN y
 
-private lemma contDiff_riseE (δ : ℝ) : ContDiff ℝ (∞ : ℕ∞ω) (riseE δ) :=
+lemma contDiff_riseE (δ : ℝ) : ContDiff ℝ (∞ : ℕ∞ω) (riseE δ) :=
   contDiff_affine_S _ _
 
-private lemma contDiff_fallE : ContDiff ℝ (∞ : ℕ∞ω) fallE :=
+lemma contDiff_fallE : ContDiff ℝ (∞ : ℕ∞ω) fallE :=
   contDiff_affine_S _ _
 
-private lemma contDiff_riseN : ContDiff ℝ (∞ : ℕ∞ω) riseN :=
+lemma contDiff_riseN : ContDiff ℝ (∞ : ℕ∞ω) riseN :=
   contDiff_affine_S _ _
 
-private lemma contDiff_fallN : ContDiff ℝ (∞ : ℕ∞ω) fallN :=
+lemma contDiff_fallN : ContDiff ℝ (∞ : ℕ∞ω) fallN :=
   contDiff_affine_S _ _
 
-private lemma contDiff_etaeOf (δ : ℝ) : ContDiff ℝ (∞ : ℕ∞ω) (etaeOf δ) :=
+lemma contDiff_etaeOf (δ : ℝ) : ContDiff ℝ (∞ : ℕ∞ω) (etaeOf δ) :=
   (contDiff_riseE δ).mul contDiff_fallE
 
-private lemma contDiff_etanOf : ContDiff ℝ (∞ : ℕ∞ω) etanOf :=
+lemma contDiff_etanOf : ContDiff ℝ (∞ : ℕ∞ω) etanOf :=
   contDiff_riseN.mul contDiff_fallN
 
 -- Pointwise range for each factor.
-private lemma riseE_nonneg (δ y : ℝ) : 0 ≤ riseE δ y :=
+lemma riseE_nonneg (δ y : ℝ) : 0 ≤ riseE δ y :=
   Real.smoothTransition.nonneg _
-private lemma riseE_le_one (δ y : ℝ) : riseE δ y ≤ 1 :=
+lemma riseE_le_one (δ y : ℝ) : riseE δ y ≤ 1 :=
   Real.smoothTransition.le_one _
-private lemma fallE_nonneg (y : ℝ) : 0 ≤ fallE y :=
+lemma fallE_nonneg (y : ℝ) : 0 ≤ fallE y :=
   Real.smoothTransition.nonneg _
-private lemma fallE_le_one (y : ℝ) : fallE y ≤ 1 :=
+lemma fallE_le_one (y : ℝ) : fallE y ≤ 1 :=
   Real.smoothTransition.le_one _
-private lemma riseN_nonneg (y : ℝ) : 0 ≤ riseN y :=
+lemma riseN_nonneg (y : ℝ) : 0 ≤ riseN y :=
   Real.smoothTransition.nonneg _
-private lemma riseN_le_one (y : ℝ) : riseN y ≤ 1 :=
+lemma riseN_le_one (y : ℝ) : riseN y ≤ 1 :=
   Real.smoothTransition.le_one _
-private lemma fallN_nonneg (y : ℝ) : 0 ≤ fallN y :=
+lemma fallN_nonneg (y : ℝ) : 0 ≤ fallN y :=
   Real.smoothTransition.nonneg _
-private lemma fallN_le_one (y : ℝ) : fallN y ≤ 1 :=
+lemma fallN_le_one (y : ℝ) : fallN y ≤ 1 :=
   Real.smoothTransition.le_one _
 
-private lemma riseE_eq_zero (δ : ℝ) (hδ : 0 < δ) {y : ℝ} (hy : y < δ / 2) :
+lemma riseE_eq_zero (δ : ℝ) (hδ : 0 < δ) {y : ℝ} (hy : y < δ / 2) :
     riseE δ y = 0 := by
   unfold riseE
   apply Real.smoothTransition.zero_of_nonpos
@@ -240,7 +244,7 @@ private lemma riseE_eq_zero (δ : ℝ) (hδ : 0 < δ) {y : ℝ} (hy : y < δ / 2
   have h2 : (2 / δ) * (δ / 2) = 1 := by field_simp
   linarith
 
-private lemma riseE_eq_one (δ : ℝ) (hδ : 0 < δ) {y : ℝ} (hy : δ ≤ y) :
+lemma riseE_eq_one (δ : ℝ) (hδ : 0 < δ) {y : ℝ} (hy : δ ≤ y) :
     riseE δ y = 1 := by
   unfold riseE
   apply Real.smoothTransition.one_of_one_le
@@ -250,68 +254,68 @@ private lemma riseE_eq_one (δ : ℝ) (hδ : 0 < δ) {y : ℝ} (hy : δ ≤ y) :
   have h2 : (2 / δ) * δ = 2 := by field_simp
   linarith
 
-private lemma fallE_eq_zero {y : ℝ} (hy : 2 < y) : fallE y = 0 := by
+lemma fallE_eq_zero {y : ℝ} (hy : 2 < y) : fallE y = 0 := by
   unfold fallE
   apply Real.smoothTransition.zero_of_nonpos
   linarith
 
-private lemma fallE_eq_one {y : ℝ} (hy : y ≤ 1) : fallE y = 1 := by
+lemma fallE_eq_one {y : ℝ} (hy : y ≤ 1) : fallE y = 1 := by
   unfold fallE
   apply Real.smoothTransition.one_of_one_le
   linarith
 
-private lemma riseN_eq_zero {y : ℝ} (hy : y < 1 / 2) : riseN y = 0 := by
+lemma riseN_eq_zero {y : ℝ} (hy : y < 1 / 2) : riseN y = 0 := by
   unfold riseN
   apply Real.smoothTransition.zero_of_nonpos
   linarith
 
-private lemma riseN_eq_one {y : ℝ} (hy : 1 ≤ y) : riseN y = 1 := by
+lemma riseN_eq_one {y : ℝ} (hy : 1 ≤ y) : riseN y = 1 := by
   unfold riseN
   apply Real.smoothTransition.one_of_one_le
   linarith
 
-private lemma fallN_eq_zero {y : ℝ} (hy : 4 < y) : fallN y = 0 := by
+lemma fallN_eq_zero {y : ℝ} (hy : 4 < y) : fallN y = 0 := by
   unfold fallN
   apply Real.smoothTransition.zero_of_nonpos
   linarith
 
-private lemma fallN_eq_one {y : ℝ} (hy : y ≤ 2) : fallN y = 1 := by
+lemma fallN_eq_one {y : ℝ} (hy : y ≤ 2) : fallN y = 1 := by
   unfold fallN
   apply Real.smoothTransition.one_of_one_le
   linarith
 
-private lemma etaeOf_eq_zero_left (δ : ℝ) (hδ : 0 < δ) {y : ℝ} (hy : y < δ / 2) :
+lemma etaeOf_eq_zero_left (δ : ℝ) (hδ : 0 < δ) {y : ℝ} (hy : y < δ / 2) :
     etaeOf δ y = 0 := by
   unfold etaeOf
   rw [riseE_eq_zero δ hδ hy, zero_mul]
 
-private lemma etaeOf_eq_zero_right (δ : ℝ) {y : ℝ} (hy : 2 < y) :
+lemma etaeOf_eq_zero_right (δ : ℝ) {y : ℝ} (hy : 2 < y) :
     etaeOf δ y = 0 := by
   unfold etaeOf
   rw [fallE_eq_zero hy, mul_zero]
 
-private lemma etanOf_eq_zero_left {y : ℝ} (hy : y < 1 / 2) : etanOf y = 0 := by
+lemma etanOf_eq_zero_left {y : ℝ} (hy : y < 1 / 2) : etanOf y = 0 := by
   unfold etanOf
   rw [riseN_eq_zero hy, zero_mul]
 
-private lemma etanOf_eq_zero_right {y : ℝ} (hy : 4 < y) : etanOf y = 0 := by
+lemma etanOf_eq_zero_right {y : ℝ} (hy : 4 < y) : etanOf y = 0 := by
   unfold etanOf
   rw [fallN_eq_zero hy, mul_zero]
 
-private lemma etaeOf_eq_one (δ : ℝ) (hδ : 0 < δ) {y : ℝ}
+lemma etaeOf_eq_one (δ : ℝ) (hδ : 0 < δ) {y : ℝ}
     (hy1 : δ ≤ y) (hy2 : y ≤ 1) : etaeOf δ y = 1 := by
   unfold etaeOf
   rw [riseE_eq_one δ hδ hy1, fallE_eq_one hy2, one_mul]
 
-private lemma etanOf_eq_one {y : ℝ} (hy1 : 1 ≤ y) (hy2 : y ≤ 2) :
+lemma etanOf_eq_one {y : ℝ} (hy1 : 1 ≤ y) (hy2 : y ≤ 2) :
     etanOf y = 1 := by
   unfold etanOf
   rw [riseN_eq_one hy1, fallN_eq_one hy2, one_mul]
 
-private lemma etaeOf_nonneg (δ y : ℝ) : 0 ≤ etaeOf δ y :=
+lemma etaeOf_nonneg (δ y : ℝ) : 0 ≤ etaeOf δ y :=
   mul_nonneg (riseE_nonneg _ _) (fallE_nonneg _)
 
-private lemma etaeOf_le_one (δ y : ℝ) : etaeOf δ y ≤ 1 := by
+lemma etaeOf_le_one (δ y : ℝ) : etaeOf δ y ≤ 1 := by
   have h1 := riseE_le_one δ y
   have h2 := fallE_le_one y
   have h0 := fallE_nonneg y
@@ -320,10 +324,10 @@ private lemma etaeOf_le_one (δ y : ℝ) : etaeOf δ y ≤ 1 := by
     _ = fallE y := one_mul _
     _ ≤ 1 := h2
 
-private lemma etanOf_nonneg (y : ℝ) : 0 ≤ etanOf y :=
+lemma etanOf_nonneg (y : ℝ) : 0 ≤ etanOf y :=
   mul_nonneg (riseN_nonneg _) (fallN_nonneg _)
 
-private lemma etanOf_le_one (y : ℝ) : etanOf y ≤ 1 := by
+lemma etanOf_le_one (y : ℝ) : etanOf y ≤ 1 := by
   have h1 := riseN_le_one y
   have h2 := fallN_le_one y
   have h0 := fallN_nonneg y
@@ -332,7 +336,7 @@ private lemma etanOf_le_one (y : ℝ) : etanOf y ≤ 1 := by
     _ = fallN y := one_mul _
     _ ≤ 1 := h2
 
-private lemma support_etaeOf (δ : ℝ) (hδ : 0 < δ) :
+lemma support_etaeOf (δ : ℝ) (hδ : 0 < δ) :
     Function.support (etaeOf δ) ⊆ Set.Icc (δ / 2) 2 := by
   intro y hy
   simp only [Function.mem_support, ne_eq] at hy
@@ -342,7 +346,7 @@ private lemma support_etaeOf (δ : ℝ) (hδ : 0 < δ) :
     · exfalso; exact hy (etaeOf_eq_zero_right δ h2)
     · exact ⟨le_of_not_gt h1, le_of_not_gt h2⟩
 
-private lemma support_etanOf :
+lemma support_etanOf :
     Function.support etanOf ⊆ Set.Icc (1 / 2) 4 := by
   intro y hy
   simp only [Function.mem_support, ne_eq] at hy
@@ -353,27 +357,27 @@ private lemma support_etanOf :
     · exact ⟨le_of_not_gt h1, le_of_not_gt h2⟩
 
 -- Absolute values of the fixed scalings.
-private lemma abs_two_div (δ : ℝ) (hδ : 0 < δ) : |2 / δ| = 2 / δ :=
+lemma abs_two_div (δ : ℝ) (hδ : 0 < δ) : |2 / δ| = 2 / δ :=
   abs_of_pos (div_pos zero_lt_two hδ)
 
-private lemma abs_neg_one : |(-1 : ℝ)| = 1 := by simp
+lemma abs_neg_one : |(-1 : ℝ)| = 1 := by simp
 
-private lemma abs_neg_half : |(((-1) / 2) : ℝ)| = 1 / 2 := by norm_num
+lemma abs_neg_half : |(((-1) / 2) : ℝ)| = 1 / 2 := by norm_num
 
-private lemma abs_two : |(2 : ℝ)| = 2 := abs_of_pos zero_lt_two
+lemma abs_two : |(2 : ℝ)| = 2 := abs_of_pos zero_lt_two
 
 -- Coefficient bounds built from the uniform transition bounds.
-private noncomputable def Be (j : ℕ) : ℝ :=
+noncomputable def Be (j : ℕ) : ℝ :=
   ∑ i ∈ Finset.range (j + 1),
     (j.choose i : ℝ) * 2 ^ i * Sbound i * Sbound (j - i)
 
-private noncomputable def Bn (j : ℕ) : ℝ :=
+noncomputable def Bn (j : ℕ) : ℝ :=
   ∑ i ∈ Finset.range (j + 1),
     (j.choose i : ℝ) * 2 ^ i * ((1 / 2 : ℝ) ^ (j - i)) * Sbound i * Sbound (j - i)
 
-private noncomputable def majorBounds (j : ℕ) : ℝ := max (Be j) (Bn j)
+noncomputable def majorBounds (j : ℕ) : ℝ := max (Be j) (Bn j)
 
-private lemma term_nonneg_e (j i : ℕ) :
+lemma term_nonneg_e (j i : ℕ) :
     0 ≤ (j.choose i : ℝ) * 2 ^ i * Sbound i * Sbound (j - i) := by
   have hC : (0 : ℝ) ≤ (j.choose i : ℝ) := Nat.cast_nonneg _
   have h2 : (0 : ℝ) ≤ (2 : ℝ) ^ i := pow_nonneg (by norm_num) _
@@ -381,7 +385,7 @@ private lemma term_nonneg_e (j i : ℕ) :
   have hSj : (0 : ℝ) ≤ Sbound (j - i) := hSbound_nonneg _
   exact mul_nonneg (mul_nonneg (mul_nonneg hC h2) hSi) hSj
 
-private lemma term_nonneg_n (j i : ℕ) :
+lemma term_nonneg_n (j i : ℕ) :
     0 ≤ (j.choose i : ℝ) * 2 ^ i * ((1 / 2 : ℝ) ^ (j - i)) * Sbound i * Sbound (j - i) := by
   have hC : (0 : ℝ) ≤ (j.choose i : ℝ) := Nat.cast_nonneg _
   have h2 : (0 : ℝ) ≤ (2 : ℝ) ^ i := pow_nonneg (by norm_num) _
@@ -390,16 +394,16 @@ private lemma term_nonneg_n (j i : ℕ) :
   have hSj : (0 : ℝ) ≤ Sbound (j - i) := hSbound_nonneg _
   exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hC h2) h12) hSi) hSj
 
-private lemma Be_nonneg (j : ℕ) : 0 ≤ Be j :=
+lemma Be_nonneg (j : ℕ) : 0 ≤ Be j :=
   Finset.sum_nonneg fun i _ => term_nonneg_e j i
 
-private lemma Bn_nonneg (j : ℕ) : 0 ≤ Bn j :=
+lemma Bn_nonneg (j : ℕ) : 0 ≤ Bn j :=
   Finset.sum_nonneg fun i _ => term_nonneg_n j i
 
-private lemma majorBounds_nonneg (j : ℕ) : 0 ≤ majorBounds j :=
+lemma majorBounds_nonneg (j : ℕ) : 0 ≤ majorBounds j :=
   le_trans (Be_nonneg j) (le_max_left _ _)
 
-private lemma norm_etanOf_le_Bn (j : ℕ) (y : ℝ) :
+lemma norm_etanOf_le_Bn (j : ℕ) (y : ℝ) :
     ‖iteratedDeriv j etanOf y‖ ≤ Bn j := by
   have h := norm_iteratedDeriv_mul_affine (2 : ℝ) (-1) (((-1) / 2) : ℝ) (2 : ℝ) j y
   rw [abs_two, abs_neg_half] at h
@@ -418,7 +422,7 @@ private lemma norm_etanOf_le_Bn (j : ℕ) (y : ℝ) :
   rw [← hsum]
   exact h
 
-private lemma norm_etaeOf_le_abs (δ : ℝ) (hδ : 0 < δ) (j : ℕ) (y : ℝ) :
+lemma norm_etaeOf_le_abs (δ : ℝ) (hδ : 0 < δ) (j : ℕ) (y : ℝ) :
     ‖iteratedDeriv j (etaeOf δ) y‖ ≤
       ∑ i ∈ Finset.range (j + 1),
         (j.choose i : ℝ) * ((2 / δ) ^ i * Sbound i) * Sbound (j - i) := by
@@ -439,7 +443,7 @@ private lemma norm_etaeOf_le_abs (δ : ℝ) (hδ : 0 < δ) (j : ℕ) (y : ℝ) :
   rw [← hsum]
   exact h
 
-private lemma pow_two_div_delta (x Cs : ℝ) (hLpos : 0 < L x) (i : ℕ) :
+lemma pow_two_div_delta (x Cs : ℝ) (hLpos : 0 < L x) (i : ℕ) :
     ((2 / (L x ^ (-Cs))) ^ i : ℝ) = 2 ^ i * L x ^ (Cs * (i : ℝ)) := by
   have hLnonneg : 0 ≤ L x := le_of_lt hLpos
   have hδ : L x ^ (-Cs) = (L x ^ Cs)⁻¹ := Real.rpow_neg hLnonneg Cs
@@ -451,7 +455,7 @@ private lemma pow_two_div_delta (x Cs : ℝ) (hLpos : 0 < L x) (i : ℕ) :
   congr 1
   rw [← Real.rpow_natCast _ i, ← Real.rpow_mul hLnonneg]
 
-private lemma exp_le_aux (Cs : ℝ) (hCs : 0 < Cs) (j i : ℕ) (hi : i ≤ j) :
+lemma exp_le_aux (Cs : ℝ) (hCs : 0 < Cs) (j i : ℕ) (hi : i ≤ j) :
     Cs * (i : ℝ) ≤ (Cs + 1) * ((j : ℝ) + 1) := by
   have hij : (i : ℝ) ≤ (j : ℝ) := by exact_mod_cast hi
   calc Cs * (i : ℝ) ≤ Cs * (j : ℝ) :=
@@ -464,7 +468,7 @@ private lemma exp_le_aux (Cs : ℝ) (hCs : 0 < Cs) (j i : ℕ) (hi : i ≤ j) :
         have hj0 : (0 : ℝ) ≤ (j : ℝ) := Nat.cast_nonneg _
         linarith
 
-private lemma eventually_one_le_L : ∀ᶠ x : ℝ in atTop, 1 ≤ L x := by
+lemma eventually_one_le_L : ∀ᶠ x : ℝ in atTop, 1 ≤ L x := by
   have h : ∀ᶠ x : ℝ in Filter.atTop, Real.exp 1 ≤ x :=
     Filter.eventually_ge_atTop _
   filter_upwards [h] with x hx

@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.ActionLifting
-import Erdos821.P3Clean.Phases
+module
+
+public import Erdos821.P3Clean.ActionLifting
+public import Erdos821.P3Clean.Phases
+
+@[expose] public section
 
 /-! A finite permutation generates a cyclic residue-translation action. -/
 

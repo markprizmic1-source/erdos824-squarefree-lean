@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.ConditionedKernel
+module
+
+public import Erdos821.P3Clean.ConditionedKernel
+
+@[expose] public section
 
 /-! Separate the two small and two big endpoint permutation averages. -/
 

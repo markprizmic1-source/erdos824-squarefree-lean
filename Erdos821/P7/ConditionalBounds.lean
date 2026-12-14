@@ -1,7 +1,11 @@
-import Erdos821.P7.MassComparison
-import Erdos821.P7.HarmonicQLowerTask
-import Erdos821.P7.BoundsAssembly
-import Erdos821.P7Win.Proof
+module
+
+public import Erdos821.P7.MassComparison
+public import Erdos821.P7.HarmonicQLowerTask
+public import Erdos821.P7.BoundsAssembly
+public import Erdos821.P7Win.Proof
+
+@[expose] public section
 
 noncomputable section
 open Filter

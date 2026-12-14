@@ -1,4 +1,8 @@
-import Erdos824.Final
+module
+
+public import Erdos824.Final
+
+@[expose] public section
 
 /-!
 # Erdős Problem 824

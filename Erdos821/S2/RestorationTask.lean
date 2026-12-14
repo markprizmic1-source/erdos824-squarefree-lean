@@ -1,6 +1,10 @@
-import Erdos821.S2.RankExpansion
-import Erdos821.S2.ContractionTask
-import Erdos821.S2.AnalyticParametersTasks
+module
+
+public import Erdos821.S2.RankExpansion
+public import Erdos821.S2.ContractionTask
+public import Erdos821.S2.AnalyticParametersTasks
+
+@[expose] public section
 
 /-! Quantitative assembly of the high/low equality-rank restoration. -/
 

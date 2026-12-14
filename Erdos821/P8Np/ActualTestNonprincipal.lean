@@ -1,8 +1,12 @@
-import Erdos821.Blueprint.Proxy
-import Erdos821.P5.Basic
-import Erdos821.P8.MellinVariation
-import Erdos821.P8.ProxySupport
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import Erdos821.Blueprint.Proxy
+public import Erdos821.P5.Basic
+public import Erdos821.P8.MellinVariation
+public import Erdos821.P8.ProxySupport
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -27,21 +31,21 @@ def ActualTestNonprincipalTask : Prop :=
       ‖∑ n ∈ Finset.Icc ⌈lo⌉₊ ⌊hi⌋₊,
         (test I x n : ℂ) * chi (n : ZMod r) * mellin n u / (n : ℂ)‖ ≤ L x ^ (-A)
 
-private noncomputable def characterWeight {r : ℕ} (chi : DirichletCharacter ℂ r)
+noncomputable def characterWeight {r : ℕ} (chi : DirichletCharacter ℂ r)
     (u : ℝ) (n : ℕ) : ℂ :=
   chi (n : ZMod r) * mellin n u / (n : ℂ)
 
-private def lastPrimeLower (y lo : ℝ) (m : ℕ) : ℕ :=
+def lastPrimeLower (y lo : ℝ) (m : ℕ) : ℕ :=
   max (⌊y⌋₊ + 1) (max ⌈lo / (m : ℝ)⌉₊ (Nat.maxPrimeFac m))
 
-private def lastPrimeUpper (hi : ℝ) (m : ℕ) : ℕ := ⌊hi / (m : ℝ)⌋₊
+def lastPrimeUpper (hi : ℝ) (m : ℕ) : ℕ := ⌊hi / (m : ℝ)⌋₊
 
-private def lastPrimeSet (y lo hi : ℝ) (m : ℕ) : Finset ℕ :=
+def lastPrimeSet (y lo hi : ℝ) (m : ℕ) : Finset ℕ :=
   if rough y m then
     (Finset.Icc (lastPrimeLower y lo m) (lastPrimeUpper hi m)).filter Nat.Prime
   else ∅
 
-private lemma characterWeight_mul {r : ℕ} (chi : DirichletCharacter ℂ r)
+lemma characterWeight_mul {r : ℕ} (chi : DirichletCharacter ℂ r)
     (u : ℝ) (m q : ℕ) (hm : 0 < m) (hq : 0 < q) :
     characterWeight chi u (m * q) = characterWeight chi u m * characterWeight chi u q := by
   unfold characterWeight
@@ -49,14 +53,14 @@ private lemma characterWeight_mul {r : ℕ} (chi : DirichletCharacter ℂ r)
     Erdos821.P5Core.mellin_mul (m : ℝ) (q : ℝ) u (by exact_mod_cast hm) (by exact_mod_cast hq)]
   ring
 
-private lemma mem_nat_interval {lo hi : ℝ} (hhi : 0 ≤ hi) (n : ℕ) :
+lemma mem_nat_interval {lo hi : ℝ} (hhi : 0 ≤ hi) (n : ℕ) :
     n ∈ Finset.Icc ⌈lo⌉₊ ⌊hi⌋₊ ↔ lo ≤ (n : ℝ) ∧ (n : ℝ) ≤ hi := by
   simp only [Finset.mem_Icc, Nat.ceil_le, Nat.le_floor_iff hhi]
 
 /-- Split each rough integer at its greatest prime factor.  The q-fiber is an
 interval of primes; in particular, the condition `q ≥ maxPrimeFac m` handles
 repeated largest factors without a squarefree assumption. -/
-private theorem rough_characterWeight_reindex {y lo hi u : ℝ} {r : ℕ}
+theorem rough_characterWeight_reindex {y lo hi u : ℝ} {r : ℕ}
     (chi : DirichletCharacter ℂ r) (hy : 0 ≤ y) (hlo : 1 < lo) (hhi : lo ≤ hi) :
     (∑ n ∈ (Finset.Icc ⌈lo⌉₊ ⌊hi⌋₊).filter (rough y), characterWeight chi u n) =
       ∑ m ∈ Finset.Icc 1 ⌊hi⌋₊,
@@ -263,7 +267,7 @@ private theorem rough_characterWeight_reindex {y lo hi u : ℝ} {r : ℕ}
       simp only [Prod.fst, Prod.snd]
       rw [← Finset.mul_sum]
 
-private lemma norm_characterWeight_le {r : ℕ} (chi : DirichletCharacter ℂ r)
+lemma norm_characterWeight_le {r : ℕ} (chi : DirichletCharacter ℂ r)
     (u : ℝ) {n : ℕ} (hn : 0 < n) :
     ‖characterWeight chi u n‖ ≤ (n : ℝ)⁻¹ := by
   have hweight : characterWeight chi u n =
@@ -284,11 +288,11 @@ private lemma norm_characterWeight_le {r : ℕ} (chi : DirichletCharacter ℂ r)
       mul_le_mul_of_nonneg_right (chi.norm_le_one _) (by positivity)
     _ = _ := by ring
 
-private lemma reciprocal_sum_floor_le (y : ℝ) (hy : 1 ≤ y) :
+lemma reciprocal_sum_floor_le (y : ℝ) (hy : 1 ≤ y) :
     (∑ n ∈ Finset.Icc 1 ⌊y⌋₊, (n : ℝ)⁻¹) ≤ 1 + Real.log y := by
   simpa [harmonic_eq_sum_Icc] using harmonic_floor_le_one_add_log y hy
 
-private lemma eventually_log_absorb (A K : ℝ) (hK : 0 < K) :
+lemma eventually_log_absorb (A K : ℝ) (hK : 0 < K) :
     ∀ᶠ x : ℝ in atTop, K * L x ^ (-(A + 2)) * (1 + 2 * L x) ≤ L x ^ (-A) := by
   filter_upwards [Real.tendsto_log_atTop.eventually
     (eventually_ge_atTop (max (1 : ℝ) (3 * K)))] with x hx

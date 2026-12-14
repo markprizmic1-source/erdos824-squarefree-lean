@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.Transitions
-import Erdos824.Succ.S56.SlotFrequencies
+module
+
+public import Erdos824.Succ.S56.Transitions
+public import Erdos824.Succ.S56.SlotFrequencies
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped BigOperators ContDiff

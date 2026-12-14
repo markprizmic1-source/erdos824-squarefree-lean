@@ -1,4 +1,8 @@
-import Erdos821.S34.BilinearDecayArithmetic
+module
+
+public import Erdos821.S34.BilinearDecayArithmetic
+
+@[expose] public section
 
 set_option autoImplicit false
 

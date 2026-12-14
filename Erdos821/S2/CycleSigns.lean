@@ -1,4 +1,8 @@
-import Erdos821.S2.CycleBlocks
+module
+
+public import Erdos821.S2.CycleBlocks
+
+@[expose] public section
 
 /-! Equality rank and the signs of cycle decompositions. -/
 

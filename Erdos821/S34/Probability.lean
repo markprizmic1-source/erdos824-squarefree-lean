@@ -1,4 +1,8 @@
-import Erdos821.S34.Core
+module
+
+public import Erdos821.S34.Core
+
+@[expose] public section
 
 set_option autoImplicit false
 

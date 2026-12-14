@@ -1,5 +1,9 @@
-import Erdos824.Succ.P9.EulerProduct
-import Erdos821.Blueprint.Classical
+module
+
+public import Erdos824.Succ.P9.EulerProduct
+public import Erdos821.Blueprint.Classical
+
+@[expose] public section
 
 open scoped BigOperators
 

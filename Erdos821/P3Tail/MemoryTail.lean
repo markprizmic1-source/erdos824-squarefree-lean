@@ -1,5 +1,9 @@
-import Erdos821.S2.MemoryTailTask
-import Erdos821.P3Tail.PathBound
+module
+
+public import Erdos821.S2.MemoryTailTask
+public import Erdos821.P3Tail.PathBound
+
+@[expose] public section
 
 /-! The doubled-ghost memory tail estimate on the literal cutoff tail.
 

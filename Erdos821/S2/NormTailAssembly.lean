@@ -1,5 +1,9 @@
-import Erdos821.S2.MemorySplit
-import Erdos821.S2.MomentCRT
+module
+
+public import Erdos821.S2.MemorySplit
+public import Erdos821.S2.MomentCRT
+
+@[expose] public section
 
 /-! Pointwise scalar assembly of cutoff, tail and physical CRT estimates. -/
 

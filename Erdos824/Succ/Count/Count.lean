@@ -1,5 +1,9 @@
-import Mathlib
-import Erdos824.Succ.Blueprint.Extraction
+module
+
+public import Mathlib
+public import Erdos824.Succ.Blueprint.Extraction
+
+@[expose] public section
 
 open Filter
 open Erdos821.Blueprint.Analytic

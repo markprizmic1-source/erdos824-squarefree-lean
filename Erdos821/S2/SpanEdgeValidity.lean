@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanEdgeMemoryTask
+module
+
+public import Erdos821.S2.SpanEdgeMemoryTask
+
+@[expose] public section
 
 /-! All inverse-edge gates follow once the pending-memory equality is known. -/
 

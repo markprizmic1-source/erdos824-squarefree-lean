@@ -1,17 +1,21 @@
-import Erdos821.Blueprint.Classical
-import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+module
+
+public import Erdos821.Blueprint.Classical
+public import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+
+@[expose] public section
 
 open Filter Asymptotics
 
 namespace Erdos821.P1
 
-private noncomputable def primeRecipSum (y : ℝ) : ℝ :=
+noncomputable def primeRecipSum (y : ℝ) : ℝ :=
   ∑ p ∈ Finset.Ioc 0 ⌊y⌋₊ with p.Prime, (1 : ℝ) / (p : ℝ)
 
-private noncomputable def primeProd (y : ℝ) : ℝ :=
+noncomputable def primeProd (y : ℝ) : ℝ :=
   ∏ p ∈ Finset.Ioc 0 ⌊y⌋₊ with p.Prime, (1 - (1 : ℝ) / (p : ℝ))
 
-private theorem primesUpTo_eq (y : ℝ) :
+theorem primesUpTo_eq (y : ℝ) :
     Erdos821.Blueprint.primesUpTo y = (Finset.Ioc 0 ⌊y⌋₊).filter Nat.Prime := by
   ext p
   simp only [Erdos821.Blueprint.primesUpTo, Finset.mem_filter, Finset.mem_Icc,
@@ -22,12 +26,12 @@ private theorem primesUpTo_eq (y : ℝ) :
   · rintro ⟨⟨hp, hpy⟩, hprime⟩
     exact ⟨⟨by omega, hpy⟩, hprime⟩
 
-private theorem primeRecipSum_eq (y : ℝ) :
+theorem primeRecipSum_eq (y : ℝ) :
     (∑ p ∈ Erdos821.Blueprint.primesUpTo y, (p : ℝ)⁻¹) = primeRecipSum y := by
   rw [primeRecipSum, ← primesUpTo_eq]
   simp [one_div]
 
-private theorem sieveProduct_eq (y : ℝ) :
+theorem sieveProduct_eq (y : ℝ) :
     Erdos821.Blueprint.sieveProduct y = primeProd y := by
   rw [Erdos821.Blueprint.sieveProduct, primeProd, primesUpTo_eq]
   simp [one_div]

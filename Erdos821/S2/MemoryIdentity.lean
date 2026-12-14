@@ -1,6 +1,10 @@
-import Erdos821.S2.ComplexAssembly
-import Erdos821.S2.LifespanSums
-import Erdos821.S2.ResidueFactorizationTask
+module
+
+public import Erdos821.S2.ComplexAssembly
+public import Erdos821.S2.LifespanSums
+public import Erdos821.S2.ResidueFactorizationTask
+
+@[expose] public section
 
 /-! Assemble the exact memory identity from explicit structural and local inputs. -/
 

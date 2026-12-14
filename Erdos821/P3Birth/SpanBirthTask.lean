@@ -1,5 +1,9 @@
-import Erdos821.S2.SpanBirthTask
-import Erdos821.S2.HistoryBirths
+module
+
+public import Erdos821.S2.SpanBirthTask
+public import Erdos821.S2.HistoryBirths
+
+@[expose] public section
 
 /-! Birth addresses in a reconstructed lifespan history are globally injective. -/
 

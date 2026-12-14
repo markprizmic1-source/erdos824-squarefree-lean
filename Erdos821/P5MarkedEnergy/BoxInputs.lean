@@ -1,7 +1,11 @@
-import Erdos821.P5MarkedEnergy.Factorization
-import Erdos821.P5MarkedEnergy.Collapse
-import Erdos821.P5.Exceptional
-import Erdos821.P5.MellinVectors
+module
+
+public import Erdos821.P5MarkedEnergy.Factorization
+public import Erdos821.P5MarkedEnergy.Collapse
+public import Erdos821.P5.Exceptional
+public import Erdos821.P5.MellinVectors
+
+@[expose] public section
 
 /-! The arithmetic inputs of one box: the small-prime polynomial and its
 exceptional unit intervals, the long rough-integer polynomial, and the
@@ -132,7 +136,7 @@ theorem hpoly_P0_eq (E : Endpoint) (x : ℝ) (r : ℕ) (χ : DirichletCharacter 
   by_cases h : E.lo ≤ (n : ℝ) ∧ (n : ℝ) ≤ E.hi ∧ rough (W x) n
   · simp only [h, and_self, if_true]
     rw [P5Core.mellin_add (n : ℝ) t E.sigma₁]; ring
-  · simp only [h, if_false]; ring
+  · simp only [h, and_self, if_false]; ring
 
 /-- The `m` polynomial of a dyad, with the product character. -/
 theorem hpoly_A0_eq (E : Endpoint) (r : ℕ) (χ : DirichletCharacter ℂ r) (i : ℕ)

@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.Laws
-import Erdos821.Leaves.Arith
+module
+
+public import Erdos821.P3Clean.Laws
+public import Erdos821.Leaves.Arith
+
+@[expose] public section
 
 /-! Positivity and a uniform density ratio for the tilted active laws. -/
 

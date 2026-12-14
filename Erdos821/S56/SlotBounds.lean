@@ -1,5 +1,9 @@
-import Erdos821.S56.Allocation
-import Erdos821.S56.BandSize
+module
+
+public import Erdos821.S56.Allocation
+public import Erdos821.S56.BandSize
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

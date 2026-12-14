@@ -1,4 +1,8 @@
-import Erdos821.P8.CellCounting
+module
+
+public import Erdos821.P8.CellCounting
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

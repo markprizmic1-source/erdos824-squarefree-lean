@@ -1,18 +1,22 @@
-import Erdos821.Blueprint.Classical
-import OAI.NumberTheory.PrimeGaps.Main
+module
+
+public import Erdos821.Blueprint.Classical
+public import OAI.NumberTheory.PrimeGaps.Main
+
+@[expose] public section
 
 open scoped BigOperators
 open Filter MeasureTheory
 
 namespace Erdos821.P1
 
-private lemma continuousOn_invLogDerivative :
+lemma continuousOn_invLogDerivative :
     ContinuousOn (fun x : ℝ => -1 / (x * Real.log x ^ 2)) {0, 1, -1}ᶜ := by
   intro t ht
   apply ContinuousAt.continuousWithinAt
   fun_prop (disch := simp_all)
 
-private theorem integral_log_inv_local (a b : ℝ) (ha : 2 ≤ a) (hab : a ≤ b) :
+theorem integral_log_inv_local (a b : ℝ) (ha : 2 ≤ a) (hab : a ≤ b) :
     ∫ t in a..b, (Real.log t)⁻¹ =
       ((Real.log b)⁻¹ * b) - ((Real.log a)⁻¹ * a) +
         ∫ t in a..b, ((Real.log t) ^ 2)⁻¹ := by
@@ -70,10 +74,10 @@ noncomputable def primeCountAP (r a : ℕ) (x : ℝ) : ℝ :=
 noncomputable def primeThetaAP (r a : ℕ) (x : ℝ) : ℝ :=
   OAI.LargePrimeGaps.residuePrefix OAI.LargePrimeGaps.theta ⌊x⌋₊ r (a % r)
 
-private noncomputable def primeThetaCoefficient (r a n : ℕ) : ℝ :=
+noncomputable def primeThetaCoefficient (r a n : ℕ) : ℝ :=
   if n.Prime ∧ n % r = a % r then Real.log n else 0
 
-private theorem primeThetaAP_cumulative (r a : ℕ) (x : ℝ) :
+theorem primeThetaAP_cumulative (r a : ℕ) (x : ℝ) :
     (∑ n ∈ Finset.Icc 0 ⌊x⌋₊, primeThetaCoefficient r a n) = primeThetaAP r a x := by
   classical
   have hzero : primeThetaCoefficient r a 0 = 0 := by
@@ -92,7 +96,7 @@ private theorem primeThetaAP_cumulative (r a : ℕ) (x : ℝ) :
       simp [primeThetaCoefficient, hp, hres, OAI.LargePrimeGaps.theta]
   · simp [primeThetaCoefficient, hp, OAI.LargePrimeGaps.theta]
 
-private theorem primeCountAP_eq_theta_formula (r a : ℕ) (hr : 1 ≤ r)
+theorem primeCountAP_eq_theta_formula (r a : ℕ) (hr : 1 ≤ r)
     {x : ℝ} (hx : 2 ≤ x) :
     primeCountAP r a x = primeThetaAP r a x / Real.log x +
       ∫ t in 2..x, primeThetaAP r a t / (t * Real.log t ^ 2) := by
@@ -180,7 +184,7 @@ private theorem primeCountAP_eq_theta_formula (r a : ℕ) (hr : 1 ≤ r)
   rw [hint_eq] at habel
   simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using habel
 
-private theorem primeThetaAP_le (r a : ℕ) {x : ℝ} (hx : 2 ≤ x) :
+theorem primeThetaAP_le (r a : ℕ) {x : ℝ} (hx : 2 ≤ x) :
     primeThetaAP r a x ≤ x * Real.log x := by
   have hfloorReal : (⌊x⌋₊ : ℝ) ≤ x := Nat.floor_le (by linarith)
   have hfloorPosNat : 0 < ⌊x⌋₊ := Nat.floor_pos.mpr (by linarith : (1 : ℝ) ≤ x)
@@ -198,12 +202,12 @@ private theorem primeThetaAP_le (r a : ℕ) {x : ℝ} (hx : 2 ≤ x) :
     _ ≤ (⌊x⌋₊ : ℝ) * Real.log (⌊x⌋₊ : ℝ) := hres
     _ ≤ x * Real.log x := mul_le_mul hfloorReal hlogMono hlogFloor (by positivity)
 
-private theorem primeThetaAP_nonneg (r a : ℕ) (x : ℝ) :
+theorem primeThetaAP_nonneg (r a : ℕ) (x : ℝ) :
     0 ≤ primeThetaAP r a x := by
   unfold primeThetaAP OAI.LargePrimeGaps.residuePrefix OAI.LargePrimeGaps.residueSlice
   exact Finset.sum_nonneg fun n hn => OAI.LargePrimeGaps.theta_nonneg n
 
-private theorem primeThetaAP_integrableOn (r a : ℕ) {u v : ℝ}
+theorem primeThetaAP_integrableOn (r a : ℕ) {u v : ℝ}
     (hu : 2 ≤ u) (huv : u ≤ v) :
     IntegrableOn (fun t : ℝ => primeThetaAP r a t / (t * Real.log t ^ 2))
       (Set.Icc u v) := by
@@ -229,7 +233,7 @@ private theorem primeThetaAP_integrableOn (r a : ℕ) {u v : ℝ}
     ring
   · exact measurableSet_Icc
 
-private theorem primeThetaAP_errorKernel_integrable (r a : ℕ) {u v : ℝ}
+theorem primeThetaAP_errorKernel_integrable (r a : ℕ) {u v : ℝ}
     (hu : 2 ≤ u) (huv : u ≤ v) :
     IntervalIntegrable
       (fun t : ℝ => (primeThetaAP r a t - t / (r.totient : ℝ)) /
@@ -253,7 +257,7 @@ private theorem primeThetaAP_errorKernel_integrable (r a : ℕ) {u v : ℝ}
   ext t
   ring
 
-private theorem endpointError_le_sum (t : ℝ) (r Q : ℕ)
+theorem endpointError_le_sum (t : ℝ) (r Q : ℕ)
     (hr : 1 ≤ r) (hQ : r ≤ Q) :
     (OAI.LargePrimeGaps.endpointError t r : ℝ) ≤
       ∑ q ∈ Finset.Icc 1 Q, (OAI.LargePrimeGaps.endpointError t q : ℝ) := by
@@ -261,7 +265,7 @@ private theorem endpointError_le_sum (t : ℝ) (r Q : ℕ)
     (OAI.LargePrimeGaps.endpointError t q : ℝ))
     (fun q hq => NNReal.coe_nonneg _) (Finset.mem_Icc.mpr ⟨hr, hQ⟩)
 
-private theorem primeThetaAP_error_of_endpoint (D M : ℝ) {t : ℝ}
+theorem primeThetaAP_error_of_endpoint (D M : ℝ) {t : ℝ}
     (ht : 2 ≤ t) (r a : ℕ) (hr : 1 ≤ r) (ha : Nat.Coprime a r)
     (hEP : (OAI.LargePrimeGaps.endpointError t r : ℝ) ≤
       M * t * (Real.log t) ^ (-D)) :
@@ -314,7 +318,7 @@ private theorem primeThetaAP_error_of_endpoint (D M : ℝ) {t : ℝ}
       exact add_le_add hremoveBound (hclass.trans hEP)
     _ ≤ M * t * (Real.log t) ^ (-D) + 1 + 2 * Real.sqrt t * Real.log t := by linarith
 
-private theorem primePowerTail_small (D : ℝ) (hD : 0 < D) :
+theorem primePowerTail_small (D : ℝ) (hD : 0 < D) :
     ∀ᶠ t : ℝ in atTop,
       1 + 2 * Real.sqrt t * Real.log t ≤ 3 * t * (Real.log t) ^ (-D) := by
   have hlogpow := OAI.LargePrimeGaps.eventually_log_rpow_le_rpow (D + 1)
@@ -359,7 +363,7 @@ private theorem primePowerTail_small (D : ℝ) (hD : 0 < D) :
       rw [Real.rpow_neg hlogpos.le]
       ring
 
-private theorem primeThetaAP_error_of_BV_bound (D b M : ℝ) {t : ℝ}
+theorem primeThetaAP_error_of_BV_bound (D b M : ℝ) {t : ℝ}
     (ht : 2 ≤ t) (r a : ℕ) (hr : 1 ≤ r) (ha : Nat.Coprime a r)
     (hcut : (r : ℝ) ≤ t ^ (1 / 2 : ℝ) * (Real.log t) ^ (-b))
     (hBV : (∑ q ∈ Finset.Icc 1
@@ -383,7 +387,7 @@ private theorem primeThetaAP_error_of_BV_bound (D b M : ℝ) {t : ℝ}
       nlinarith [htail]
     _ = (M + 3) * t * (Real.log t) ^ (-D) := by ring
 
-private theorem exists_primeThetaAP_profile (A C : ℝ) (hA : 0 < A) (hC : 0 < C) :
+theorem exists_primeThetaAP_profile (A C : ℝ) (hA : 0 < A) (hC : 0 < C) :
     ∃ b Kθ Y₀ : ℝ, 0 < b ∧ 0 < Kθ ∧ Real.exp 4 ≤ Y₀ ∧
       ∀ y : ℝ, Y₀ ≤ y → ∀ r a : ℕ, 1 ≤ r →
         (r : ℝ) ≤ (Real.log y) ^ C → Nat.Coprime a r →
@@ -477,7 +481,7 @@ private theorem exists_primeThetaAP_profile (A C : ℝ) (hA : 0 < A) (hC : 0 < C
   have hprofile := primeThetaAP_error_of_BV_bound D b M ht2 r a hr ha hcut' hBvt htail
   simpa [D] using hprofile
 
-private theorem primeCountAP_error_identity (r a : ℕ) (hr : 1 ≤ r)
+theorem primeCountAP_error_identity (r a : ℕ) (hr : 1 ≤ r)
     {y : ℝ} (hy : 2 ≤ y) :
     primeCountAP r a y - Erdos821.Blueprint.li y / (r.totient : ℝ) =
       (primeThetaAP r a y - y / (r.totient : ℝ)) / Real.log y +
@@ -542,7 +546,7 @@ private theorem primeCountAP_error_identity (r a : ℕ) (hr : 1 ≤ r)
   field_simp [hlogy.ne', hlog2.ne', hφ.ne']
   ring
 
-private theorem primeCountAP_error_from_thetaProfile (r a : ℕ) (hr : 1 ≤ r)
+theorem primeCountAP_error_from_thetaProfile (r a : ℕ) (hr : 1 ≤ r)
     (A D Kθ : ℝ) (hA : 0 < A) (hD : A ≤ D) (hDpos : 0 < D)
     (hKθ : 0 ≤ Kθ) {y : ℝ} (hy : Real.exp 4 ≤ y)
     (hyAbsorb : (Real.log y) ^ A ≤ Real.sqrt y)

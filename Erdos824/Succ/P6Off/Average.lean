@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.Characters
+module
+
+public import Erdos824.Succ.P6Off.Characters
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 

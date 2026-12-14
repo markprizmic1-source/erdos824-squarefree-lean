@@ -1,6 +1,10 @@
-import Erdos821.P7.FreeSlotMass
-import Erdos821.P7.PrimeWindowTask
-import Erdos821.P7.Pointwise
+module
+
+public import Erdos821.P7.FreeSlotMass
+public import Erdos821.P7.PrimeWindowTask
+public import Erdos821.P7.Pointwise
+
+@[expose] public section
 
 noncomputable section
 open Filter

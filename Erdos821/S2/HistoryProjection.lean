@@ -1,5 +1,9 @@
-import Erdos821.S2.LiveGrowth
-import Erdos821.S2.ResiduePaths
+module
+
+public import Erdos821.S2.LiveGrowth
+public import Erdos821.S2.ResiduePaths
+
+@[expose] public section
 
 /-! Forgetting a distinct memory history gives a compatible physical label path. -/
 

@@ -1,8 +1,12 @@
-import Erdos824.Succ.P6Off.Convolution
-import Erdos824.Succ.P6Off.Discrepancy
-import Erdos824.Succ.P6Off.Rough
-import Erdos821.P5.Basic
-import Erdos821.S56.BlueprintInvariant
+module
+
+public import Erdos824.Succ.P6Off.Convolution
+public import Erdos824.Succ.P6Off.Discrepancy
+public import Erdos824.Succ.P6Off.Rough
+public import Erdos821.P5.Basic
+public import Erdos821.S56.BlueprintInvariant
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

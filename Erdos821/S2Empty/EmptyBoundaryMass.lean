@@ -1,5 +1,9 @@
-import Erdos821.S2.AnalyticParametersTasks
-import Erdos821.S2Empty.FiniteProducts
+module
+
+public import Erdos821.S2.AnalyticParametersTasks
+public import Erdos821.S2Empty.FiniteProducts
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

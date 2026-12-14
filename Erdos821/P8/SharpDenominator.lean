@@ -1,4 +1,8 @@
-import Erdos821.P8.ProxyDenominator
+module
+
+public import Erdos821.P8.ProxyDenominator
+
+@[expose] public section
 
 noncomputable section
 open Filter

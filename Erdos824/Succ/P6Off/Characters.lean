@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.DivisorDyad
-import Erdos821.S56.CharacterCongruence
+module
+
+public import Erdos824.Succ.P6Off.DivisorDyad
+public import Erdos821.S56.CharacterCongruence
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

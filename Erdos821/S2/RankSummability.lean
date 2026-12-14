@@ -1,4 +1,8 @@
-import Erdos821.S2.HighRankTask
+module
+
+public import Erdos821.S2.HighRankTask
+
+@[expose] public section
 
 /-! Every equality-rank expression at a finite cutoff is genuinely summable. -/
 

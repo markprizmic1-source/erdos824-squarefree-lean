@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.FrequencyDyad
+module
+
+public import Erdos824.Succ.P6Off.FrequencyDyad
+
+@[expose] public section
 noncomputable section
 open Filter
 

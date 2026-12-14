@@ -1,4 +1,8 @@
-import Erdos821.S2.CycleBlocks
+module
+
+public import Erdos821.S2.CycleBlocks
+
+@[expose] public section
 
 /-! Counting cycles on a prescribed support by fixing their first address. -/
 

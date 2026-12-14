@@ -1,4 +1,8 @@
-import Erdos821.P7Band.Geometry
+module
+
+public import Erdos821.P7Band.Geometry
+
+@[expose] public section
 
 /-! Proof of `Erdos821.P7Core.BandGeometryTask`: the explicit prime-band family. -/
 

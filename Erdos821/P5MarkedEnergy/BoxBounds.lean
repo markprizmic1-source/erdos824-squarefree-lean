@@ -1,5 +1,9 @@
-import Erdos821.P5MarkedEnergy.BoxIdentity
-import Erdos821.P5MarkedEnergy.Weights
+module
+
+public import Erdos821.P5MarkedEnergy.BoxIdentity
+public import Erdos821.P5MarkedEnergy.Weights
+
+@[expose] public section
 
 /-! Weighted mean values of box polynomials. -/
 

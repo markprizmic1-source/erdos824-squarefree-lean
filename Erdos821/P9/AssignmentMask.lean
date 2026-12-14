@@ -1,4 +1,8 @@
-import Erdos821.P9.GlobalAssignmentMajorant
+module
+
+public import Erdos821.P9.GlobalAssignmentMajorant
+
+@[expose] public section
 
 open scoped BigOperators
 

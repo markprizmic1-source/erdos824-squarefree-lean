@@ -1,6 +1,10 @@
-import Erdos821.S2.ConfigurationSum
-import Erdos821.P3Live.Anchors
-import Erdos821.P3Live.SpanMemory
+module
+
+public import Erdos821.S2.ConfigurationSum
+public import Erdos821.P3Live.Anchors
+public import Erdos821.P3Live.SpanMemory
+
+@[expose] public section
 
 /-! Instantiate the accepted anchor and inverse edge-memory proofs. -/
 

@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanEdge
+module
+
+public import Erdos821.S2.SpanEdge
+
+@[expose] public section
 
 /-! The remaining inverse-edge equality, separated from gates and hit tests. -/
 

@@ -1,4 +1,8 @@
-import Erdos821.P9.Assignment
+module
+
+public import Erdos821.P9.Assignment
+
+@[expose] public section
 
 open scoped BigOperators
 

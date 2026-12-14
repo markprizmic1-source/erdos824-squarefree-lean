@@ -1,5 +1,9 @@
-import Erdos821.S2.AbsoluteRootTask
-import Erdos821.P3Tail.MemoryTail
+module
+
+public import Erdos821.S2.AbsoluteRootTask
+public import Erdos821.P3Tail.MemoryTail
+
+@[expose] public section
 
 /-! Absolute bounds for the closed residue paths. -/
 

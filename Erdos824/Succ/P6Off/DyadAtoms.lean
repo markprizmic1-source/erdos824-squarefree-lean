@@ -1,7 +1,11 @@
-import Erdos824.Succ.P6Off.FrequencyDyad
-import Erdos824.Succ.P6Off.FourierSum
-import Erdos824.Succ.P6Off.DeterminantDyads
-import Erdos824.Succ.P6Off.TailTask
+module
+
+public import Erdos824.Succ.P6Off.FrequencyDyad
+public import Erdos824.Succ.P6Off.FourierSum
+public import Erdos824.Succ.P6Off.DeterminantDyads
+public import Erdos824.Succ.P6Off.TailTask
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

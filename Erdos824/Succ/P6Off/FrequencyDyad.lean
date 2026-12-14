@@ -1,7 +1,11 @@
-import Erdos824.Succ.P6Off.FrequencyPairing
-import Erdos824.Succ.P6Off.ZSupport
-import Erdos824.Succ.P6Off.Average
-import Erdos824.Succ.P6Off.ShiftBound
+module
+
+public import Erdos824.Succ.P6Off.FrequencyPairing
+public import Erdos824.Succ.P6Off.ZSupport
+public import Erdos824.Succ.P6Off.Average
+public import Erdos824.Succ.P6Off.ShiftBound
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

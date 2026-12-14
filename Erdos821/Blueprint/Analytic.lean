@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Planning interfaces for §§3–4. These declarations are deliberately not an
 acceptance artifact: lemma proofs are placeholders, definitions are complete.

@@ -1,6 +1,10 @@
-import Erdos821.P5.PartialSummation
-import Erdos821.P5.Tasks
-import Erdos821.Classical.DerivativeTests
+module
+
+public import Erdos821.P5.PartialSummation
+public import Erdos821.P5.Tasks
+public import Erdos821.Classical.DerivativeTests
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

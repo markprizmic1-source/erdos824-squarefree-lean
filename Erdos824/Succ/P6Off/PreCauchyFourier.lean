@@ -1,6 +1,10 @@
-import Erdos824.Succ.S56.SlotSplitTasks
-import Erdos824.Succ.S56.FourierCost
-import Erdos824.Succ.S56.SmoothAllocation
+module
+
+public import Erdos824.Succ.S56.SlotSplitTasks
+public import Erdos824.Succ.S56.FourierCost
+public import Erdos824.Succ.S56.SmoothAllocation
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped BigOperators

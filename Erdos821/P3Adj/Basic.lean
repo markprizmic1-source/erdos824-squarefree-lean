@@ -1,5 +1,9 @@
-import Erdos821.S2.MemoryGhost
-import Erdos821.Blueprint.Graph
+module
+
+public import Erdos821.S2.MemoryGhost
+public import Erdos821.Blueprint.Graph
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -23,7 +27,7 @@ lemma count_eq_card_filter (z : P.Memory g) (u : P.Particle g) :
   let v : List.Vector (P.Particle g) z.card := ⟨z.toList, by rw [hlen]⟩
   have hvec : v.toList.count u = z.toList.count u := rfl
   have hcard := Fin.card_filter_univ_eq_vector_get_eq_count u v
-  rw [← hvec, ← hcard]
+  rw [← hvec, hcard]
   have heq : ∀ i : Fin z.card, v.get i = memoryEntry z i := by
     intro i
     unfold memoryEntry

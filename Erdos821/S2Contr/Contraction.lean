@@ -1,4 +1,8 @@
-import Erdos821.S2.ContractionTask
+module
+
+public import Erdos821.S2.ContractionTask
+
+@[expose] public section
 
 open Filter
 open Erdos821.Blueprint.Graph
@@ -21,7 +25,7 @@ theorem normBound_mono {α : Type*} {mass : α → ℝ} {K : α → α → ℂ}
         exact Real.sqrt_nonneg _
       · exact Real.sqrt_nonneg _
 
-private theorem choose_lower_linear (ell : ℕ) (hell : 0 < ell) (J : ℕ) :
+theorem choose_lower_linear (ell : ℕ) (hell : 0 < ell) (J : ℕ) :
     J + 1 ≤ Nat.choose (J + ell) ell := by
   induction J with
   | zero => simp
@@ -40,7 +44,7 @@ private theorem choose_lower_linear (ell : ℕ) (hell : 0 < ell) (J : ℕ) :
     rw [hrec]
     omega
 
-private theorem log_choose_tendsto (ell : ℕ) (hell : 0 < ell) :
+theorem log_choose_tendsto (ell : ℕ) (hell : 0 < ell) :
     Tendsto (fun J : ℕ => Real.log (Nat.choose (J + ell) ell : ℝ)) atTop atTop := by
   have hsucc : Tendsto (fun J : ℕ => J + 1) atTop atTop := by
     apply Filter.tendsto_atTop.2
@@ -57,7 +61,7 @@ private theorem log_choose_tendsto (ell : ℕ) (hell : 0 < ell) :
   · positivity
   · exact_mod_cast choose_lower_linear ell hell J
 
-private theorem omission_power_lower (F : FixedData) (P : PrimeGroups)
+theorem omission_power_lower (F : FixedData) (P : PrimeGroups)
     (J : ℕ) (x : ℝ) (hL : 0 < L x)
     (hsmall : F.c₀ * T x ≤ (P.smallGroups.card : ℝ)) :
     (L x) ^ (F.c₀ * Real.log (Nat.choose (J + F.ell) F.ell : ℝ)) ≤
@@ -90,14 +94,14 @@ private theorem omission_power_lower (F : FixedData) (P : PrimeGroups)
       Real.exp_le_exp.mpr hlog
     _ = (omissionNumber F P J : ℝ) := Real.exp_log hOpos
 
-private theorem rpow_mono_exp {x a b : ℝ} (hx : 1 ≤ x) (hab : a ≤ b) :
+theorem rpow_mono_exp {x a b : ℝ} (hx : 1 ≤ x) (hab : a ≤ b) :
     x ^ a ≤ x ^ b := by
   have hxpos : 0 < x := lt_of_lt_of_le zero_lt_one hx
   rw [Real.rpow_def_of_pos hxpos, Real.rpow_def_of_pos hxpos]
   apply Real.exp_le_exp.mpr
   exact mul_le_mul_of_nonneg_left hab (Real.log_nonneg hx)
 
-private theorem gap_two_bound (x G : ℝ) (hx : 4 ≤ x) :
+theorem gap_two_bound (x G : ℝ) (hx : 4 ≤ x) :
     4 * x ^ (-G - 2) ≤ (1 / 2 : ℝ) * x ^ (-G) := by
   have hxpos : 0 < x := by linarith
   have hx2 : 8 ≤ x ^ (2 : ℕ) := by nlinarith [sq_nonneg (x - 4)]
@@ -116,7 +120,7 @@ private theorem gap_two_bound (x G : ℝ) (hx : 4 ≤ x) :
     _ ≤ (1 / 2 : ℝ) * x ^ (-G) :=
       mul_le_mul_of_nonneg_right hfrac (Real.rpow_nonneg hxpos.le _)
 
-private theorem gap_four_bound (x G : ℝ) (hx : 4 ≤ x) :
+theorem gap_four_bound (x G : ℝ) (hx : 4 ≤ x) :
     2 * x ^ (-G - 4) ≤ (1 / 2 : ℝ) * x ^ (-G) := by
   have hxpos : 0 < x := by linarith
   have hx2 : 8 ≤ x ^ (2 : ℕ) := by nlinarith [sq_nonneg (x - 4)]
@@ -137,7 +141,7 @@ private theorem gap_four_bound (x G : ℝ) (hx : 4 ≤ x) :
     _ ≤ (1 / 2 : ℝ) * x ^ (-G) :=
       mul_le_mul_of_nonneg_right hfrac (Real.rpow_nonneg hxpos.le _)
 
-private theorem rare_decay_bound (F : FixedData) (P : PrimeGroups) (J : ℕ)
+theorem rare_decay_bound (F : FixedData) (P : PrimeGroups) (J : ℕ)
     (Ca G : ℝ) (x : ℝ) (hL : 4 ≤ L x)
     (hsmall : F.c₀ * T x ≤ (P.smallGroups.card : ℝ))
     (hgain : Ca + G + 3 < (F.c₀ / 2) *
@@ -227,7 +231,7 @@ private theorem rare_decay_bound (F : FixedData) (P : PrimeGroups) (J : ℕ)
         _ ≤ _ := mul_le_mul_of_nonneg_left hpow (by norm_num)
     _ ≤ _ := gap_two_bound (L x) G hL
 
-private theorem clean_decay_bound (G Eid Cs x : ℝ) (hL : 4 ≤ x)
+theorem clean_decay_bound (G Eid Cs x : ℝ) (hL : 4 ≤ x)
     (hEid : G + Cs + 4 ≤ Eid) :
     2 * x ^ (-Eid + Cs) ≤ (1 / 2 : ℝ) * x ^ (-G) := by
   have hExp : -Eid + Cs ≤ -G - 4 := by linarith
@@ -307,7 +311,7 @@ theorem WholeEdgeContractionTask_proof (F : FixedData) (r : MemoryParameters F) 
     have hAll := Erdos821.S2Core.memoryEdgeKernel_all A (N x) r.rho theta i
       (fun _ _ _ => (1 : ℂ)) s t
     by_cases hkeep : keep s ∧ keep t
-    · simp only [projectKernel, if_pos hkeep]
+    · simp only [projectKernel, if_pos hkeep, and_self]
       exact hAll
     · simp [projectKernel, hkeep]
   have hCleanNorm : NormBound (P.memoryMass F J (N x)) Kclean

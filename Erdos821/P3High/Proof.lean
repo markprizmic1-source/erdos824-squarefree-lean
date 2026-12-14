@@ -1,5 +1,9 @@
-import Erdos821.P3High.Assignments
-import Erdos821.S2Gpar.GhostAnalyticParameters
+module
+
+public import Erdos821.P3High.Assignments
+public import Erdos821.S2Gpar.GhostAnalyticParameters
+
+@[expose] public section
 
 /-! Assembly of the high-rank equality contribution: conditional rows from the literal
 ghost/edge choices, the analytic ghost parameters, and the empty boundary mass. -/

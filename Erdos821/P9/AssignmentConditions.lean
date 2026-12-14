@@ -1,4 +1,8 @@
-import Erdos821.P9.AssignmentMask
+module
+
+public import Erdos821.P9.AssignmentMask
+
+@[expose] public section
 
 open scoped BigOperators
 

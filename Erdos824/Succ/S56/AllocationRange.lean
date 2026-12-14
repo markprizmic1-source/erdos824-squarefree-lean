@@ -1,6 +1,10 @@
-import Erdos821.S56.NextBand
-import Erdos821.S56.GeometricScales
-import Erdos824.Succ.S56.Transitions
+module
+
+public import Erdos821.S56.NextBand
+public import Erdos821.S56.GeometricScales
+public import Erdos824.Succ.S56.Transitions
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

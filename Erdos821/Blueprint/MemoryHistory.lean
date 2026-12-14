@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.ResiduePaths
+module
+
+public import Erdos821.Blueprint.ResiduePaths
+
+@[expose] public section
 
 /-! Expanded histories record births before global distinctness is imposed. -/
 

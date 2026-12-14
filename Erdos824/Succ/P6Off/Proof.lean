@@ -1,8 +1,12 @@
-import Erdos824.Succ.P6Off.Driver
-import Erdos824.Succ.P6Off.ReindexBridge
-import Erdos824.Succ.P6Off.SeparationBridge
-import Erdos824.Succ.P6Off.TailBridge
-import Erdos824.Succ.P6Off.AbsoluteBridge
+module
+
+public import Erdos824.Succ.P6Off.Driver
+public import Erdos824.Succ.P6Off.ReindexBridge
+public import Erdos824.Succ.P6Off.SeparationBridge
+public import Erdos824.Succ.P6Off.TailBridge
+public import Erdos824.Succ.P6Off.AbsoluteBridge
+
+@[expose] public section
 namespace Erdos824.Succ.P6Off
 
 /-- The literal off-diagonal estimate, with all derivative data and K₀ fixed

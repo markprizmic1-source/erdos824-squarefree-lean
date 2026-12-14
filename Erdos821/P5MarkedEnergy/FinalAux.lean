@@ -1,4 +1,8 @@
-import Erdos821.P5MarkedEnergy.FinalPiece
+module
+
+public import Erdos821.P5MarkedEnergy.FinalPiece
+
+@[expose] public section
 
 /-! The two square sums of the final assembly: the square-multiple error and
 the coefficient square sum of one piece. -/

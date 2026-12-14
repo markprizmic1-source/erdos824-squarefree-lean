@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.PreCauchyFourier
-import Erdos824.Succ.S56.WeightBound
+module
+
+public import Erdos824.Succ.P6Off.PreCauchyFourier
+public import Erdos824.Succ.S56.WeightBound
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped BigOperators

@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Graph
+module
+
+public import Erdos821.Blueprint.Graph
+
+@[expose] public section
 
 /-! A birth event is an average of products of local modulus-at-most-one multipliers.
 

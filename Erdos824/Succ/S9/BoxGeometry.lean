@@ -1,4 +1,8 @@
-import Erdos824.Succ.Blueprint.Balanced
+module
+
+public import Erdos824.Succ.Blueprint.Balanced
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

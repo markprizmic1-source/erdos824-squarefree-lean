@@ -1,5 +1,9 @@
-import Erdos821.P7Char.Task
-import Erdos821.S56.GroupParts
+module
+
+public import Erdos821.P7Char.Task
+public import Erdos821.S56.GroupParts
+
+@[expose] public section
 
 /-! Extraction of one pure slot from the candidate weight:
 `weight(u) = ∑_{p ∈ slot, p ∣ u} β(u/p)`, and the resulting bilinear form. -/

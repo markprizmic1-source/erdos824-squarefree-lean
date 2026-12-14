@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.FiniteFourier
+module
+
+public import Erdos821.P3Clean.FiniteFourier
+
+@[expose] public section
 
 /-! Unit character factors can be absorbed into the ideal frequency. -/
 

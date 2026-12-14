@@ -1,7 +1,11 @@
-import Erdos821.S56.HarmonicQ
-import Erdos821.S56.PrimeHarmonicBand
-import Erdos821.S56.GeometricScales
-import Erdos824.Succ.S56.PureCoefficients
+module
+
+public import Erdos821.S56.HarmonicQ
+public import Erdos821.S56.PrimeHarmonicBand
+public import Erdos821.S56.GeometricScales
+public import Erdos824.Succ.S56.PureCoefficients
+
+@[expose] public section
 noncomputable section
 open Filter
 open scoped BigOperators

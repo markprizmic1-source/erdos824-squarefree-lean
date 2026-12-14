@@ -1,5 +1,9 @@
-import Erdos821.S2.SpanSumTask
-import Erdos821.Leaves.OrphanExp
+module
+
+public import Erdos821.S2.SpanSumTask
+public import Erdos821.Leaves.OrphanExp
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -175,7 +179,7 @@ theorem inactive_span_sum
     by_cases hpairs : birth < stop ∧ h birth = h stop
     · rw [ResiduePath.spanWeight, if_pos ((hvalid birth stop).2 hpairs)]
       simp_rw [hcast]
-      simp only [pairTerm, if_pos hpairs]
+      simp only [pairTerm, if_pos hpairs, and_self]
       rw [hactive]
       have hfilter :
           Finset.univ.filter (fun t : Fin (n + 1) =>

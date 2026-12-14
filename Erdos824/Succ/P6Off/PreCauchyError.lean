@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.PreCauchyAllocation
-import Erdos824.Succ.S56.PreCauchyTask
+module
+
+public import Erdos824.Succ.P6Off.PreCauchyAllocation
+public import Erdos824.Succ.S56.PreCauchyTask
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped BigOperators

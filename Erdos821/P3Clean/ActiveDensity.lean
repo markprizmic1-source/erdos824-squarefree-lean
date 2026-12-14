@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.BigRefresh
-import Erdos821.P3Clean.DensityIdentification
+module
+
+public import Erdos821.P3Clean.BigRefresh
+public import Erdos821.P3Clean.DensityIdentification
+
+@[expose] public section
 
 /-! Density factors for the tilted active labels and their fresh integrations. -/
 

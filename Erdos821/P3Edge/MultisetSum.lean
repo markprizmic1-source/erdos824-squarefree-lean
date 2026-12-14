@@ -1,4 +1,8 @@
-import Erdos821.P3Edge.BoundedMem
+module
+
+public import Erdos821.P3Edge.BoundedMem
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

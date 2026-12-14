@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Proxy
+module
+
+public import Erdos821.Blueprint.Proxy
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators ENNReal
@@ -158,7 +162,7 @@ lemma jointMeasurable_dens (l : ℕ) :
     have h2 : MeasurableSet {p : ℝ × (Fin (l - 1) → ℝ) | (∑ i, p.2 i) ≤ (1 - p.1) - p.1} := by
       have hcont : Continuous (fun p : ℝ × (Fin (l - 1) → ℝ) => (∑ i, p.2 i) + 2 * p.1) := by
         have hs : Continuous (fun p : ℝ × (Fin (l - 1) → ℝ) => ∑ i, p.2 i) :=
-          continuous_finset_sum _ (fun i _ => (continuous_apply i).comp continuous_snd)
+          continuous_finsetSum _ (fun i _ => (continuous_apply i).comp continuous_snd)
         exact hs.add (continuous_const.mul continuous_fst)
       have hmeas : Measurable (fun p : ℝ × (Fin (l - 1) → ℝ) => (∑ i, p.2 i) + 2 * p.1) :=
         hcont.measurable

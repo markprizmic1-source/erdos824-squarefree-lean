@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.PermutationSplit
-import Erdos821.P3Clean.RawNormAssembly
+module
+
+public import Erdos821.P3Clean.PermutationSplit
+public import Erdos821.P3Clean.RawNormAssembly
+
+@[expose] public section
 
 /-! Big symmetrization remains inside the exact conditioned family. -/
 

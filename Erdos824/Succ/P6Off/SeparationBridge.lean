@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.PulledCutoff
-import Erdos824.Succ.P6Cut.Separation
+module
+
+public import Erdos824.Succ.P6Off.PulledCutoff
+public import Erdos824.Succ.P6Cut.Separation
+
+@[expose] public section
 namespace Erdos824.Succ.P6Off
 
 theorem pulledCutoffSeparationTask_proof : PulledCutoffSeparationTask :=

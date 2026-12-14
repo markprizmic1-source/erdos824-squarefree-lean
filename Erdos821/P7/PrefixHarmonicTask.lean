@@ -1,4 +1,8 @@
-import Erdos821.P7.PlacementTask
+module
+
+public import Erdos821.P7.PlacementTask
+
+@[expose] public section
 
 noncomputable section
 open Filter

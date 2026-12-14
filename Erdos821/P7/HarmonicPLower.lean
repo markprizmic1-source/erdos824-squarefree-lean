@@ -1,5 +1,9 @@
-import Erdos821.P7.HarmonicP
-import Erdos821.S56.GroupParts
+module
+
+public import Erdos821.P7.HarmonicP
+public import Erdos821.S56.GroupParts
+
+@[expose] public section
 
 noncomputable section
 open Filter

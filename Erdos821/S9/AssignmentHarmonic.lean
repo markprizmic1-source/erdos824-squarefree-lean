@@ -1,5 +1,9 @@
-import Erdos821.S9.AssignmentModel
-import Erdos821.P9.AssignmentBounds
+module
+
+public import Erdos821.S9.AssignmentModel
+public import Erdos821.P9.AssignmentBounds
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

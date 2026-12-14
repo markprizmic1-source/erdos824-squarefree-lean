@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Analytic
+module
+
+public import Erdos821.Blueprint.Analytic
+
+@[expose] public section
 
 open MeasureTheory
 open scoped BigOperators ContDiff

@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanLifecycle
+module
+
+public import Erdos821.S2.SpanLifecycle
+
+@[expose] public section
 
 /-! Prime lookup in a memory with no repeated prime values. -/
 

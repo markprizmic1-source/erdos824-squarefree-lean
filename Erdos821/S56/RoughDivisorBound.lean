@@ -1,5 +1,9 @@
-import Erdos821.P5Div.Basic
-import Erdos821.S56.BandSize
+module
+
+public import Erdos821.P5Div.Basic
+public import Erdos821.S56.BandSize
+
+@[expose] public section
 
 noncomputable section
 open Filter

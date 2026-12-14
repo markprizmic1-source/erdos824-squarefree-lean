@@ -1,4 +1,8 @@
-import Erdos821.S2.BatchOrders
+module
+
+public import Erdos821.S2.BatchOrders
+
+@[expose] public section
 
 /-! Full histories retain all ghost-batch orderings with the same weight. -/
 

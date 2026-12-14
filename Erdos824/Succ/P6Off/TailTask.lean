@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.AbsoluteTask
-import Erdos824.Succ.S56.Separated
+module
+
+public import Erdos824.Succ.P6Off.AbsoluteTask
+public import Erdos824.Succ.S56.Separated
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 open Filter

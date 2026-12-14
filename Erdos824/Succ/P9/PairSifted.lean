@@ -1,5 +1,9 @@
-import Erdos824.Succ.P9.PairSieveData
-import Erdos821.P9.PairGrid
+module
+
+public import Erdos824.Succ.P9.PairSieveData
+public import Erdos821.P9.PairGrid
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -12,7 +16,7 @@ open Erdos821.Blueprint
 open Erdos821.Blueprint.Analytic
 open Erdos821.P9Core
 
-private theorem natCast_zmod_zero_dvd (p n : ℕ) [NeZero p]
+theorem natCast_zmod_zero_dvd (p n : ℕ) [NeZero p]
     (h : (n : ZMod p) = 0) : p ∣ n := by
   have hmod := (natCast_zmod_eq_iff_mod_eq_val p n 0).mp h
   exact Nat.dvd_of_mod_eq_zero (by simpa using hmod)

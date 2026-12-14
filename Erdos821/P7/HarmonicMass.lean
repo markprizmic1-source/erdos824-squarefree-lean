@@ -1,5 +1,9 @@
-import Erdos821.P7.LiteralMass
-import Erdos821.P7.HarmonicP
+module
+
+public import Erdos821.P7.LiteralMass
+public import Erdos821.P7.HarmonicP
+
+@[expose] public section
 
 noncomputable section
 open Filter

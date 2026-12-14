@@ -1,5 +1,9 @@
-import Erdos821.S2.TransferenceAssemblyTask
-import Erdos821.P3.PhysicalSchur
+module
+
+public import Erdos821.S2.TransferenceAssemblyTask
+public import Erdos821.P3.PhysicalSchur
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -31,7 +35,7 @@ lemma physicalRaw_true_eq_ofReal_absolutePhysicalRawReal
   classical
   by_cases hphys : P.physical (J + F.ell) z.1 z.2 ∧
       P.physical (J + F.ell) z'.1 z'.2
-  · simp only [absolutePhysicalRawReal, Model.physicalRaw, if_pos hphys, if_true]
+  · simp only [absolutePhysicalRawReal, Model.physicalRaw, if_pos hphys, and_self, if_true]
     simp only [Complex.ofReal_sum]
     apply Finset.sum_congr rfl
     intro v hv

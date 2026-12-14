@@ -1,4 +1,8 @@
-import Erdos821.P3Edge.RowFinite
+module
+
+public import Erdos821.P3Edge.RowFinite
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

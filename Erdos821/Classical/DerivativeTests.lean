@@ -1,8 +1,12 @@
-import Mathlib
-import Erdos821.Blueprint.Classical
-import OAI.NumberTheory.EgyptianFractions.DiscreteFirstDerivative
-import OAI.NumberTheory.EgyptianFractions.DiscreteSecondDerivative
-import OAI.NumberTheory.EgyptianFractions.SecondDifference
+module
+
+public import Mathlib
+public import Erdos821.Blueprint.Classical
+public import OAI.NumberTheory.EgyptianFractions.DiscreteFirstDerivative
+public import OAI.NumberTheory.EgyptianFractions.DiscreteSecondDerivative
+public import OAI.NumberTheory.EgyptianFractions.SecondDifference
+
+@[expose] public section
 
 /-!
 # Elementary derivative tests for exponential sums
@@ -35,14 +39,14 @@ def DerivativeTests : Prop :=
     ‖∑ n ∈ Finset.Icc ⌈lo⌉ ⌊hi⌋, e (f n)‖ ≤
       K * ((hi - lo + 1) * Real.sqrt lam + (Real.sqrt lam)⁻¹))
 
-private lemma e_eq_phase (t : ℝ) :
+lemma e_eq_phase (t : ℝ) :
     e t = OAI.Problem337.ExponentialSum.phase t := by
   unfold e OAI.Problem337.ExponentialSum.phase
   congr 1
   push_cast
   ring
 
-private lemma slope_on_unit_interval (f : ℝ → ℝ) (lo hi x : ℝ)
+lemma slope_on_unit_interval (f : ℝ → ℝ) (lo hi x : ℝ)
     (hf : DifferentiableOn ℝ f (Set.Icc lo hi)) (hlo : lo ≤ x) (hhi : x + 1 ≤ hi) :
     ∃ c ∈ Set.Ioo x (x + 1), deriv f c = f (x + 1) - f x := by
   have hsub : Set.Icc x (x + 1) ⊆ Set.Icc lo hi := by
@@ -55,7 +59,7 @@ private lemma slope_on_unit_interval (f : ℝ → ℝ) (lo hi x : ℝ)
   have hx : (x + 1) - x = (1 : ℝ) := by ring
   rw [hx, div_one]
 
-private lemma expSum_int_Icc_eq_range (a b : ℤ) (N : ℕ)
+lemma expSum_int_Icc_eq_range (a b : ℤ) (N : ℕ)
     (hN : (b + 1 - a).toNat = N) (z : ℤ → ℂ) :
     (∑ n ∈ Finset.Icc a b, z n) =
       ∑ i ∈ Finset.range N, z (a + (i : ℤ)) := by
@@ -65,7 +69,7 @@ private lemma expSum_int_Icc_eq_range (a b : ℤ) (N : ℕ)
   simp only [Function.Embedding.trans_apply, Nat.castEmbedding_apply,
     addLeftEmbedding_apply]
 
-private lemma sqrt_plus_inv_sqrt_ge_two {lam : ℝ} (hlam : 0 < lam) :
+lemma sqrt_plus_inv_sqrt_ge_two {lam : ℝ} (hlam : 0 < lam) :
     2 ≤ Real.sqrt lam + 1 / Real.sqrt lam := by
   have hs : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hlam
   have hprod : Real.sqrt lam * (1 / Real.sqrt lam) = 1 := by field_simp
@@ -244,7 +248,7 @@ theorem kusmin_landau_part :
       rw [he, Finset.sum_empty, norm_zero]
       positivity
 
-private lemma contDiffAt_deriv_interior {lo hi : ℝ} {f : ℝ → ℝ} {y : ℝ}
+lemma contDiffAt_deriv_interior {lo hi : ℝ} {f : ℝ → ℝ} {y : ℝ}
     (hf : ContDiffOn ℝ 2 f (Set.Icc lo hi)) (hy : y ∈ Set.Ioo lo hi) :
     ContDiffAt ℝ 1 (deriv f) y := by
   have hyInt : y ∈ interior (Set.Icc lo hi) := by
@@ -253,7 +257,7 @@ private lemma contDiffAt_deriv_interior {lo hi : ℝ} {f : ℝ → ℝ} {y : ℝ
     Filter.mem_of_superset (isOpen_interior.mem_nhds hyInt) interior_subset
   exact (hf.contDiffAt hyNhds).derivWithin (by norm_num)
 
-private lemma hasDerivAt_interior {lo hi : ℝ} {f : ℝ → ℝ} {y : ℝ}
+lemma hasDerivAt_interior {lo hi : ℝ} {f : ℝ → ℝ} {y : ℝ}
     (hf : ContDiffOn ℝ 2 f (Set.Icc lo hi)) (hy : y ∈ Set.Ioo lo hi) :
     HasDerivAt f (deriv f y) y := by
   have hyInt : y ∈ interior (Set.Icc lo hi) := by
@@ -262,14 +266,14 @@ private lemma hasDerivAt_interior {lo hi : ℝ} {f : ℝ → ℝ} {y : ℝ}
     Filter.mem_of_superset (isOpen_interior.mem_nhds hyInt) interior_subset
   exact (hf.contDiffAt hyNhds).differentiableAt (by norm_num) |>.hasDerivAt
 
-private lemma hasDerivAt_deriv_interior {lo hi : ℝ} {f : ℝ → ℝ} {y : ℝ}
+lemma hasDerivAt_deriv_interior {lo hi : ℝ} {f : ℝ → ℝ} {y : ℝ}
     (hf : ContDiffOn ℝ 2 f (Set.Icc lo hi)) (hy : y ∈ Set.Ioo lo hi) :
     HasDerivAt (deriv f) (iteratedDeriv 2 f y) y := by
   have hh :=
     ((contDiffAt_deriv_interior hf hy).differentiableAt (by norm_num)).hasDerivAt
   simpa [iteratedDeriv_succ, iteratedDeriv_one] using hh
 
-private lemma second_difference_eq_iteratedDeriv {lo hi : ℝ} {f : ℝ → ℝ}
+lemma second_difference_eq_iteratedDeriv {lo hi : ℝ} {f : ℝ → ℝ}
     (hf : ContDiffOn ℝ 2 f (Set.Icc lo hi)) {x : ℝ}
     (hlo : lo ≤ x) (hhi : x + 2 ≤ hi) :
     ∃ d ∈ Set.Ioo x (x + 2),
@@ -338,7 +342,7 @@ private lemma second_difference_eq_iteratedDeriv {lo hi : ℝ} {f : ℝ → ℝ}
     _ = deriv (deriv f) d := hdd'.symm
     _ = iteratedDeriv 2 f d := hderiv2
 
-private lemma second_difference_bounds_of_contDiff {lo hi : ℝ} {f : ℝ → ℝ}
+lemma second_difference_bounds_of_contDiff {lo hi : ℝ} {f : ℝ → ℝ}
     (hf : ContDiffOn ℝ 2 f (Set.Icc lo hi)) {x L U : ℝ}
     (hlo : lo ≤ x) (hhi : x + 2 ≤ hi)
     (hbound : ∀ y ∈ Set.Ioo lo hi, L ≤ iteratedDeriv 2 f y ∧
@@ -349,7 +353,7 @@ private lemma second_difference_bounds_of_contDiff {lo hi : ℝ} {f : ℝ → �
   rw [heq]
   exact hbound d ⟨lt_of_le_of_lt hlo hd.1, lt_of_lt_of_le hd.2 hhi⟩
 
-private lemma discrete_second_derivative_bound_of_contDiff {lo hi x lam A : ℝ}
+lemma discrete_second_derivative_bound_of_contDiff {lo hi x lam A : ℝ}
     {f : ℝ → ℝ} (N : ℕ) (hf : ContDiffOn ℝ 2 f (Set.Icc lo hi))
     (hlo : lo ≤ x) (hhi : x + N ≤ hi) (hlam : 0 < lam)
     (hlam1 : lam ≤ 1) (hA : 0 ≤ A)

@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanSumTask
+module
+
+public import Erdos821.S2.SpanSumTask
+
+@[expose] public section
 
 /-! Sum independent finite prime lifespans and restore their baseline factors. -/
 

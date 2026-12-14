@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.BigRefresh
-import Erdos821.P3Clean.IdealMultiplier
+module
+
+public import Erdos821.P3Clean.BigRefresh
+public import Erdos821.P3Clean.IdealMultiplier
+
+@[expose] public section
 
 /-! Auxiliary-coordinate marginals and a uniform collision union bound. -/
 

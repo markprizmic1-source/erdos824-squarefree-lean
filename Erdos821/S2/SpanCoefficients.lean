@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanHistory
+module
+
+public import Erdos821.S2.SpanHistory
+
+@[expose] public section
 
 /-! Signed coefficients and phases are unchanged by the lifespan construction. -/
 

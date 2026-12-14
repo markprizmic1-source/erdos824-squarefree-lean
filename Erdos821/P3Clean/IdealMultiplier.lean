@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.PatternAmplitude
-import Erdos821.P3Clean.ProbabilitySchur
+module
+
+public import Erdos821.P3Clean.PatternAmplitude
+public import Erdos821.P3Clean.ProbabilitySchur
+
+@[expose] public section
 
 /-! Absolute control of signed ideal choices with a bounded local factor. -/
 

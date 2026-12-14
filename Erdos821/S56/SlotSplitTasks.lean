@@ -1,5 +1,9 @@
-import Erdos821.S56.PureCoefficients
-import Erdos821.S56.AllocatedFactors
+module
+
+public import Erdos821.S56.PureCoefficients
+public import Erdos821.S56.AllocatedFactors
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

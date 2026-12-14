@@ -1,4 +1,8 @@
-import Erdos821.P9.MaskEuler
+module
+
+public import Erdos821.P9.MaskEuler
+
+@[expose] public section
 
 open scoped BigOperators
 

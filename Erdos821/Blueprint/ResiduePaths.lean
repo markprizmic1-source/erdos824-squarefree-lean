@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.MemoryEdge
+module
+
+public import Erdos821.Blueprint.MemoryEdge
+
+@[expose] public section
 
 /-! Literal finite alternating paths, before independent residues are averaged. -/
 

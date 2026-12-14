@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.SmallNormalization
-import Erdos821.P3Clean.ResidueAction
+module
+
+public import Erdos821.P3Clean.SmallNormalization
+public import Erdos821.P3Clean.ResidueAction
+
+@[expose] public section
 
 /-! Exact coordinates and mass factors for a clean edge. -/
 

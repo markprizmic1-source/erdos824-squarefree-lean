@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.PreCauchyPairs
+module
+
+public import Erdos824.Succ.P6Off.PreCauchyPairs
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped BigOperators

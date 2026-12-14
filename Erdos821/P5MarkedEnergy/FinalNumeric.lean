@@ -1,5 +1,9 @@
-import Erdos821.P5MarkedEnergy.FinalSimplify
-import Erdos821.P5MarkedEnergy.Sizes
+module
+
+public import Erdos821.P5MarkedEnergy.FinalSimplify
+public import Erdos821.P5MarkedEnergy.Sizes
+
+@[expose] public section
 
 /-! The final numerical inequalities: every term of the piece bound is a
 monomial in `L x` of exponent below `-A` once the parameters are chosen. -/

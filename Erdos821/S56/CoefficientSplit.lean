@@ -1,5 +1,9 @@
-import Mathlib
-import Erdos821.S56.ProductError
+module
+
+public import Mathlib
+public import Erdos821.S56.ProductError
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

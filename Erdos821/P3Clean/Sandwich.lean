@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Contractions
+module
+
+public import Erdos821.P3Clean.Contractions
+
+@[expose] public section
 
 /-! The norm consequence of an exact conditioned bilinear-form identity. -/
 

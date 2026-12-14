@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanEdgeValidity
+module
+
+public import Erdos821.S2.SpanEdgeValidity
+
+@[expose] public section
 
 /-! A literal history reconstructed from a residue path and prime lifespans. -/
 

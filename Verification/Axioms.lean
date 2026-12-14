@@ -1,4 +1,8 @@
-import Erdos824
+module
+
+public import Erdos824
+
+@[expose] public section
 
 /-!
 # Axiom audit

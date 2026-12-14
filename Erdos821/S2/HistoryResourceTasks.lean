@@ -1,4 +1,8 @@
-import Erdos821.S2.MemoryIndices
+module
+
+public import Erdos821.S2.MemoryIndices
+
+@[expose] public section
 
 /-! Index-level conservation needed to reconstruct original prime lifespans. -/
 

@@ -1,4 +1,8 @@
-import Erdos821.Prelim.SievePolynomials
+module
+
+public import Erdos821.Prelim.SievePolynomials
+
+@[expose] public section
 
 /-! The complete block-sieve field of the P2 interface. -/
 

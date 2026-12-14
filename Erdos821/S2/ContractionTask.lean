@@ -1,5 +1,9 @@
-import Erdos821.S2.EdgeTasks
-import Erdos821.S2.CountableSchur
+module
+
+public import Erdos821.S2.EdgeTasks
+public import Erdos821.S2.CountableSchur
+
+@[expose] public section
 
 /-! Quantifier-preserving parameter choice for whole truncated edge contraction. -/
 

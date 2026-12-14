@@ -1,5 +1,9 @@
-import Erdos821.S2.HistoryOrders
-import Erdos821.S2.LifespanClassificationTask
+module
+
+public import Erdos821.S2.HistoryOrders
+public import Erdos821.S2.LifespanClassificationTask
+
+@[expose] public section
 
 /-! Surjectivity of the lifespan construction, retaining ordered ghost fibers. -/
 

@@ -1,4 +1,8 @@
-import Erdos821.P8.RoughCharacters
+module
+
+public import Erdos821.P8.RoughCharacters
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -28,7 +32,7 @@ theorem interval_logIndex_count_le {x delta : ℝ} (hx : 1 < x) (hdelta : 0 < de
     {a z : ℕ} (ha : 0 < a) (hz : (z : ℝ) ≤ x ^ (2 : ℕ)) :
     (((Finset.Icc a z).image (logIndex delta)).card : ℝ) ≤ 2 * L x / delta + 2 := by
   let J : ℤ := ⌈2 * L x / delta⌉
-  have hJ : 0 ≤ J := Int.ceil_nonneg (by have := (Real.log_pos hx).le; positivity)
+  have hJ : 0 ≤ J := Int.ceil_nonneg (div_nonneg (mul_nonneg zero_le_two (Real.log_pos hx).le) hdelta.le)
   have hsubset : (Finset.Icc a z).image (logIndex delta) ⊆ Finset.Icc (-1) (J - 1) := by
     intro j hj
     rcases Finset.mem_image.mp hj with ⟨n, hn, rfl⟩

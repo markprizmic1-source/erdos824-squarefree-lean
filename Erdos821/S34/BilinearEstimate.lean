@@ -1,5 +1,9 @@
-import Erdos821.S34.BilinearBlocks
-import Erdos821.S34.Core
+module
+
+public import Erdos821.S34.BilinearBlocks
+public import Erdos821.S34.Core
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +18,7 @@ theorem e_eq_bvExp (t : ℝ) : Core.e t = bvExp t := by
   push_cast
   ring
 
-private theorem interval_from_real_bounds (s : Finset ℤ) (X H : ℝ) (hH : 0 ≤ H)
+theorem interval_from_real_bounds (s : Finset ℤ) (X H : ℝ) (hH : 0 ≤ H)
     (hs : ∀ n ∈ s, X ≤ (n : ℝ) ∧ (n : ℝ) ≤ X + H) :
     ∀ n ∈ s, ⌈X⌉ ≤ n ∧ n < ⌈X⌉ + (⌊H⌋₊ + 1 : ℕ) := by
   intro n hn

@@ -1,4 +1,8 @@
-import Erdos824.Succ.S10.Tasks
+module
+
+public import Erdos824.Succ.S10.Tasks
+
+@[expose] public section
 
 noncomputable section
 open Filter

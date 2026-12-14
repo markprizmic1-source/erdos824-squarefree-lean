@@ -1,5 +1,9 @@
-import Erdos821.S2.ClosedPaths
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import Erdos821.S2.ClosedPaths
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 /-! A unit-period Fourier integral enforces return of the physical position. -/
 
@@ -103,7 +107,7 @@ end ResiduePath
 theorem residueExpression_continuous {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (n : ℕ) : Continuous (fun theta : ℝ => residueExpression A n theta) := by
   unfold residueExpression
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro Q _
   by_cases h : Q.Valid
   · simp only [h, ite_true]

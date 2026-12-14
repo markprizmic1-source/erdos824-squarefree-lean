@@ -1,6 +1,10 @@
-import OAI.NumberTheory.TwoPoint.ShortIntervals.MRTMeanSquare
-import Erdos821.Blueprint.Classical
-import Mathlib
+module
+
+public import OAI.NumberTheory.TwoPoint.ShortIntervals.MRTMeanSquare
+public import Erdos821.Blueprint.Classical
+public import Mathlib
+
+@[expose] public section
 
 /-! Dirichlet-polynomial mean squares from §1 of the source paper. -/
 
@@ -334,7 +338,7 @@ lemma spaced_sampling (F G : ℝ → ℂ) (hF : ∀ x, HasDerivAt F (G x) x)
         (fun t _ => hqc.integrableOn_Ioc)).symm
     _ ≤ _ := setIntegral_mono_set hqc.integrableOn_Icc
       (Filter.Eventually.of_forall (fun x => by dsimp [Q]; positivity))
-      hsub.eventuallyLE
+      (Filter.EventuallySubset.of_subset hsub)
 
 /-- The discrete estimate follows from the continuous bound on the interval
 extended by one unit, together with the derivative energy bound. -/

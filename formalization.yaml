@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 824, squarefree variant: x^(2-o(1)) squarefree pairs with equal sum of divisors"
+  description: >-
+    A Lean 4 proof, with no hypotheses, that for every epsilon > 0 and all sufficiently large x there
+    are more than x^(2-epsilon) pairs 1 <= a < b < x of squarefree integers with sigma(a) = sigma(b).
+    This is the statement Erdos824.erdos_824.variants.squarefree of formal-conjectures (research open
+    there), with the counting function Erdos824.hSquarefree copied verbatim. Li and Zhuang's counting
+    argument builds its pairs as products of disjoint sets of primes, which are squarefree as well as
+    coprime; Erdos824/LiZhuangSq is their argument with the count restricted to squarefree pairs (only
+    the lemma card_good changes, through squarefree_prod). The supply of primes with smooth successors
+    that the argument needs is taken from Yao Xu's unconditional Lean proof of Erdős Problem 824
+    (Erdos824.Final.supply), which formalizes Li and Zhuang's adaptation of the weighted-dilation-graph
+    argument of OpenAI's September 2026 paper and builds on Xu's Erdős Problem 821 formalization.
+    This repository contains that whole development, ported from Lean v4.34.1 to Lean and Mathlib
+    v4.36.0 and converted to the module system: Yao Xu's files (Erdos821/, Erdos824/, Apache-2.0),
+    the 71 OpenAI modules they import (OAI/, Apache-2.0, openai/math commit adc7f12) and two
+    PrimeNumberTheoremAnd modules from OpenAI's patched copy of that library (PrimeNumberTheoremAnd/,
+    Apache-2.0). The changes made in the port are listed in PORTING.md; no statement was changed.
+  authors:
+    - "Mark Vladimir Prizmic"
+    - "Yao Xu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N25", "11N36"]
+
+sources:
+  - title: "Coprime pairs with equal sum of divisors, assuming smooth shifted primes"
+    authors:
+      - "Shisheng Li"
+      - "Zhong Zhuang"
+    type: "preprint"
+    location: "https://github.com/daizisheng/erdos-824/blob/b4b7099bb8ab9c1c7fc61dae18a73cdbe503fe5a/paper/erdos824.pdf"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1.3 states that the pairs may moreover be taken squarefree (proved in their section 3),
+      conditional on Hypothesis A+; Theorem 1.4 derives A+ from the weighted-dilation-graph argument.
+      This package formalizes the squarefree statement unconditionally.
+  - title: "Some problems of Erdős on the sum-of-divisors function"
+    authors:
+      - "Paul Pollack"
+      - "Carl Pomerance"
+    type: "article"
+    location: "Transactions of the American Mathematical Society, Series B 3 (2016), 1-26"
+    relationship: "background"
+    note: "The finite counting method that Li and Zhuang adapt."
+  - title: "Weighted dilation graphs, smooth shifted primes and totient fibers"
+    authors:
+      - "OpenAI"
+    type: "preprint"
+    location: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026/paper.pdf"
+    relationship: "other"
+    note: >-
+      Source of the weighted-dilation-graph argument behind the supply of primes with smooth
+      successors. Not refereed; the Lean proof of the supply is checked by the kernel here.
+  - title: "Erdős Problem 824"
+    authors:
+      - "Thomas Bloom"
+    type: "website"
+    location: "https://www.erdosproblems.com/824"
+    relationship: "background"
+    note: "Problem statement, including the squarefree variant, and literature."
+
+related_formalizations:
+  - id: "https://github.com/cadamcat/equal-divisor-sums-lean4/tree/ee22b198f8473e5ab317f7eec857185c9b804683"
+    relationship: "builds-on"
+    note: >-
+      Yao Xu's unconditional Lean proof of Erdős Problem 824 (Lean v4.34.1, Apache-2.0), included here
+      in full and ported to v4.36.0; it provides Erdos824.Final.supply.
+  - id: "https://github.com/cadamcat/totient-fibers-lean4/tree/dfce35707a67fce7362cb2bd95af8b80a0b0373e"
+    relationship: "builds-on"
+    note: "Yao Xu's Erdős Problem 821 formalization, included as Erdos821/."
+  - id: "PALOMAR-2026-10-11-000021"
+    relationship: "builds-on"
+    note: >-
+      Li and Zhuang's conditional formalization (coprime pairs under Hypothesis A+), ported by Yao Xu
+      as Erdos824/LiZhuang; its record says the squarefree strengthening is not formalized there.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/824.lean"
+    relationship: "other"
+    note: >-
+      Statement Erdos824.erdos_824.variants.squarefree (research open) and the definition
+      Erdos824.hSquarefree, copied verbatim into Challenge.lean.
+  - id: "https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean"
+    relationship: "builds-on"
+    note: "71 modules of OpenAI's library (prime gaps, two-point and Egyptian-fraction estimates), included under OAI/."
+
+status:
+  scope: >-
+    Formalized: Erdos824.erdos_824_squarefree, with no hypotheses. The development also proves Yao
+    Xu's Erdos824.erdos_824 (coprime pairs), which is not part of this record's Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent wrote the squarefree change to Li and Zhuang's argument, ported the whole
+        development from Lean v4.34.1 to v4.36.0, converted every file to the module system and
+        compiled the result with lake.
+      cost:
+        wall_time: "about one day in total, including the port"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace, 2 CPU cores"
+      prompting_notes: >-
+        The maintainer chose the problem and asked for a version that Palomar can register.
+  spend_usd: "subscription-based"
+  notes: >-
+    All Lean code is checked by the Lean kernel; there was no line-by-line human review. The
+    mathematics is due to Li and Zhuang, Pollack and Pomerance, and OpenAI; the formalization of the
+    unconditional argument is Yao Xu's.
+
+fidelity:
+  divergences: >-
+    None. Challenge.lean copies formal-conjectures' definition of hSquarefree and the statement of
+    erdos_824.variants.squarefree verbatim; only the theorem name differs.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean; #print axioms Erdos824.erdos_824_squarefree gives propext, Classical.choice and
+    Quot.sound. The weighted-dilation-graph paper has not been refereed.
+
+alignment:
+  namespace: "Erdos824"
+  statements:
+    - source: "formal-conjectures Erdos824.erdos_824.variants.squarefree"
+      lean: "Erdos824.erdos_824_squarefree"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional."
+
+acknowledgements: >-
+  Yao Xu (Lean proof of Erdős Problem 824 and of the Erdős 821 machinery); Shisheng Li and Zhong Zhuang
+  (the reduction and its Lean formalization, MIT); OpenAI (the weighted-dilation-graph argument and its
+  Lean library); the PrimeNumberTheoremAnd project; the formal-conjectures project for the statement.

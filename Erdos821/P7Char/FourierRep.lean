@@ -1,5 +1,9 @@
-import Erdos821.P7Char.Bilinear
-import Erdos821.S56.CutoffFourier
+module
+
+public import Erdos821.P7Char.Bilinear
+public import Erdos821.S56.CutoffFourier
+
+@[expose] public section
 
 /-! Fourier (Mellin) separation of the smooth cutoff `ψ(n r / x)`. -/
 noncomputable section
@@ -97,13 +101,13 @@ theorem bilinear_fourier (φ : ℝ → ℝ) (a : ℝ → ℂ) (hrep : CutoffRep 
         Finset.sum_congr rfl (fun n hn => Finset.sum_congr rfl (fun r hr => hterm n hn r hr))
     _ = ∫ t, ∑ n ∈ S, ∑ r ∈ T,
           a t * ((α n * γ r) * (e (-t * Real.log x) * (tw n t * tw r t))) := by
-        rw [integral_finset_sum]
+        rw [integral_finsetSum]
         · refine Finset.sum_congr rfl (fun n _ => ?_)
-          rw [integral_finset_sum]
+          rw [integral_finsetSum]
           intro r _
           exact hint n r _
         · intro n _
-          exact integrable_finset_sum _ (fun r _ => hint n r _)
+          exact integrable_finsetSum _ (fun r _ => hint n r _)
     _ = _ := by
         congr 1
         ext t
@@ -154,7 +158,7 @@ theorem harmonic_fourier (ψ : ℝ → ℝ) (a₂ : ℝ → ℂ)
     push_cast
     field_simp
     try ring
-  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← integral_finset_sum]
+  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← integral_finsetSum]
   · congr 1
     congr 1
     ext t

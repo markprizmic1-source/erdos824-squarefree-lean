@@ -1,5 +1,9 @@
-import Erdos821.S56.FourierCost
-import Erdos821.S56.CoreBound
+module
+
+public import Erdos821.S56.FourierCost
+public import Erdos821.S56.CoreBound
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

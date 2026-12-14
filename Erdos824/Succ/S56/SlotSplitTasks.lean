@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.PureCoefficients
-import Erdos824.Succ.S56.AllocatedFactors
+module
+
+public import Erdos824.Succ.S56.PureCoefficients
+public import Erdos824.Succ.S56.AllocatedFactors
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 open Filter

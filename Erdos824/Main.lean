@@ -1,5 +1,9 @@
-import Erdos824.Challenge
-import Erdos824.Succ.Blueprint.Assembly
+module
+
+public import Erdos824.Challenge
+public import Erdos824.Succ.Blueprint.Assembly
+
+@[expose] public section
 
 /-! # Erdős 824 from the successor supply -/
 

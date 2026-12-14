@@ -1,4 +1,8 @@
-import Erdos821.P7.EarlyParameters
+module
+
+public import Erdos821.P7.EarlyParameters
+
+@[expose] public section
 
 noncomputable section
 open Filter

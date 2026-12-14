@@ -1,5 +1,9 @@
-import Erdos821.S2.RestorationTask
-import Erdos821.S2.TailAbsorptionTask
+module
+
+public import Erdos821.S2.RestorationTask
+public import Erdos821.S2.TailAbsorptionTask
+
+@[expose] public section
 
 /-! The final tail integration preserves the transference parameter order. -/
 

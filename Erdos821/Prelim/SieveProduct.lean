@@ -1,6 +1,10 @@
-import Mathlib
-import Erdos821.Prelim.BlockSieve
-import Erdos821.Prelim.SieveExpectation
+module
+
+public import Mathlib
+public import Erdos821.Prelim.BlockSieve
+public import Erdos821.Prelim.SieveExpectation
+
+@[expose] public section
 
 /-!
 # Sieve products: weighted support sums factorize (`lem:sieve`)

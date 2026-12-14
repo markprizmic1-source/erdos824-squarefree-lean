@@ -1,12 +1,16 @@
-import Erdos821.S56.Definitions
+module
+
+public import Erdos821.S56.Definitions
+
+@[expose] public section
 
 namespace Erdos821.S56
 open scoped BigOperators
 
-private def remaining {n : ℕ} (v : Fin n → ℝ) (i : ℕ) : ℝ :=
+def remaining {n : ℕ} (v : Fin n → ℝ) (i : ℕ) : ℝ :=
   ∑ t ∈ Finset.univ.filter (fun t : Fin n => i ≤ t.val), v t
 
-private theorem residual_step {n : ℕ} (target : ℝ) (v : Fin n → ℝ)
+theorem residual_step {n : ℕ} (target : ℝ) (v : Fin n → ℝ)
     (δ : Fin n → Bool) (i : ℕ) (hi : i < n) :
     residual target v δ (i + 1) = residual target v δ i -
       (if δ ⟨i, hi⟩ then v ⟨i, hi⟩ else 0) := by
@@ -27,7 +31,7 @@ private theorem residual_step {n : ℕ} (target : ℝ) (v : Fin n → ℝ)
   simp only [residual, hset, Finset.sum_insert hnot]
   ring
 
-private theorem remaining_step {n : ℕ} (v : Fin n → ℝ) (i : ℕ) (hi : i < n) :
+theorem remaining_step {n : ℕ} (v : Fin n → ℝ) (i : ℕ) (hi : i < n) :
     remaining v i = v ⟨i, hi⟩ + remaining v (i + 1) := by
   classical
   have hset : Finset.univ.filter (fun t : Fin n => i ≤ t.val) =

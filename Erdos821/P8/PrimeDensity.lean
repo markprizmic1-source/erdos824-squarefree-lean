@@ -1,4 +1,8 @@
-import Erdos821.P8.SharpDenominator
+module
+
+public import Erdos821.P8.SharpDenominator
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

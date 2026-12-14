@@ -1,5 +1,9 @@
-import Erdos821.S2.ClosedPaths
-import Erdos821.Blueprint.Transference
+module
+
+public import Erdos821.S2.ClosedPaths
+public import Erdos821.Blueprint.Transference
+
+@[expose] public section
 
 /-! The physical expansion and relative CRT error give a root-moment comparison. -/
 

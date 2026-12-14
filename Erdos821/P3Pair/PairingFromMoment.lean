@@ -1,4 +1,8 @@
-import Erdos821.S2.GhostTasks
+module
+
+public import Erdos821.S2.GhostTasks
+
+@[expose] public section
 
 noncomputable section
 set_option maxHeartbeats 1000000
@@ -11,7 +15,7 @@ namespace Erdos821.S2Core
 
 open Erdos821.Blueprint.Graph
 
-private theorem spectral_holder {E : Type*} [NormedAddCommGroup E]
+theorem spectral_holder {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
     (T : E →ₗ[ℂ] E) (hT : T.IsPositive) (R : ℕ) (hR : 1 ≤ R) (x : E) :
     (inner ℂ x (T x)).re ≤
@@ -73,7 +77,7 @@ private theorem spectral_holder {E : Type*} [NormedAddCommGroup E]
     _ = (‖x‖ ^ 2) ^ (1 - (R : ℝ)⁻¹) *
         (inner ℂ x ((T ^ R) x)).re ^ (R : ℝ)⁻¹ := by rw [hnorm, hquad R]; simp [mul_comm]
 
-private theorem pattern_D_le_sup_pow {P : PrimeGroups} {J ell m : ℕ}
+theorem pattern_D_le_sup_pow {P : PrimeGroups} {J ell m : ℕ}
     (ν : Pattern P J ell m) (a : P.Labels (J + ell)) (u : P.Aux J) :
     ν.D a u ≤ P.allPrimes.sup id ^ (J * P.count) := by
   classical
@@ -100,7 +104,7 @@ private theorem pattern_D_le_sup_pow {P : PrimeGroups} {J ell m : ℕ}
     _ = S ^ (J * P.count) := by simp [Finset.card_product, mul_comm]
 
 
-private theorem displacement_mem_neighbors {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+theorem displacement_mem_neighbors {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (a b : A.State) (ν : Pattern P J F.ell m)
     (labels : P.Labels (J + F.ell)) (u : P.Aux J)
     (htrans : b.1 = a.1 + A.k * (ν.D labels u : ℤ)) :
@@ -120,7 +124,7 @@ private theorem displacement_mem_neighbors {F : FixedData} {P : PrimeGroups} {J 
     omega
   simp [Model.neighbors, hmem]
 
-private theorem physicalKernel_false_zero_of_not_neighbor {F : FixedData} {P : PrimeGroups}
+theorem physicalKernel_false_zero_of_not_neighbor {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (z z' : A.State)
     (hz : z' ∉ A.neighbors z.1) : A.physicalKernel false z z' = 0 := by
   classical
@@ -129,7 +133,7 @@ private theorem physicalKernel_false_zero_of_not_neighbor {F : FixedData} {P : P
     unfold Model.physicalRaw
     by_cases hphys : P.physical (J + F.ell) z.1 (P.act π z.2) ∧
         P.physical (J + F.ell) z'.1 (P.act τ z'.2)
-    · simp only [if_pos hphys]
+    · simp only [if_pos hphys, and_self]
       apply Finset.sum_eq_zero
       intro v hv
       apply Finset.sum_eq_zero
@@ -144,13 +148,13 @@ private theorem physicalKernel_false_zero_of_not_neighbor {F : FixedData} {P : P
   simp [Model.physicalKernel, hraw]
 
 
-private theorem neighbors_symm {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+theorem neighbors_symm {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (z z' : A.State) :
     z' ∈ A.neighbors z.1 ↔ z ∈ A.neighbors z'.1 := by
   simp [Model.neighbors]
   omega
 
-private theorem adjointKernel_zero_of_not_neighbor {F : FixedData} {P : PrimeGroups}
+theorem adjointKernel_zero_of_not_neighbor {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (z z' : A.State)
     (hz : z' ∉ A.neighbors z.1) : A.adjointKernel z z' = 0 := by
   have hrev : z ∉ A.neighbors z'.1 := by
@@ -158,7 +162,7 @@ private theorem adjointKernel_zero_of_not_neighbor {F : FixedData} {P : PrimeGro
     exact hz ((neighbors_symm A z' z).mp h)
   simp [Model.adjointKernel, physicalKernel_false_zero_of_not_neighbor A z' z hrev]
 
-private theorem kernelComp_eq_sum_neighbors {F : FixedData} {P : PrimeGroups}
+theorem kernelComp_eq_sum_neighbors {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (a b : A.State) :
     kernelComp (A.physicalKernel false) A.adjointKernel a b =
       ∑ z ∈ A.neighbors a.1,
@@ -172,7 +176,7 @@ def twoNeighbors {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (a : A.State) : Finset A.State :=
   (A.neighbors a.1).biUnion fun z => A.neighbors z.1
 
-private theorem kernelComp_zero_of_not_twoNeighbors {F : FixedData} {P : PrimeGroups}
+theorem kernelComp_zero_of_not_twoNeighbors {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (a b : A.State)
     (h : b ∉ twoNeighbors A a) : kernelComp (A.physicalKernel false)
       A.adjointKernel a b = 0 := by
@@ -185,7 +189,7 @@ private theorem kernelComp_zero_of_not_twoNeighbors {F : FixedData} {P : PrimeGr
   simp [adjointKernel_zero_of_not_neighbor A z b hbz]
 
 
-private theorem kernelComp_eq_twoNeighbors {F : FixedData} {P : PrimeGroups}
+theorem kernelComp_eq_twoNeighbors {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (f : A.State → A.State → ℂ) (a b : A.State) :
     kernelComp (kernelComp (A.physicalKernel false) A.adjointKernel) f a b =
       ∑ z ∈ twoNeighbors A a,
@@ -200,14 +204,14 @@ def twoReach {F : FixedData} {P : PrimeGroups} {J m : ℕ}
   | 0 => s
   | n + 1 => twoReach A s n ∪ (twoReach A s n).biUnion (twoNeighbors A)
 
-private theorem twoReach_mono {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+theorem twoReach_mono {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (s : Finset A.State) (n : ℕ) :
     twoReach A s n ⊆ twoReach A s (n + 1) := by
   intro z hz
   simp only [twoReach, Finset.mem_union]
   exact Or.inl hz
 
-private theorem twoReach_subset {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+theorem twoReach_subset {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (s : Finset A.State) {n r : ℕ} (h : n ≤ r) :
     twoReach A s n ⊆ twoReach A s r := by
   induction r with
@@ -222,19 +226,19 @@ private theorem twoReach_subset {F : FixedData} {P : PrimeGroups} {J m : ℕ}
       subst n
       exact Finset.Subset.rfl
 
-private theorem twoHop_mem_reach_succ {F : FixedData} {P : PrimeGroups}
+theorem twoHop_mem_reach_succ {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (s : Finset A.State) (n : ℕ)
     {a z : A.State} (ha : a ∈ twoReach A s n) (hz : z ∈ twoNeighbors A a) :
     z ∈ twoReach A s (n + 1) := by
   simp only [twoReach, Finset.mem_union]
   exact Or.inr (Finset.mem_biUnion.mpr ⟨a, ha, hz⟩)
 
-private def finiteKernelPower {α : Type*} (B : α → α → ℂ) (S : Finset α) :
+def finiteKernelPower {α : Type*} (B : α → α → ℂ) (S : Finset α) :
     ℕ → α → α → ℂ
   | 0, a, b => if a = b then 1 else 0
   | n + 1, a, b => ∑ z ∈ S, B a z * finiteKernelPower B S n z b
 
-private theorem kernelPower_eq_finite {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+theorem kernelPower_eq_finite {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (s : Finset A.State) (R n k : ℕ)
     (hk : k + n ≤ R) (a b : A.State)
     (ha : a ∈ twoReach A s k) :
@@ -271,11 +275,11 @@ private theorem kernelPower_eq_finite {F : FixedData} {P : PrimeGroups} {J m : �
             simp [kernelComp_zero_of_not_twoNeighbors A a z hnot]
 
 
-private def finiteKernelMatrix {α : Type*} [DecidableEq α] (S : Finset α)
+def finiteKernelMatrix {α : Type*} [DecidableEq α] (S : Finset α)
     (B : α → α → ℂ) : Matrix {x : α // x ∈ S} {x : α // x ∈ S} ℂ :=
   fun i j => B i.1 j.1
 
-private theorem matrix_pow_apply_eq_finiteKernelPower {α : Type*} [DecidableEq α]
+theorem matrix_pow_apply_eq_finiteKernelPower {α : Type*} [DecidableEq α]
     (S : Finset α) [Fintype {x : α // x ∈ S}] [DecidableEq {x : α // x ∈ S}]
     (B : α → α → ℂ) :
     ∀ (n : ℕ) (i j : {x : α // x ∈ S}),
@@ -308,18 +312,18 @@ def neighborUnion {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (S : Finset A.State) : Finset A.State :=
   S.biUnion fun z => A.neighbors z.1
 
-private theorem neighbors_subset_neighborUnion {F : FixedData} {P : PrimeGroups}
+theorem neighbors_subset_neighborUnion {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (S : Finset A.State)
     {a : A.State} (ha : a ∈ S) : A.neighbors a.1 ⊆ neighborUnion A S := by
   intro z hz
   exact Finset.mem_biUnion.mpr ⟨a, ha, hz⟩
 
-private def finitePhysicalMatrix {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+def finitePhysicalMatrix {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (S T : Finset A.State) :
     Matrix {z // z ∈ S} {z // z ∈ T} ℂ :=
   fun x y => A.physicalKernel false x.1 y.1
 
-private theorem kernelComp_eq_matrix_gram {F : FixedData} {P : PrimeGroups}
+theorem kernelComp_eq_matrix_gram {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (S T : Finset A.State)
     (hST : ∀ a ∈ S, A.neighbors a.1 ⊆ T)
     (a b : A.State) (ha : a ∈ S) (hb : b ∈ S) :
@@ -345,7 +349,7 @@ private theorem kernelComp_eq_matrix_gram {F : FixedData} {P : PrimeGroups}
 
 
 
-private theorem gram_toEuclideanLin {ι κ : Type*} [Fintype ι] [Fintype κ]
+theorem gram_toEuclideanLin {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] (C : Matrix ι κ ℂ) :
     (C * Matrix.conjTranspose C).toEuclideanLin =
       C.toEuclideanLin.comp C.toEuclideanLin.adjoint := by
@@ -358,18 +362,18 @@ private theorem gram_toEuclideanLin {ι κ : Type*} [Fintype ι] [Fintype κ]
       rw [Matrix.toEuclideanLin_conjTranspose_eq_adjoint]
 
 
-private theorem matrix_toEuclideanLin_mul {m n o : Type*} [Fintype n] [DecidableEq n]
+theorem matrix_toEuclideanLin_mul {m n o : Type*} [Fintype n] [DecidableEq n]
     [Fintype o] [DecidableEq o] (A : Matrix m n ℂ) (B : Matrix n o ℂ) :
     (A * B).toEuclideanLin = A.toEuclideanLin.comp B.toEuclideanLin := by
   simpa [Matrix.toEuclideanLin] using
     (Matrix.toLpLin_mul_same (p := 2) (q := 2) (r := 2) A B)
 
-private theorem matrix_pow_toEuclideanLin {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem matrix_pow_toEuclideanLin {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : Matrix ι ι ℂ) (R : ℕ) :
     (G ^ R).toEuclideanLin = (G.toEuclideanLin) ^ R := by
   simp [Matrix.toEuclideanLin, Matrix.toLpLin_pow]
 
-private theorem posSemidef_quadratic_le_trace {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem posSemidef_quadratic_le_trace {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : Matrix ι ι ℂ) (hG : G.PosSemidef) (x : EuclideanSpace ℂ ι) :
     (inner ℂ x (G.toEuclideanLin x)).re ≤ G.trace.re * ‖x‖ ^ 2 := by
   classical
@@ -441,7 +445,7 @@ private theorem posSemidef_quadratic_le_trace {ι : Type*} [Fintype ι] [Decidab
       rw [Finset.mul_sum]
     _ = G.trace.re * ‖x‖ ^ 2 := by rw [hLamSum, hnorm]
 
-private theorem finite_matrix_pairing_sq_bound {S T I : Type*}
+theorem finite_matrix_pairing_sq_bound {S T I : Type*}
     [Fintype S] [Fintype T] [Fintype I]
     [DecidableEq S] [DecidableEq T] [DecidableEq I]
     (C : Matrix S T ℂ) (U : Matrix S I ℂ) (R : ℕ) (hR : 1 ≤ R)
@@ -531,7 +535,7 @@ private theorem finite_matrix_pairing_sq_bound {S T I : Type*}
         mul_le_mul_of_nonneg_left hspec' (sq_nonneg (‖g‖))
 
 
-private theorem finite_matrix_pairing_bound {S T I : Type*}
+theorem finite_matrix_pairing_bound {S T I : Type*}
     [Fintype S] [Fintype T] [Fintype I]
     [DecidableEq S] [DecidableEq T] [DecidableEq I]
     (C : Matrix S T ℂ) (U : Matrix S I ℂ) (R : ℕ) (hR : 1 ≤ R)
@@ -562,7 +566,7 @@ private theorem finite_matrix_pairing_bound {S T I : Type*}
   exact (sq_le_sq₀ (norm_nonneg _) hA).mp hsq
 
 
-private theorem physical_act_iff {P : PrimeGroups} {M : ℕ}
+theorem physical_act_iff {P : PrimeGroups} {M : ℕ}
     (π : P.Permutations M) (n : ℤ) (a : P.Labels M) :
     P.physical M n (P.act π a) ↔ P.physical M n a := by
   constructor
@@ -586,7 +590,7 @@ private theorem physical_act_iff {P : PrimeGroups} {M : ℕ}
     · intro i
       simpa [PrimeGroups.act] using hd (π g i)
 
-private theorem physicalKernel_false_zero_of_invalid_left {F : FixedData} {P : PrimeGroups}
+theorem physicalKernel_false_zero_of_invalid_left {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (z z' : A.State)
     (hz : ¬ P.physical (J + F.ell) z.1 z.2) :
     A.physicalKernel false z z' = 0 := by
@@ -601,7 +605,7 @@ private theorem physicalKernel_false_zero_of_invalid_left {F : FixedData} {P : P
     simp [hp]
   simp [hraw]
 
-private theorem physicalKernel_false_zero_of_invalid_right {F : FixedData} {P : PrimeGroups}
+theorem physicalKernel_false_zero_of_invalid_right {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (z z' : A.State)
     (hz : ¬ P.physical (J + F.ell) z'.1 z'.2) :
     A.physicalKernel false z z' = 0 := by
@@ -616,7 +620,7 @@ private theorem physicalKernel_false_zero_of_invalid_right {F : FixedData} {P : 
     simp [hp]
   simp [hraw]
 
-private theorem markMass_nonneg_of_admissible {F : FixedData} {P : PrimeGroups} {x : ℝ}
+theorem markMass_nonneg_of_admissible {F : FixedData} {P : PrimeGroups} {x : ℝ}
     (hP : P.Admissible F x) (M : ℕ) : 0 ≤ P.markMass M := by
   rcases hP with ⟨_, _, _, _, hV, _⟩
   unfold PrimeGroups.markMass
@@ -625,7 +629,7 @@ private theorem markMass_nonneg_of_admissible {F : FixedData} {P : PrimeGroups} 
   have hv : 0 < P.V g := lt_of_lt_of_le F.vMin_pos (hV g).1
   positivity
 
-private theorem stateMass_nonneg_of_admissible {F : FixedData} {P : PrimeGroups}
+theorem stateMass_nonneg_of_admissible {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x) (z : A.State) :
     0 ≤ A.stateMass z := by
   unfold Model.stateMass
@@ -633,18 +637,18 @@ private theorem stateMass_nonneg_of_admissible {F : FixedData} {P : PrimeGroups}
   · exact markMass_nonneg_of_admissible hP (J + F.ell)
   · exact le_rfl
 
-private theorem stateMass_eq_markMass_of_physical {F : FixedData} {P : PrimeGroups}
+theorem stateMass_eq_markMass_of_physical {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (n : ℤ) (a : A.Labels)
     (h : P.physical (J + F.ell) n a) :
     A.stateMass (n, a) = P.markMass (J + F.ell) := by
   simp [Model.stateMass, h]
 
-private theorem stateMass_eq_zero_of_not_physical {F : FixedData} {P : PrimeGroups}
+theorem stateMass_eq_zero_of_not_physical {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (n : ℤ) (a : A.Labels)
     (h : ¬ P.physical (J + F.ell) n a) : A.stateMass (n, a) = 0 := by
   simp [Model.stateMass, h]
 
-private theorem kernelComp_zero_of_left_zero {α : Type*} [Countable α]
+theorem kernelComp_zero_of_left_zero {α : Type*} [Countable α]
     (K H : α → α → ℂ) (a b : α) (h : ∀ z, K a z = 0) :
     kernelComp K H a b = 0 := by
   unfold kernelComp
@@ -654,7 +658,7 @@ private theorem kernelComp_zero_of_left_zero {α : Type*} [Countable α]
   rw [hzero]
   exact tsum_zero
 
-private theorem kernelComp_zero_of_right_zero {α : Type*} [Countable α]
+theorem kernelComp_zero_of_right_zero {α : Type*} [Countable α]
     (K H : α → α → ℂ) (a b : α) (h : ∀ z, H z b = 0) :
     kernelComp K H a b = 0 := by
   unfold kernelComp
@@ -664,7 +668,7 @@ private theorem kernelComp_zero_of_right_zero {α : Type*} [Countable α]
   rw [hzero]
   exact tsum_zero
 
-private theorem physicalKernelComp_zero_of_invalid_left {F : FixedData} {P : PrimeGroups}
+theorem physicalKernelComp_zero_of_invalid_left {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (a b : A.State)
     (ha : ¬ P.physical (J + F.ell) a.1 a.2) :
     kernelComp (A.physicalKernel false) A.adjointKernel a b = 0 := by
@@ -672,7 +676,7 @@ private theorem physicalKernelComp_zero_of_invalid_left {F : FixedData} {P : Pri
   intro z
   exact physicalKernel_false_zero_of_invalid_left A a z ha
 
-private theorem physicalKernelComp_zero_of_invalid_right {F : FixedData} {P : PrimeGroups}
+theorem physicalKernelComp_zero_of_invalid_right {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (a b : A.State)
     (hb : ¬ P.physical (J + F.ell) b.1 b.2) :
     kernelComp (A.physicalKernel false) A.adjointKernel a b = 0 := by
@@ -682,7 +686,7 @@ private theorem physicalKernelComp_zero_of_invalid_right {F : FixedData} {P : Pr
   rw [physicalKernel_false_zero_of_invalid_left A b z hb]
   simp
 
-private theorem kernelComp_invalid_left {F : FixedData} {P : PrimeGroups}
+theorem kernelComp_invalid_left {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (H : A.State → A.State → ℂ)
     (a b : A.State) (ha : ¬ P.physical (J + F.ell) a.1 a.2) :
     kernelComp (kernelComp (A.physicalKernel false) A.adjointKernel) H a b = 0 := by
@@ -690,14 +694,14 @@ private theorem kernelComp_invalid_left {F : FixedData} {P : PrimeGroups}
   intro z
   exact physicalKernelComp_zero_of_invalid_left A a z ha
 
-private theorem kernelComp_invalid_right {F : FixedData} {P : PrimeGroups}
+theorem kernelComp_invalid_right {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (K : A.State → A.State → ℂ)
     (a b : A.State) (hb : ∀ z, K z b = 0) :
     kernelComp (kernelComp (A.physicalKernel false) A.adjointKernel) K a b = 0 := by
   apply kernelComp_zero_of_right_zero
   exact hb
 
-private theorem kernelPower_one {α : Type*} [Countable α] (K : α → α → ℂ)
+theorem kernelPower_one {α : Type*} [Countable α] (K : α → α → ℂ)
     (a b : α) : kernelPower K 1 a b = K a b := by
   rw [kernelPower]
   unfold kernelComp
@@ -707,7 +711,7 @@ private theorem kernelPower_one {α : Type*} [Countable α] (K : α → α → �
   · intro z hz
     simp [hz]
 
-private theorem kernelPower_zero_of_invalid_left {F : FixedData} {P : PrimeGroups}
+theorem kernelPower_zero_of_invalid_left {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (R : ℕ) (hR : 1 ≤ R) (a b : A.State)
     (ha : ¬ P.physical (J + F.ell) a.1 a.2) :
     kernelPower (kernelComp (A.physicalKernel false) A.adjointKernel) R a b = 0 := by
@@ -720,7 +724,7 @@ private theorem kernelPower_zero_of_invalid_left {F : FixedData} {P : PrimeGroup
       rw [kernelPower]
       exact kernelComp_invalid_left A (kernelPower _ (R + 1)) a b ha
 
-private theorem kernelPower_zero_of_invalid_right {F : FixedData} {P : PrimeGroups}
+theorem kernelPower_zero_of_invalid_right {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (R : ℕ) (hR : 1 ≤ R) (a b : A.State)
     (hb : ¬ P.physical (J + F.ell) b.1 b.2) :
     kernelPower (kernelComp (A.physicalKernel false) A.adjointKernel) R a b = 0 := by
@@ -738,7 +742,7 @@ private theorem kernelPower_zero_of_invalid_right {F : FixedData} {P : PrimeGrou
       exact kernelPower_zero_of_invalid_right A (R + 1) (by omega) z b hb
 
 
-private theorem kernelPower_eq_matrix_entry {F : FixedData} {P : PrimeGroups}
+theorem kernelPower_eq_matrix_entry {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (base : Finset A.State) (R : ℕ)
     {a b : A.State} (ha : a ∈ base) (hb : b ∈ base) :
     kernelPower (kernelComp (A.physicalKernel false) A.adjointKernel) R a b =
@@ -771,10 +775,10 @@ private theorem kernelPower_eq_matrix_entry {F : FixedData} {P : PrimeGroups}
     _ = (G ^ R) ⟨a, haS⟩ ⟨b, hbS⟩ := by rw [hM]
     _ = ((C * Matrix.conjTranspose C) ^ R) ⟨a, haS⟩ ⟨b, hbS⟩ := by rw [hG]
 
-private def blockStates {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+def blockStates {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (I : Finset ℤ) : Finset A.State := I.product Finset.univ
 
-private theorem sum_blockStates {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+theorem sum_blockStates {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (I : Finset ℤ) {R : Type*} [AddCommMonoid R]
     (f : A.State → R) :
     (∑ z ∈ blockStates A I, f z) = ∑ n ∈ I, ∑ a : A.Labels, f (n, a) := by
@@ -782,12 +786,12 @@ private theorem sum_blockStates {F : FixedData} {P : PrimeGroups} {J m : ℕ}
   simpa [blockStates] using
     (Finset.sum_product I (Finset.univ : Finset A.Labels) f)
 
-private def rootMatrix {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+def rootMatrix {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) (S : Finset A.State) (I : Finset ℤ) :
     Matrix {z // z ∈ S} {n // n ∈ I} ℂ :=
   fun z n => if z.1.1 = n.1 then (Real.sqrt (A.stateMass z.1) : ℂ) else 0
 
-private theorem sum_subtype_states_at_time {F : FixedData} {P : PrimeGroups}
+theorem sum_subtype_states_at_time {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (I : Finset ℤ) (S : Finset A.State)
     (hbase : blockStates A I ⊆ S) (n : ℤ) (hn : n ∈ I)
     (f : A.State → ℂ) :
@@ -829,7 +833,7 @@ private theorem sum_subtype_states_at_time {F : FixedData} {P : PrimeGroups}
         intro a ha b hb hab
         injection hab)]
 
-private theorem rootMatrix_column_pairing {F : FixedData} {P : PrimeGroups}
+theorem rootMatrix_column_pairing {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (I : Finset ℤ) (S : Finset A.State)
     (hbase : blockStates A I ⊆ S) (n : ℤ) (hn : n ∈ I)
     (f : {z // z ∈ S} → ℂ) :
@@ -866,7 +870,7 @@ private theorem rootMatrix_column_pairing {F : FixedData} {P : PrimeGroups}
       sum_subtype_states_at_time A I S hbase n hn q
     _ = _ := by rfl
 
-private theorem rootMatrix_quadratic_expansion {F : FixedData} {P : PrimeGroups}
+theorem rootMatrix_quadratic_expansion {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (I : Finset ℤ) (S : Finset A.State)
     (hbase : blockStates A I ⊆ S) (M : Matrix {z // z ∈ S} {z // z ∈ S} ℂ)
     (n : ℤ) (hn : n ∈ I) :
@@ -966,7 +970,7 @@ private theorem rootMatrix_quadratic_expansion {F : FixedData} {P : PrimeGroups}
                   rw [Finset.sum_mul]
             _ = _ := Finset.sum_comm
 
-private theorem euclidean_matrix_pairing_expansion {S T I : Type*}
+theorem euclidean_matrix_pairing_expansion {S T I : Type*}
     [Fintype S] [Fintype T] [Fintype I]
     [DecidableEq S] [DecidableEq T] [DecidableEq I]
     (C : Matrix S T ℂ) (U : Matrix S I ℂ)
@@ -979,7 +983,7 @@ private theorem euclidean_matrix_pairing_expansion {S T I : Type*}
   intro s hs
   ring
 
-private theorem root_weighted_power_eq {F : FixedData} {P : PrimeGroups}
+theorem root_weighted_power_eq {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (R : ℕ) (hR : 1 ≤ R) (n : ℤ) (a b : A.Labels) :
     (Real.sqrt (A.stateMass (n, a)) : ℂ) *
@@ -1008,7 +1012,7 @@ private theorem root_weighted_power_eq {F : FixedData} {P : PrimeGroups}
   · rw [stateMass_eq_zero_of_not_physical A n a ha]
     simp [kernelPower_zero_of_invalid_left A R hR (n, a) (n, b) ha]
 
-private theorem root_weighted_kernel_eq {F : FixedData} {P : PrimeGroups}
+theorem root_weighted_kernel_eq {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (n : ℤ) (a : A.Labels) (z : A.State) :
     (Real.sqrt (A.stateMass (n, a)) : ℂ) * A.physicalKernel false (n, a) z *
@@ -1032,7 +1036,7 @@ private theorem root_weighted_kernel_eq {F : FixedData} {P : PrimeGroups}
   · rw [stateMass_eq_zero_of_not_physical A n a ha]
     simp [physicalKernel_false_zero_of_invalid_left A (n, a) z ha]
 
-private theorem sum_supported_kernel_restrict {α : Type*} [DecidableEq α]
+theorem sum_supported_kernel_restrict {α : Type*} [DecidableEq α]
     (T t : Finset α) (K : α → α → ℂ) (a : α) (w : α → ℂ)
     (hK : ∀ z, z ∉ T → K a z = 0) :
     (∑ z ∈ T, K a z * (if z ∈ t then w z else 0)) =
@@ -1054,7 +1058,7 @@ private theorem sum_supported_kernel_restrict {α : Type*} [DecidableEq α]
         exact hnot (Finset.mem_filter.mpr ⟨hzT, hz⟩)
       simp [hK z hzT]
 
-private theorem block_pairing_eq_matrix {F : FixedData} {P : PrimeGroups}
+theorem block_pairing_eq_matrix {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (I : Finset ℤ) (t : Finset A.State) (f : ℤ → ℂ)
     (g : A.State → ℂ) (R : ℕ) :
@@ -1225,16 +1229,16 @@ private theorem block_pairing_eq_matrix {F : FixedData} {P : PrimeGroups}
           rw [htarget n a, haction n a]
     _ = inner ℂ (U.toEuclideanLin c) (C.toEuclideanLin v) := hmatrix'.symm
 
-private def chunkIndex (lo : ℤ) (B : ℕ) (n : ℤ) : ℤ := (n - lo) / (B : ℤ)
+def chunkIndex (lo : ℤ) (B : ℕ) (n : ℤ) : ℤ := (n - lo) / (B : ℤ)
 
-private theorem sum_by_chunk {α β γ : Type*} [DecidableEq β] [AddCommMonoid γ]
+theorem sum_by_chunk {α β γ : Type*} [DecidableEq β] [AddCommMonoid γ]
     (s : Finset α) (q : α → β) (f : α → γ) :
     (∑ a ∈ s, f a) = ∑ b ∈ s.image q, ∑ a ∈ s with q a = b, f a := by
   classical
   exact (Finset.sum_fiberwise_of_maps_to
     (fun a ha => Finset.mem_image_of_mem q ha) f).symm
 
-private theorem dyad_card_bounds {X : ℝ} (hX : 1 ≤ X) :
+theorem dyad_card_bounds {X : ℝ} (hX : 1 ≤ X) :
     0 < ((dyad X).card : ℝ) ∧ ((dyad X).card : ℝ) ≤ 2 * X := by
   have hceilOrder : Int.ceil X ≤ Int.ceil (2 * X) := Int.ceil_mono (by linarith)
   have hcard : ((dyad X).card : ℝ) = (Int.ceil (2 * X) : ℝ) - Int.ceil X := by
@@ -1259,7 +1263,7 @@ private theorem dyad_card_bounds {X : ℝ} (hX : 1 ≤ X) :
   · rw [hcard]
     linarith
 
-private theorem allPrimes_sup_le_two_exp {F : FixedData} {P : PrimeGroups}
+theorem allPrimes_sup_le_two_exp {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (hy : 1 ≤ L x) :
     ((P.allPrimes.sup id : ℕ) : ℝ) ≤ 2 * Real.exp ((L x) ^ F.d) := by
@@ -1300,7 +1304,7 @@ private theorem allPrimes_sup_le_two_exp {F : FixedData} {P : PrimeGroups}
     _ ≤ 2 * Z := by linarith
     _ = 2 * Real.exp ((L x) ^ F.d) := by simp [Z, y]
 
-private theorem model_stepBound_exp_bound {F : FixedData} {P : PrimeGroups}
+theorem model_stepBound_exp_bound {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x C₂ : ℝ}
     (hP : P.Admissible F x) (hy : 1 ≤ L x)
     (hkBound : |(A.k : ℝ)| ≤ (L x) ^ C₂) :
@@ -1381,7 +1385,7 @@ private theorem model_stepBound_exp_bound {F : FixedData} {P : PrimeGroups}
         mul_le_mul_of_nonneg_left hpowExp (Real.exp_pos _).le
     _ = _ := by rw [← Real.exp_add]
 
-private theorem blockLength_exp_bound {F : FixedData} {P : PrimeGroups}
+theorem blockLength_exp_bound {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x C₂ : ℝ}
     (hP : P.Admissible F x) (hy : 1 ≤ L x) (hC₂ : 0 < C₂)
     (hk : A.k ≠ 0) (hkBound : |(A.k : ℝ)| ≤ (L x) ^ C₂)
@@ -1538,7 +1542,7 @@ private theorem blockLength_exp_bound {F : FixedData} {P : PrimeGroups}
     (Real.log_le_log_iff hBpos (Real.exp_pos _)).mp (by simpa using hLogBsmall)
   simpa [R, B, y] using hBexp
 
-private theorem packet_scalar_cleanup (E C₃ Cf X y : ℝ) (R B : ℕ)
+theorem packet_scalar_cleanup (E C₃ Cf X y : ℝ) (R B : ℕ)
     (t s r : ℝ) (hy : 1 ≤ y) (hX : 1 ≤ X) (hR : 2 ≤ R)
     (hRlow : y ^ ((52 : ℝ) / 100) ≤ (R : ℝ))
     (hB : (B : ℝ) ≤ Real.exp (y ^ ((51 : ℝ) / 100)))
@@ -1743,7 +1747,7 @@ private theorem packet_scalar_cleanup (E C₃ Cf X y : ℝ) (R B : ℕ)
   rw [Real.sqrt_le_iff]
   exact ⟨htarget_nonneg, hrad_le_target⟩
 
-private theorem chunk_fiber_card_le {B : ℕ} (hB : 0 < B) (lo : ℤ) (D : Finset ℤ)
+theorem chunk_fiber_card_le {B : ℕ} (hB : 0 < B) (lo : ℤ) (D : Finset ℤ)
     (j : ℤ) :
     (D.filter (fun n => chunkIndex lo B n = j)).card ≤ B := by
   classical
@@ -1783,7 +1787,7 @@ private theorem chunk_fiber_card_le {B : ℕ} (hB : 0 < B) (lo : ℤ) (D : Finse
   have hcard := Finset.card_le_card_of_injOn rem hmaps hinj
   simpa [I] using hcard
 
-private theorem chunkIndex_close {B : ℕ} (hB : 0 < B) (lo n m : ℤ) (M : ℤ)
+theorem chunkIndex_close {B : ℕ} (hB : 0 < B) (lo n m : ℤ) (M : ℤ)
     (hBM : 2 * M < B) (hclose : |n - m| ≤ 2 * M) :
     |chunkIndex lo B n - chunkIndex lo B m| ≤ 1 := by
   have hBz : (0 : ℤ) < B := by exact_mod_cast hB
@@ -1827,7 +1831,7 @@ private theorem chunkIndex_close {B : ℕ} (hB : 0 < B) (lo n m : ℤ) (M : ℤ)
     have hclose' := (abs_le.mp hclose).2
     nlinarith [hBM]
 
-private theorem neighbors_time_span {F : FixedData} {P : PrimeGroups}
+theorem neighbors_time_span {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (a z : A.State) (hz : z ∈ A.neighbors a.1) :
     |z.1 - a.1| ≤ (A.stepBound : ℤ) := by
   have hz' : z ∈ Finset.Icc (a.1 - A.stepBound) (a.1 + A.stepBound) ×ˢ Finset.univ := by
@@ -1837,7 +1841,7 @@ private theorem neighbors_time_span {F : FixedData} {P : PrimeGroups}
   simp only [Finset.mem_Icc] at htime
   exact abs_le.mpr ⟨by omega, by omega⟩
 
-private theorem twoNeighbors_time_span {F : FixedData} {P : PrimeGroups}
+theorem twoNeighbors_time_span {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (a z : A.State) (hz : z ∈ twoNeighbors A a) :
     |z.1 - a.1| ≤ 2 * (A.stepBound : ℤ) := by
   classical
@@ -1848,7 +1852,7 @@ private theorem twoNeighbors_time_span {F : FixedData} {P : PrimeGroups}
     |z.1 - a.1| ≤ |z.1 - w.1| + |w.1 - a.1| := abs_sub_le _ _ _
     _ ≤ 2 * (A.stepBound : ℤ) := by omega
 
-private theorem twoReach_time_span {F : FixedData} {P : PrimeGroups}
+theorem twoReach_time_span {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (base : Finset A.State) :
     ∀ (R : ℕ) (z : A.State), z ∈ twoReach A base R →
       ∃ a ∈ base, |z.1 - a.1| ≤ 2 * (R : ℤ) * (A.stepBound : ℤ) := by
@@ -1882,7 +1886,7 @@ private theorem twoReach_time_span {F : FixedData} {P : PrimeGroups}
             simp only [Nat.cast_add, Nat.cast_one]
             ring
 
-private theorem neighborUnion_time_span {F : FixedData} {P : PrimeGroups}
+theorem neighborUnion_time_span {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (base : Finset A.State) (R : ℕ)
     (z : A.State) (hz : z ∈ neighborUnion A (twoReach A base R)) :
     ∃ a ∈ base,
@@ -1897,7 +1901,7 @@ private theorem neighborUnion_time_span {F : FixedData} {P : PrimeGroups}
     _ ≤ (A.stepBound : ℤ) + 2 * (R : ℤ) * (A.stepBound : ℤ) := add_le_add hstep hspan
     _ = (2 * (R : ℤ) + 1) * (A.stepBound : ℤ) := by ring
 
-private theorem block_target_time_span {F : FixedData} {P : PrimeGroups}
+theorem block_target_time_span {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (I : Finset ℤ) (R : ℕ)
     (z : A.State)
     (hz : z ∈ neighborUnion A (twoReach A (blockStates A I) R)) :
@@ -1906,7 +1910,7 @@ private theorem block_target_time_span {F : FixedData} {P : PrimeGroups}
   have ha' : a.1 ∈ I := by simpa [blockStates] using ha
   exact ⟨a.1, ha', hspan⟩
 
-private theorem chunk_target_overlap {α : Type*} (D : Finset ℤ) (lo : ℤ)
+theorem chunk_target_overlap {α : Type*} (D : Finset ℤ) (lo : ℤ)
     {B : ℕ} (hB : 0 < B) (M : ℤ) (hBM : 2 * M < B)
     (time : α → ℤ) (Tgt : ℤ → Finset α)
     (hspan : ∀ j ∈ D.image (chunkIndex lo B), ∀ z,
@@ -1953,7 +1957,7 @@ private theorem chunk_target_overlap {α : Type*} (D : Finset ℤ) (lo : ℤ)
   · have hU : U = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne
     simp [U, hU]
 
-private theorem sum_chunk_target_norm_sq_le {α : Type*} (J : Finset ℤ)
+theorem sum_chunk_target_norm_sq_le {α : Type*} (J : Finset ℤ)
     (t : Finset α) (Tgt : ℤ → Finset α) (w : α → ℝ)
     (hW : ∀ z, 0 ≤ w z)
     (hoverlap : ∀ z, (J.filter (fun j => z ∈ Tgt j)).card ≤ 2) :
@@ -1978,7 +1982,7 @@ private theorem sum_chunk_target_norm_sq_le {α : Type*} (J : Finset ℤ)
           exact mul_le_mul_of_nonneg_right (by exact_mod_cast hoverlap z) (hW z)
     _ = 2 * ∑ z ∈ t, w z := by rw [Finset.mul_sum]
 
-private theorem model_chunk_target_overlap {F : FixedData} {P : PrimeGroups}
+theorem model_chunk_target_overlap {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (D : Finset ℤ) (lo : ℤ)
     {B : ℕ} (hB : 0 < B) (R : ℕ)
     (hBM : 2 * ((2 * (R : ℤ) + 1) * (A.stepBound : ℤ)) < B) :
@@ -2000,7 +2004,7 @@ private theorem model_chunk_target_overlap {F : FixedData} {P : PrimeGroups}
       rcases Finset.mem_filter.mp hn with ⟨hnD, hq⟩
       exact ⟨n, hnD, hq, hdist⟩) z)
 
-private theorem rootMatrix_mul_coordinate {F : FixedData} {P : PrimeGroups}
+theorem rootMatrix_mul_coordinate {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (I : Finset ℤ) (S : Finset A.State)
     (f : ℤ → ℂ) (s : {z // z ∈ S}) :
     ((rootMatrix A S I).toEuclideanLin
@@ -2048,7 +2052,7 @@ private theorem rootMatrix_mul_coordinate {F : FixedData} {P : PrimeGroups}
     intro i hi
     simp [hzero i hi]
 
-private theorem blockStates_filter_eq {F : FixedData} {P : PrimeGroups}
+theorem blockStates_filter_eq {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) (I : Finset ℤ) (S : Finset A.State)
     (hbase : blockStates A I ⊆ S) :
     S.filter (fun z => z.1 ∈ I) = blockStates A I := by
@@ -2065,7 +2069,7 @@ private theorem blockStates_filter_eq {F : FixedData} {P : PrimeGroups}
     apply Finset.mem_filter.mpr
     exact ⟨hbase (by simpa [blockStates] using hz), htime⟩
 
-private theorem rootMatrix_mul_norm_sq {F : FixedData} {P : PrimeGroups}
+theorem rootMatrix_mul_norm_sq {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (I : Finset ℤ) (S : Finset A.State) (hbase : blockStates A I ⊆ S)
     (f : ℤ → ℂ) :
@@ -2133,7 +2137,7 @@ private theorem rootMatrix_mul_norm_sq {F : FixedData} {P : PrimeGroups}
     _ = ∑ z : {z // z ∈ S}, ‖(U.toEuclideanLin c).ofLp z‖ ^ 2 := hnorm
     _ = _ := hsum
 
-private theorem targetVector_norm_sq_eq {F : FixedData} {P : PrimeGroups}
+theorem targetVector_norm_sq_eq {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (T t : Finset A.State) (g : A.State → ℂ) :
     ‖WithLp.toLp 2 (fun z : {z // z ∈ T} =>
@@ -2176,7 +2180,7 @@ private theorem targetVector_norm_sq_eq {F : FixedData} {P : PrimeGroups}
     _ = ∑ z ∈ T, if z ∈ t then A.stateMass z * ‖g z‖ ^ 2 else 0 := hsum
     _ = ∑ z ∈ T.filter (fun z => z ∈ t), A.stateMass z * ‖g z‖ ^ 2 := hfilter
 
-private theorem sourceVector_norm_sq (I : Finset ℤ) (f : ℤ → ℂ) :
+theorem sourceVector_norm_sq (I : Finset ℤ) (f : ℤ → ℂ) :
     ‖WithLp.toLp 2 (fun n : {n // n ∈ I} => f n.1)‖ ^ 2 =
       ∑ n ∈ I, ‖f n‖ ^ 2 := by
   classical
@@ -2189,7 +2193,7 @@ private theorem sourceVector_norm_sq (I : Finset ℤ) (f : ℤ → ℂ) :
       exact (Finset.sum_subtype I (p := fun n => n ∈ I)
         (by intro n; simp) (fun n => ‖f n‖ ^ 2)).symm
 
-private theorem rootMoment_eq_matrix_quadratic {F : FixedData} {P : PrimeGroups}
+theorem rootMoment_eq_matrix_quadratic {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (I : Finset ℤ) (S : Finset A.State) (hbase : blockStates A I ⊆ S)
     (M : Matrix {z // z ∈ S} {z // z ∈ S} ℂ) (R : ℕ) (hR : 1 ≤ R)
@@ -2222,7 +2226,7 @@ private theorem rootMoment_eq_matrix_quadratic {F : FixedData} {P : PrimeGroups}
   unfold Model.rootMoment
   exact (congrArg Complex.re hsum).symm
 
-private theorem block_root_trace {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+theorem block_root_trace {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (I : Finset ℤ) (R : ℕ) (hR : 1 ≤ R) :
     (Matrix.conjTranspose
@@ -2264,7 +2268,7 @@ private theorem block_root_trace {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     _ = ∑ n ∈ I, A.rootMoment R n :=
       (Finset.sum_subtype I (by intro n; simp) (fun n => A.rootMoment R n)).symm
 
-private theorem rootMoment_nonneg {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+theorem rootMoment_nonneg {F : FixedData} {P : PrimeGroups} {J m : ℕ}
     (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (n : ℤ) (R : ℕ) (hR : 1 ≤ R) : 0 ≤ A.rootMoment R n := by
   classical
@@ -2289,7 +2293,7 @@ private theorem rootMoment_nonneg {F : FixedData} {P : PrimeGroups} {J m : ℕ}
   rw [← hEq]
   exact htrace
 
-private theorem sum_three_factors_le {ι : Type*} (s : Finset ι)
+theorem sum_three_factors_le {ι : Type*} (s : Finset ι)
     (b u d : ι → ℝ) (R : ℕ) (hR : 2 ≤ R)
     (hb : ∀ i, 0 ≤ b i) (hu : ∀ i, 0 ≤ u i) (hd : ∀ i, 0 ≤ d i) :
     (∑ i ∈ s, b i * Real.sqrt (u i ^ (1 - (R : ℝ)⁻¹)) *
@@ -2357,7 +2361,7 @@ private theorem sum_three_factors_le {ι : Type*} (s : Finset ι)
   have hmain := Real.le_sqrt_of_sq_le hbound
   simpa [q, α, β, mul_assoc] using hmain
 
-private theorem block_matrix_pairing_spectral {F : FixedData} {P : PrimeGroups}
+theorem block_matrix_pairing_spectral {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (I : Finset ℤ) (t : Finset A.State) (f : ℤ → ℂ) (g : A.State → ℂ)
     (R : ℕ) (hR : 1 ≤ R) :
@@ -2408,7 +2412,7 @@ private theorem block_matrix_pairing_spectral {F : FixedData} {P : PrimeGroups}
       simpa [B, S, T, C, U, c, v, G, H, mul_assoc] using
         finite_matrix_pairing_bound C U R hR c v hd
 
-private theorem block_pairing_factored {F : FixedData} {P : PrimeGroups}
+theorem block_pairing_factored {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (I : Finset ℤ) (t : Finset A.State) (f : ℤ → ℂ) (g : A.State → ℂ)
     (R : ℕ) (hR : 1 ≤ R) :
@@ -2459,7 +2463,7 @@ private theorem block_pairing_factored {F : FixedData} {P : PrimeGroups}
   dsimp only [B, S, T, C, U, c, v] at hspec ⊢
   simpa only [hsource, htrace, hcoord] using hspec
 
-private theorem dyad_chunk_pairing_bound {F : FixedData} {P : PrimeGroups}
+theorem dyad_chunk_pairing_bound {F : FixedData} {P : PrimeGroups}
     {J m : ℕ} (A : Model F P J m) {x : ℝ} (hP : P.Admissible F x)
     (D : Finset ℤ) (lo : ℤ) (B R : ℕ) (hB : 0 < B)
     (hBM : 2 * ((2 * (R : ℤ) + 1) * (A.stepBound : ℤ)) < B)

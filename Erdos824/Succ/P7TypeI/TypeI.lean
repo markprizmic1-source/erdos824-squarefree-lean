@@ -1,5 +1,9 @@
-import Erdos821.P7TypeI.TypeI
-import Erdos824.Succ.Blueprint.Candidate
+module
+
+public import Erdos821.P7TypeI.TypeI
+public import Erdos824.Succ.Blueprint.Candidate
+
+@[expose] public section
 
 /-! Successor-sign principal correction and the final Type I combination.
 The geometry, weight estimates, and non-coprime correction are reused from 677. -/

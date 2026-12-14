@@ -1,5 +1,9 @@
-import Erdos821.S2.RankCount
-import Erdos821.Blueprint.Graph
+module
+
+public import Erdos821.S2.RankCount
+public import Erdos821.Blueprint.Graph
+
+@[expose] public section
 
 /-! Finite equality-rank summation: low ranks by a polynomial bound, high ranks by a
 geometric tail. Purely finite; no analytic input. -/

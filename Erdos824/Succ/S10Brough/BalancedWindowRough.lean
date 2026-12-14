@@ -1,4 +1,8 @@
-import Erdos824.Succ.S10.BalancedTasks
+module
+
+public import Erdos824.Succ.S10.BalancedTasks
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -161,7 +165,7 @@ theorem roughWindowPairTerm_ne_zero_data (C : CandidateData) (x : ℝ)
       C.weighted x jstar ((m * n + 1) / 2) ≠ 0 := by
   unfold roughWindowPairTerm at hterm
   by_cases hcond : Odd (m * n) ∧ 1 < m * n
-  · simp only [if_pos hcond] at hterm
+  · simp only [if_pos hcond, and_self] at hterm
     rcases hcond with ⟨hodd, hgt⟩
     have hmrough : rough (Analytic.W x) m := by
       by_contra hm

@@ -1,4 +1,8 @@
-import Erdos821.P8.CofactorGeometry
+module
+
+public import Erdos821.P8.CofactorGeometry
+
+@[expose] public section
 
 noncomputable section
 open Filter

@@ -1,4 +1,8 @@
-import Erdos821.P8.DensityTasks
+module
+
+public import Erdos821.P8.DensityTasks
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -8,10 +12,10 @@ attribute [local instance] Classical.propDecidable
 namespace Erdos821.P8Core
 open Blueprint Blueprint.Analytic
 
-private def piSumCLM (n : ℕ) : (Fin n → ℝ) →L[ℝ] ℝ :=
+def piSumCLM (n : ℕ) : (Fin n → ℝ) →L[ℝ] ℝ :=
   ∑ i : Fin n, ContinuousLinearMap.proj i
 
-private lemma measure_pi_sum_level_zero (n : ℕ) (hn : 0 < n) (c : ℝ) :
+lemma measure_pi_sum_level_zero (n : ℕ) (hn : 0 < n) (c : ℝ) :
     volume {t : Fin n → ℝ | ∑ i, t i = c} = 0 := by
   let i : Fin n := ⟨0, hn⟩
   let v : Fin n → ℝ := Pi.single i c
@@ -34,17 +38,17 @@ private lemma measure_pi_sum_level_zero (n : ℕ) (hn : 0 < n) (c : ℝ) :
   rw [← hset]
   exact Measure.addHaar_affineSubspace volume A hne
 
-private lemma measure_pi_coordinate_level_zero (n : ℕ) (i : Fin n) (c : ℝ) :
+lemma measure_pi_coordinate_level_zero (n : ℕ) (i : Fin n) (c : ℝ) :
     volume {t : Fin n → ℝ | t i = c} = 0 := by
   rw [volume_pi]
   exact Measure.pi_hyperplane (fun _ : Fin n => (volume : Measure ℝ)) i c
 
-private def densityIntegrand (gamma w : ℝ) (l : ℕ) (t : Fin (l - 1) → ℝ) : ℝ :=
+def densityIntegrand (gamma w : ℝ) (l : ℕ) (t : Fin (l - 1) → ℝ) : ℝ :=
   if (∀ i, gamma ≤ t i) ∧ (∑ i, t i) ≤ w - gamma then
     (w - ∑ i, t i)⁻¹ * ∏ i, (t i)⁻¹
   else 0
 
-private lemma densityIntegrand_measurable (gamma w : ℝ) (l : ℕ) :
+lemma densityIntegrand_measurable (gamma w : ℝ) (l : ℕ) :
     Measurable (densityIntegrand gamma w l) := by
   unfold densityIntegrand
   have hcond : MeasurableSet {t : Fin (l - 1) → ℝ |
@@ -52,7 +56,7 @@ private lemma densityIntegrand_measurable (gamma w : ℝ) (l : ℕ) :
     measurability
   exact Measurable.ite hcond (by fun_prop) measurable_const
 
-private lemma densityBoundary_ae (gamma w : ℝ) (l : ℕ) (hl : 2 ≤ l) :
+lemma densityBoundary_ae (gamma w : ℝ) (l : ℕ) (hl : 2 ≤ l) :
     ∀ᵐ t : Fin (l - 1) → ℝ, (∀ i, t i ≠ gamma) ∧ (∑ i, t i) ≠ w - gamma := by
   have hn : 0 < l - 1 := by omega
   have hcoord : ∀ i : Fin (l - 1), ∀ᵐ t : Fin (l - 1) → ℝ, t i ≠ gamma := by
@@ -65,7 +69,7 @@ private lemma densityBoundary_ae (gamma w : ℝ) (l : ℕ) (hl : 2 ≤ l) :
   filter_upwards [ae_all_iff.2 hcoord, hsum] with t ht hs
   exact ⟨ht, hs⟩
 
-private lemma densityIntegrand_tendsto {gamma w : ℝ} {l : ℕ} {p : ℕ → ℝ × ℝ}
+lemma densityIntegrand_tendsto {gamma w : ℝ} {l : ℕ} {p : ℕ → ℝ × ℝ}
     {t : Fin (l - 1) → ℝ}
     (hgamma_pos : 0 < gamma)
     (hgamma : Tendsto (fun n => (p n).1) atTop (nhds gamma))
@@ -138,7 +142,7 @@ private lemma densityIntegrand_tendsto {gamma w : ℝ} {l : ℕ} {p : ℕ → �
     rw [htarget]
     exact tendsto_const_nhds.congr' heq.symm
 
-private lemma densityIntegrand_support_ball {gamma w : ℝ} {l : ℕ}
+lemma densityIntegrand_support_ball {gamma w : ℝ} {l : ℕ}
     {gamma' w' : ℝ} {t : Fin (l - 1) → ℝ}
     (hgamma : 0 < gamma) (hgamma' : gamma / 2 < gamma') (hw' : w' < w + 1)
     (hdom : (∀ i, gamma' ≤ t i) ∧ (∑ i, t i) ≤ w' - gamma') :
@@ -159,7 +163,7 @@ private lemma densityIntegrand_support_ball {gamma w : ℝ} {l : ℕ}
   rw [Real.norm_eq_abs, abs_of_nonneg hti_pos.le]
   exact hti_le
 
-private lemma densityIntegrand_norm_bound {gamma : ℝ} {l : ℕ}
+lemma densityIntegrand_norm_bound {gamma : ℝ} {l : ℕ}
     {gamma' w' : ℝ} {t : Fin (l - 1) → ℝ} (hl : 2 ≤ l)
     (hgamma : 0 < gamma) (hgamma' : gamma / 2 < gamma')
     (hdom : (∀ i, gamma' ≤ t i) ∧ (∑ i, t i) ≤ w' - gamma') :
@@ -202,7 +206,7 @@ private lemma densityIntegrand_norm_bound {gamma : ℝ} {l : ℕ}
       rw [show l - 1 + 1 - 1 = l - 1 by omega]
     _ = (gamma / 2)⁻¹ ^ l := by rw [hbase_inv]
 
-private lemma densityTerm_tendsto {gamma w : ℝ} {l : ℕ} {p : ℕ → ℝ × ℝ}
+lemma densityTerm_tendsto {gamma w : ℝ} {l : ℕ} {p : ℕ → ℝ × ℝ}
     (hgamma_pos : 0 < gamma) (hl : 2 ≤ l)
     (hp : Tendsto p atTop (nhds (gamma, w))) :
     Tendsto (fun n => densityTerm (p n).1 (p n).2 l) atTop (nhds (densityTerm gamma w l)) := by
@@ -248,7 +252,7 @@ private lemma densityTerm_tendsto {gamma w : ℝ} {l : ℕ} {p : ℕ → ℝ × 
     (μ := volume) bound hmeas hbound hbound_int hlim
   simpa [densityTerm, densityIntegrand] using hDCT
 
-private lemma densityTerm_zero_of_lt {gamma w : ℝ} {l : ℕ}
+lemma densityTerm_zero_of_lt {gamma w : ℝ} {l : ℕ}
     (hgamma : 0 < gamma) (hl : 2 ≤ l) (hsize : w < (l : ℝ) * gamma) :
     densityTerm gamma w l = 0 := by
   have hzero : ∀ t : Fin (l - 1) → ℝ, densityIntegrand gamma w l t = 0 := by
@@ -289,7 +293,7 @@ lemma roughDensity_eq_cutoff (gamma w : ℝ) (hgamma : 0 < gamma)
   have hsize : w < (l : ℝ) * gamma := (div_lt_iff₀ hgamma).mp hratio
   simp [densityTerm_zero_of_lt hgamma hlower hsize]
 
-private lemma roughDensity_tendsto {gamma w : ℝ} {p : ℕ → ℝ × ℝ}
+lemma roughDensity_tendsto {gamma w : ℝ} {p : ℕ → ℝ × ℝ}
     (hgamma : 0 < gamma) (hw : gamma < w)
     (hseq : ∀ n, 0 < (p n).1 ∧ (p n).1 < (p n).2)
     (hp : Tendsto p atTop (nhds (gamma, w))) :

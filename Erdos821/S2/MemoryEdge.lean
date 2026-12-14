@@ -1,4 +1,8 @@
-import Erdos821.S2.MemoryGhost
+module
+
+public import Erdos821.S2.MemoryGhost
+
+@[expose] public section
 
 /-! The literal edge choices for active lists and pending memory. -/
 
@@ -219,7 +223,7 @@ theorem memoryEdgeKernel_all (A : Model F P J m) (n : ℕ) (rho theta : ℝ)
       ¬ (∀ g, c.2.2.2.2.1 g = ∅ ∧ c.2.2.2.2.2.1 g = ∅) at hd
     by_cases hclean : ∀ g, c.2.2.2.2.1 g = ∅ ∧ c.2.2.2.2.2.1 g = ∅
     · have hdirty := hd.not.mpr (not_not.mpr hclean)
-      simp only [hv, ite_true, true_and, if_pos hclean, if_neg hdirty, add_zero]
+      simp only [hv, ite_true, true_and, if_pos hclean, and_self, if_neg hdirty, add_zero]
     · have hdirty := hd.mpr hclean
       simp only [hv, ite_true, true_and, if_neg hclean, if_pos hdirty, zero_add]
   · simp [hv]

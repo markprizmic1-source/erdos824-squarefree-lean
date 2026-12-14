@@ -1,5 +1,9 @@
-import Erdos821.S2.CycleFibers
-import Erdos821.S2.PerformedSigns
+module
+
+public import Erdos821.S2.CycleFibers
+public import Erdos821.S2.PerformedSigns
+
+@[expose] public section
 
 /-! The exact distinct-birth inclusion-exclusion expansion by equality rank. -/
 
@@ -72,8 +76,8 @@ theorem distinct_birth_expansion (a : ℕ) (performed : Finset (Fin a)) (value :
       apply Finset.sum_congr rfl
       intro σ _
       by_cases h : σ.support ⊆ performed ∧ ∀ i, value (σ i) = value i
-      · simp only [term, if_pos h]
-      · simp only [term, if_neg h]
+      · simp only [term, if_pos h, and_self]
+      · simp only [term, if_neg h, and_self]
     _ = ∑ π ∈ C,
         ∑ σ ∈ Finset.univ.filter (fun σ => cycleBirthBlocks σ = π), term σ :=
       (Finset.sum_fiberwise_of_maps_to hmap term).symm

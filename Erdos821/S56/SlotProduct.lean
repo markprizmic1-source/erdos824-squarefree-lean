@@ -1,4 +1,8 @@
-import Erdos821.S56.ProcessedSlots
+module
+
+public import Erdos821.S56.ProcessedSlots
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

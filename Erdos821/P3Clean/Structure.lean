@@ -1,4 +1,8 @@
-import Erdos821.S2.EdgeTasks
+module
+
+public import Erdos821.S2.EdgeTasks
+
+@[expose] public section
 
 /-! The literal clean mask and the diagonal memory translation. -/
 

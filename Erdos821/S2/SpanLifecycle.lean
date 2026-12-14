@@ -1,4 +1,8 @@
-import Erdos821.S2.HistoryAnchors
+module
+
+public import Erdos821.S2.HistoryAnchors
+
+@[expose] public section
 
 /-! Finite prime lifespans and their before/after ghost occupancy. -/
 

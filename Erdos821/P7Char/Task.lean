@@ -1,4 +1,8 @@
-import Erdos821.P7TypeI.TypeI
+module
+
+public import Erdos821.P7TypeI.TypeI
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

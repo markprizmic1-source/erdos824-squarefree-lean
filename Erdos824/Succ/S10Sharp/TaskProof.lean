@@ -1,4 +1,8 @@
-import Erdos824.Succ.S10Sharp.Proof
+module
+
+public import Erdos824.Succ.S10Sharp.Proof
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

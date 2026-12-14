@@ -1,4 +1,8 @@
-import Erdos821.P8.NonprincipalProxy
+module
+
+public import Erdos821.P8.NonprincipalProxy
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

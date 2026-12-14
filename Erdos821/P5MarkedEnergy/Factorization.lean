@@ -1,7 +1,11 @@
-import Erdos821.P5MarkedEnergy.MarkRemoval
-import Erdos821.S56.GroupParts
-import Erdos821.P5.EndpointInvariance
-import Erdos821.P5.EndpointBounds
+module
+
+public import Erdos821.P5MarkedEnergy.MarkRemoval
+public import Erdos821.S56.GroupParts
+public import Erdos821.P5.EndpointInvariance
+public import Erdos821.P5.EndpointBounds
+
+@[expose] public section
 
 /-! The full integer factorization `w = m p_s p r` of a marked endpoint (paper
 §4, four-factor endpoint): the endpoint times the residual mark sum is a

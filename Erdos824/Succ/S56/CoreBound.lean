@@ -1,6 +1,10 @@
-import Erdos824.Succ.S56.Separated
-import Erdos821.S56.GroupParts
-import Erdos821.S56.Rankin
+module
+
+public import Erdos824.Succ.S56.Separated
+public import Erdos821.S56.GroupParts
+public import Erdos821.S56.Rankin
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

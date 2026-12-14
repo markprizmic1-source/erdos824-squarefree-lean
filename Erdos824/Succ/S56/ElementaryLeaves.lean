@@ -1,4 +1,8 @@
-import Erdos824.Succ.S56.Definitions
+module
+
+public import Erdos824.Succ.S56.Definitions
+
+@[expose] public section
 namespace Erdos824.Succ.S56
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

@@ -1,5 +1,9 @@
-import Erdos821.S56.BranchFourier
-import Erdos821.S56.ProcessedSlots
+module
+
+public import Erdos821.S56.BranchFourier
+public import Erdos821.S56.ProcessedSlots
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

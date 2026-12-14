@@ -1,4 +1,8 @@
-import Erdos824.Succ.Blueprint.Proxy
+module
+
+public import Erdos824.Succ.Blueprint.Proxy
+
+@[expose] public section
 
 /-!
 # P9 for the successor sign

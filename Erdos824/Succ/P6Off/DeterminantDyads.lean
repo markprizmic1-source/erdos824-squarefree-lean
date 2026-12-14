@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.Partition
+module
+
+public import Erdos824.Succ.P6Off.Partition
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 open Filter

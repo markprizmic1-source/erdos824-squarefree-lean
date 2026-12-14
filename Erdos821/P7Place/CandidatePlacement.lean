@@ -1,6 +1,10 @@
-import Erdos821.P7.PlacementTask
-import Erdos821.S56.GeometricScales
-import Erdos821.S56.SplittingScale
+module
+
+public import Erdos821.P7.PlacementTask
+public import Erdos821.S56.GeometricScales
+public import Erdos821.S56.SplittingScale
+
+@[expose] public section
 
 noncomputable section
 open Filter

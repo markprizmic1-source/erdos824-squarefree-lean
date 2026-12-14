@@ -1,4 +1,8 @@
-import Erdos821.S34.Probability
+module
+
+public import Erdos821.S34.Probability
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -81,7 +85,7 @@ theorem group_count_factorization (G : S34.Core.PrimeGroups) (k : Fin G.size →
     (S34.Core.product G k z).factorization p =
       List.count p (List.ofFn (fun i => (z g i).val)) := by
   rw [tuple_factorization, count_nat_ofFn]
-  simp only [Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.single_apply]
+  simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply]
   apply Finset.sum_eq_single g
   · intro h _ hne
     apply Finset.sum_eq_zero

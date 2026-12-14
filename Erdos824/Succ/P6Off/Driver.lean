@@ -1,10 +1,14 @@
-import Erdos824.Succ.P6Off.DyadPowerBound
-import Erdos824.Succ.P6Off.EndpointBounds
-import Erdos824.Succ.P6Off.FrequencyBound
-import Erdos824.Succ.P6Off.Truncation
-import Erdos824.Succ.P6Off.ShiftCard
-import Erdos821.P6Off.SumPowers
-import Erdos824.Succ.P6Off.DyadicNorm
+module
+
+public import Erdos824.Succ.P6Off.DyadPowerBound
+public import Erdos824.Succ.P6Off.EndpointBounds
+public import Erdos824.Succ.P6Off.FrequencyBound
+public import Erdos824.Succ.P6Off.Truncation
+public import Erdos824.Succ.P6Off.ShiftCard
+public import Erdos821.P6Off.SumPowers
+public import Erdos824.Succ.P6Off.DyadicNorm
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators ContDiff
 open Filter MeasureTheory

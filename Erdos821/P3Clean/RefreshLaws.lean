@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Baseline
+module
+
+public import Erdos821.P3Clean.Baseline
+
+@[expose] public section
 
 /-! Product laws with deterministic shared coordinates and fresh unshared coordinates. -/
 

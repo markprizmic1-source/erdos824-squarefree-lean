@@ -1,4 +1,8 @@
-import Erdos821.S56.GroupParts
+module
+
+public import Erdos821.S56.GroupParts
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

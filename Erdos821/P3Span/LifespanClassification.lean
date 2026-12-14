@@ -1,6 +1,10 @@
-import Erdos821.S2.LifespanClassificationTask
-import Erdos821.P3Live.Anchors
-import Erdos821.S2.PrimeIndices
+module
+
+public import Erdos821.S2.LifespanClassificationTask
+public import Erdos821.P3Live.Anchors
+public import Erdos821.S2.PrimeIndices
+
+@[expose] public section
 
 /-! The actual history has one contiguous lifetime for each big prime. -/
 
@@ -36,28 +40,28 @@ theorem liveValues_prefix (hH : H.Valid) (i : Fin (n + 1)) :
     H.ghostBirthValues H.freshBirthValues (H.initial_liveValues hH)
     (H.ghost_liveValues_le hH) (H.edge_liveValues_le EdgeLiveConservationTask_proof hH) i
 
-private theorem ghostPrefix_le_all (i : Fin (n + 1)) :
+theorem ghostPrefix_le_all (i : Fin (n + 1)) :
     (∑ j : Fin (n + 1), if j.val ≤ i.val then H.ghostBirthValues j else 0) ≤
       ∑ j : Fin (n + 1), H.ghostBirthValues j := by
   apply Finset.sum_le_sum
   intro j _
   split_ifs <;> simp
 
-private theorem ghostPrefix_lt_le_all (i : Fin (n + 1)) :
+theorem ghostPrefix_lt_le_all (i : Fin (n + 1)) :
     (∑ j : Fin (n + 1), if j.val < i.val then H.ghostBirthValues j else 0) ≤
       ∑ j : Fin (n + 1), H.ghostBirthValues j := by
   apply Finset.sum_le_sum
   intro j _
   split_ifs <;> simp
 
-private theorem freshPrefix_lt_le_all (i : Fin (n + 1)) :
+theorem freshPrefix_lt_le_all (i : Fin (n + 1)) :
     (∑ e : Fin n, if e.val < i.val then H.freshBirthValues e else 0) ≤
       ∑ e : Fin n, H.freshBirthValues e := by
   apply Finset.sum_le_sum
   intro e _
   split_ifs <;> simp
 
-private theorem freshPrefix_le_all (i : Fin n) :
+theorem freshPrefix_le_all (i : Fin n) :
     (∑ e : Fin n, if e.val ≤ i.val then H.freshBirthValues e else 0) ≤
       ∑ e : Fin n, H.freshBirthValues e := by
   apply Finset.sum_le_sum

@@ -1,4 +1,8 @@
-import Erdos821.S34.PrimeProducts
+module
+
+public import Erdos821.S34.PrimeProducts
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Erdos821.S2.MemoryEdge
+module
+
+public import Erdos821.S2.MemoryEdge
+
+@[expose] public section
 
 /-! Literal finite alternating paths, before independent residues are averaged. -/
 

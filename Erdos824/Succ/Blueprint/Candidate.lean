@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Candidate
+module
+
+public import Erdos821.Blueprint.Candidate
+
+@[expose] public section
 
 /-!
 # P7 for the successor sign: prime mass, Type I remainder

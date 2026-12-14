@@ -1,6 +1,10 @@
-import Erdos821.P8.PrincipalDiscrepancy
-import Erdos821.P8.ProxyTasks
-import Erdos821.P8.SieveProducts
+module
+
+public import Erdos821.P8.PrincipalDiscrepancy
+public import Erdos821.P8.ProxyTasks
+public import Erdos821.P8.SieveProducts
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

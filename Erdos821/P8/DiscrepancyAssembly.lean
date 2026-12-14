@@ -1,5 +1,9 @@
-import Erdos821.P8.ProxyErrorBudget
-import Erdos821.P8.NonprincipalTasks
+module
+
+public import Erdos821.P8.ProxyErrorBudget
+public import Erdos821.P8.NonprincipalTasks
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

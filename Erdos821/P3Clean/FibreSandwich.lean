@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.MatrixSandwich
+module
+
+public import Erdos821.P3Clean.MatrixSandwich
+
+@[expose] public section
 
 /-! Sparse coefficients for conditioning a finite fibre at each residue state. -/
 
@@ -60,9 +64,9 @@ theorem fibreMass_entry {X Y D : Type*} [Fintype Y] [Fintype D]
       _ = _ := by
         rw [hentry]
         by_cases h : a.1 ∈ s a.2 ∧ b.1 ∈ s b.2 ∧ p a.1 = p b.1
-        · simp only [if_pos h]
+        · simp only [if_pos h, and_self]
           ring
-        · simp only [if_neg h, mul_zero]
+        · simp only [if_neg h, and_self, mul_zero]
   · simp [fibreMass, ha]
 
 theorem fibreMass_energy {X Y : Type*} [Fintype X] [Fintype Y]

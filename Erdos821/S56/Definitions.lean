@@ -1,4 +1,8 @@
-import Erdos821.Supply
+module
+
+public import Erdos821.Supply
+
+@[expose] public section
 
 /-! Concrete, proof-safe definitions for §§5–6. No planning theorem is imported. -/
 

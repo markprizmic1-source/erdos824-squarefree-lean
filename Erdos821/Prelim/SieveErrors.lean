@@ -1,7 +1,11 @@
-import Mathlib
-import Erdos821.Prelim.SieveCalculus
-import Erdos821.Prelim.SieveExpectation
-import Erdos821.Prelim.SieveProduct
+module
+
+public import Mathlib
+public import Erdos821.Prelim.SieveCalculus
+public import Erdos821.Prelim.SieveExpectation
+public import Erdos821.Prelim.SieveProduct
+
+@[expose] public section
 
 /-!
 # Sieve errors: `R_h` decay and product expectations (`lem:sieve`)

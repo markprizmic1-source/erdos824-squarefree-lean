@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.CyclicAction
-import Erdos821.P3Clean.Truncation
+module
+
+public import Erdos821.P3Clean.CyclicAction
+public import Erdos821.P3Clean.Truncation
+
+@[expose] public section
 
 /-! Uniform small residues and cutoff multiset memory carry a finite translation action. -/
 

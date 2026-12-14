@@ -1,5 +1,9 @@
-import Erdos821.P5.DyadicTransference
-import Erdos821.S2.CountableSchur
+module
+
+public import Erdos821.P5.DyadicTransference
+public import Erdos821.S2.CountableSchur
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators Classical
@@ -17,7 +21,7 @@ theorem physicalRaw_true_eq_norm_patterns {F : FixedData} {G : PrimeGroups} {J m
       ((∑ v : Fin A.patternCount, ∑ u : G.Aux J,
         (A.pattern v).auxMass u * ‖physicalPatternBody A (A.pattern v) u n n' a b‖ : ℝ) : ℂ) := by
   by_cases hp : G.physical (J + F.ell) n a ∧ G.physical (J + F.ell) n' b
-  · simp only [Model.physicalRaw, hp, ite_true, Complex.ofReal_sum]
+  · simp only [Model.physicalRaw, hp, and_self, ite_true, Complex.ofReal_sum]
     apply Finset.sum_congr rfl
     intro v hv
     apply Finset.sum_congr rfl

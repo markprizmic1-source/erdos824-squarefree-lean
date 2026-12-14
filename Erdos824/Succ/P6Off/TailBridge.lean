@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.TailTask
-import Erdos821.P6Sq.AbsoluteDeterminantDyad
+module
+
+public import Erdos824.Succ.P6Off.TailTask
+public import Erdos821.P6Sq.AbsoluteDeterminantDyad
+
+@[expose] public section
 
 namespace Erdos824.Succ.P6Off
 

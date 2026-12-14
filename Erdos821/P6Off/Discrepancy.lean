@@ -1,4 +1,8 @@
-import Erdos821.P6Off.Task
+module
+
+public import Erdos821.P6Off.Task
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

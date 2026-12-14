@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.Dyadic
+module
+
+public import Erdos824.Succ.P6Off.Dyadic
+
+@[expose] public section
 namespace Erdos824.Succ.P6Off
 
 theorem abs_dyadicCutoff_le_one (t : ℝ) : |dyadicCutoff t| ≤ 1 := by

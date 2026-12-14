@@ -1,4 +1,8 @@
-import Erdos821.P5MarkedEnergy.WeightedMean
+module
+
+public import Erdos821.P5MarkedEnergy.WeightedMean
+
+@[expose] public section
 
 /-! The local-energy weight `(1+|h t|)^(-j)` and the split of its weighted
 integral into a medium time range and a weighted tail. -/

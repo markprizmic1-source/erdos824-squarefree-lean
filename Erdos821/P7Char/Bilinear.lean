@@ -1,4 +1,8 @@
-import Erdos821.P7Char.Orthogonality
+module
+
+public import Erdos821.P7Char.Orthogonality
+
+@[expose] public section
 
 /-! The multiplicative large sieve in the character-index form, the Cauchy–Schwarz
 dyadic block estimate, and an integral exchange lemma. -/
@@ -201,14 +205,14 @@ theorem sum_norm_integral_le {ι : Type*} (s : Finset ι) (a : ℝ → ℂ) (ha 
         ext t
         rw [norm_mul]
     _ = ∫ t, ∑ i ∈ s, wt i * (‖a t‖ * ‖g i t‖) := by
-        rw [integral_finset_sum]
+        rw [integral_finsetSum]
         · refine Finset.sum_congr rfl (fun i _ => ?_)
           rw [integral_const_mul]
         · intro i hi
           exact (hint i hi).const_mul _
     _ ≤ ∫ t, ‖a t‖ * B := by
         apply integral_mono
-        · exact integrable_finset_sum _ (fun i hi => (hint i hi).const_mul _)
+        · exact integrable_finsetSum _ (fun i hi => (hint i hi).const_mul _)
         · exact ha.norm.mul_const B
         · intro t
           simp only

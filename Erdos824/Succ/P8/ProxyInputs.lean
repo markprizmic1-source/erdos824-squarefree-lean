@@ -1,6 +1,10 @@
-import Erdos821.P8Grid.ProxyInputs
-import Erdos824.Succ.P8.RoughProxyDensity
-import Erdos824.Succ.Blueprint.Proxy
+module
+
+public import Erdos821.P8Grid.ProxyInputs
+public import Erdos824.Succ.P8.RoughProxyDensity
+public import Erdos824.Succ.Blueprint.Proxy
+
+@[expose] public section
 
 noncomputable section
 attribute [local instance] Classical.propDecidable

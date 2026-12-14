@@ -1,8 +1,12 @@
-import Erdos824.Succ.S56.SmoothedCauchy
-import Erdos821.S56.SplittingScale
-import Erdos824.Succ.S56.Majorants
-import Erdos824.Succ.S56.CoreBound
-import Erdos824.Succ.P6Off.Proof
+module
+
+public import Erdos824.Succ.S56.SmoothedCauchy
+public import Erdos821.S56.SplittingScale
+public import Erdos824.Succ.S56.Majorants
+public import Erdos824.Succ.S56.CoreBound
+public import Erdos824.Succ.P6Off.Proof
+
+@[expose] public section
 noncomputable section
 open Filter
 open scoped ContDiff

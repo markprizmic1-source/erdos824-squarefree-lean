@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.FiniteFourier
+module
+
+public import Erdos821.P3Clean.FiniteFourier
+
+@[expose] public section
 
 /-! A finite residue translation lift preserves a uniform Fourier-fibre norm. -/
 

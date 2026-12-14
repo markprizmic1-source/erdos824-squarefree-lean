@@ -1,4 +1,8 @@
-import Erdos821.P8.TailRestrictionTask
+module
+
+public import Erdos821.P8.TailRestrictionTask
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

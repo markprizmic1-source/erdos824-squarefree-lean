@@ -1,5 +1,9 @@
-import Erdos821.P8Int.Integral
-import Erdos821.P8.DensityTasks
+module
+
+public import Erdos821.P8Int.Integral
+public import Erdos821.P8.DensityTasks
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Erdos824.Succ.P6Off.PreCauchyIntegration
-import Erdos824.Succ.P6Off.PreCauchyBounds
-import Erdos821.S56.RoughFree
+module
+
+public import Erdos824.Succ.P6Off.PreCauchyIntegration
+public import Erdos824.Succ.P6Off.PreCauchyBounds
+public import Erdos821.S56.RoughFree
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

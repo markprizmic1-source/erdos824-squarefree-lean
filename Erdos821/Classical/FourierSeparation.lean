@@ -1,5 +1,9 @@
-import Mathlib
-import Erdos821.Blueprint.Classical
+module
+
+public import Mathlib
+public import Erdos821.Blueprint.Classical
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped FourierTransform SchwartzMap ContDiff
@@ -29,7 +33,7 @@ def FourierSeparation : Prop :=
           (∀ y, F y = ∫ ξ, a ξ * e (∑ i, ξ i * y i)) ∧
           (∫ ξ in {ξ : Fin b → ℝ | L x ^ C' < ‖ξ‖}, ‖a ξ‖) ≤ KA * L x ^ (-A)
 
-private lemma fourier_weighted_pointwise {V : Type*}
+lemma fourier_weighted_pointwise {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V] (φ : 𝓢(V, ℂ)) (m : ℕ) (ξ : V) :
     ‖ξ‖ ^ m * ‖𝓕 φ ξ‖ ≤
@@ -41,7 +45,7 @@ private lemma fourier_weighted_pointwise {V : Type*}
     (k := 0) (n := m) (by simp) (by simp) ξ
   simpa [norm_iteratedFDeriv_zero, ← SchwartzMap.fourier_coe] using h
 
-private lemma integral_derivative_on_ball_le
+lemma integral_derivative_on_ball_le
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     (φ : 𝓢(V, ℂ)) (S B : ℝ) (j : ℕ)
@@ -69,7 +73,7 @@ private lemma integral_derivative_on_ball_le
     _ = (volume (Metric.closedBall (0 : V) S)).toReal * B := by
       simp [measureReal_def]
 
-private lemma fourier_weighted_pointwise_of_deriv
+lemma fourier_weighted_pointwise_of_deriv
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     (φ : 𝓢(V, ℂ)) (S : ℝ) (hSupport : tsupport (φ : V → ℂ) ⊆ Metric.closedBall 0 S)
@@ -127,7 +131,7 @@ private lemma fourier_weighted_pointwise_of_deriv
       exact mul_le_mul_of_nonneg_left hsum (by positivity)
     _ = _ := by ring
 
-private lemma fourier_moment_integral_bound
+lemma fourier_moment_integral_bound
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     (φ : 𝓢(V, ℂ)) (q m : ℕ) (hq : Module.finrank ℝ V < q)
@@ -152,7 +156,7 @@ private lemma fourier_moment_integral_bound
         ∫ ξ : V, (1 + ‖ξ‖) ^ (-(q : ℝ)) := by
       rw [integral_const_mul]
 
-private lemma coordinate_norm_le_euclidean (b : ℕ) (ξ : Fin b → ℝ) :
+lemma coordinate_norm_le_euclidean (b : ℕ) (ξ : Fin b → ℝ) :
     ‖ξ‖ ≤ ‖(WithLp.toLp 2 ξ : EuclideanSpace ℝ (Fin b))‖ := by
   change ((Finset.univ.sup (fun i : Fin b => ‖ξ i‖₊) : NNReal) : ℝ) ≤
     ((‖(WithLp.toLp 2 ξ : EuclideanSpace ℝ (Fin b))‖₊ : NNReal) : ℝ)
@@ -161,13 +165,13 @@ private lemma coordinate_norm_le_euclidean (b : ℕ) (ξ : Fin b → ℝ) :
   intro i hi
   exact_mod_cast PiLp.norm_apply_le (WithLp.toLp 2 ξ) i
 
-private lemma inner_toLp_coord (b : ℕ) (ξ y : Fin b → ℝ) :
+lemma inner_toLp_coord (b : ℕ) (ξ y : Fin b → ℝ) :
     inner ℝ (WithLp.toLp 2 ξ : EuclideanSpace ℝ (Fin b)) (WithLp.toLp 2 y) =
       ∑ i, ξ i * y i := by
   rw [EuclideanSpace.inner_toLp_toLp]
   simp [dotProduct, mul_comm]
 
-private lemma tail_integral_le_moment
+lemma tail_integral_le_moment
     {P V : Type*} [NormedAddCommGroup P] [MeasurableSpace P] [BorelSpace P]
     [NormedAddCommGroup V]
     {μ : Measure P} {a : P → ℂ} {toV : P → V} (ha : Integrable a μ)

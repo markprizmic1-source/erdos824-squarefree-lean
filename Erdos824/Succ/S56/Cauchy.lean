@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.Separated
-import Erdos824.Succ.S56.ElementaryLeaves
+module
+
+public import Erdos824.Succ.S56.Separated
+public import Erdos824.Succ.S56.ElementaryLeaves
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

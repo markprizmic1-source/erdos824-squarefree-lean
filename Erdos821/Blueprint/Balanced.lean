@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Proxy
+module
+
+public import Erdos821.Blueprint.Proxy
+
+@[expose] public section
 
 /-! P9: a positive two-variable sieve bound whose constant precedes the gap. -/
 noncomputable section

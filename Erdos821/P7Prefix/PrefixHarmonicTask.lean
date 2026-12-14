@@ -1,7 +1,11 @@
-import Erdos821.P7.PrefixHarmonicTask
-import Erdos821.P7Band.Dyadic
-import Erdos821.S56.HarmonicQBound
-import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+module
+
+public import Erdos821.P7.PrefixHarmonicTask
+public import Erdos821.P7Band.Dyadic
+public import Erdos821.S56.HarmonicQBound
+public import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+
+@[expose] public section
 
 noncomputable section
 open Filter

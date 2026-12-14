@@ -1,5 +1,9 @@
-import Erdos821.P8Grid.Cell
-import Erdos821.P8.IntegralAssembly
+module
+
+public import Erdos821.P8Grid.Cell
+public import Erdos821.P8.IntegralAssembly
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,2 +1,6 @@
-import Erdos824.Theorem
-import Erdos824.Squarefree
+module
+
+public import Erdos824.Theorem
+public import Erdos824.Squarefree
+
+@[expose] public section

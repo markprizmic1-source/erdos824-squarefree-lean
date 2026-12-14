@@ -1,5 +1,9 @@
-import Erdos821.S56.Tasks
-import Erdos821.S56.SlotSplitTasks
+module
+
+public import Erdos821.S56.Tasks
+public import Erdos821.S56.SlotSplitTasks
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

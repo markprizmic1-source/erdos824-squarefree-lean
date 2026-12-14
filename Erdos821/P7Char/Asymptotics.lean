@@ -1,4 +1,8 @@
-import Erdos821.P7Char.Task
+module
+
+public import Erdos821.P7Char.Task
+
+@[expose] public section
 
 /-! Elementary eventual comparisons between powers of `x` and of `L x = log x`, and
 divisor-moment bounds in the form used by the Type I assembly. -/

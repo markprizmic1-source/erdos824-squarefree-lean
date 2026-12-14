@@ -1,6 +1,10 @@
-import Erdos821.P7.FreeCoordinate
-import Erdos821.P7Band.Dyadic
-import Erdos821.S56.HarmonicQBound
+module
+
+public import Erdos821.P7.FreeCoordinate
+public import Erdos821.P7Band.Dyadic
+public import Erdos821.S56.HarmonicQBound
+
+@[expose] public section
 
 noncomputable section
 open Filter

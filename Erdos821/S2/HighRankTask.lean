@@ -1,6 +1,10 @@
-import Erdos821.S2.LowRankTask
-import Erdos821.S2.EdgeTasks
-import Erdos821.S2.GhostTasks
+module
+
+public import Erdos821.S2.LowRankTask
+public import Erdos821.S2.EdgeTasks
+public import Erdos821.S2.GhostTasks
+
+@[expose] public section
 
 /-! Chronological dependent births retain their reciprocal-prime savings. -/
 

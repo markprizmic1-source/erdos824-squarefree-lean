@@ -1,5 +1,9 @@
-import Erdos821.P4Probe.Blocks
-import Erdos821.P4Probe.Costs
+module
+
+public import Erdos821.P4Probe.Blocks
+public import Erdos821.P4Probe.Costs
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped BigOperators

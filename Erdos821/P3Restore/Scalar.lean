@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Scalar asymptotic absorption for the restored memory norm: the low-rank margin,
 the high-rank geometric tail, the rank cutoff `r0`, and eventual facts in `L x`. -/

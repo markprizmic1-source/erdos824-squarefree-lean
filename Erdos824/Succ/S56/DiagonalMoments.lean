@@ -1,6 +1,10 @@
-import Erdos824.Succ.S56.DiagonalFibers
-import Erdos821.P6Sq.EndpointSquareTask
-import Erdos821.S56.BandSize
+module
+
+public import Erdos824.Succ.S56.DiagonalFibers
+public import Erdos821.P6Sq.EndpointSquareTask
+public import Erdos821.S56.BandSize
+
+@[expose] public section
 
 noncomputable section
 open Filter

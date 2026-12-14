@@ -1,5 +1,9 @@
-import Mathlib
-import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+module
+
+public import Mathlib
+public import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+
+@[expose] public section
 
 /-!
 # Classical prime estimates I: Mertens (paper §1, `eq:mertens`)

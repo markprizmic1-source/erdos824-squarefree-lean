@@ -1,4 +1,8 @@
-import Erdos821.S2.HistoryBirths
+module
+
+public import Erdos821.S2.HistoryBirths
+
+@[expose] public section
 
 /-! Distinct birth histories have bounded memory independently of ghost batches. -/
 

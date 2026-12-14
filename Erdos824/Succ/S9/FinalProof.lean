@@ -1,9 +1,13 @@
-import Erdos824.Succ.S9.ConditionalAssembly
-import Erdos821.S9Div.DivisorCompensation
-import Erdos821.S9Mask.MaskHarmonicP
-import Erdos821.S9Norm.Normalization
-import Erdos824.Succ.S9Budget.Proof
-import Erdos824.Succ.P9.AssignmentSiftedBridge
+module
+
+public import Erdos824.Succ.S9.ConditionalAssembly
+public import Erdos821.S9Div.DivisorCompensation
+public import Erdos821.S9Mask.MaskHarmonicP
+public import Erdos821.S9Norm.Normalization
+public import Erdos824.Succ.S9Budget.Proof
+public import Erdos824.Succ.P9.AssignmentSiftedBridge
+
+@[expose] public section
 
 namespace Erdos824.Succ
 

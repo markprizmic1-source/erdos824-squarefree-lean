@@ -1,7 +1,11 @@
-import Erdos821.S2.ConcreteMemory
-import Erdos821.S2.ConcreteNorms
-import Erdos821.S2.PacketAdapters
-import Erdos821.S2Nondiv.BigPrimeNondiv
+module
+
+public import Erdos821.S2.ConcreteMemory
+public import Erdos821.S2.ConcreteNorms
+public import Erdos821.S2.PacketAdapters
+public import Erdos821.S2Nondiv.BigPrimeNondiv
+
+@[expose] public section
 
 /-! Assemble completed task proofs into the exact final transference proof packet. -/
 

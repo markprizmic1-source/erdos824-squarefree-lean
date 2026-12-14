@@ -1,7 +1,11 @@
+module
+
 -- Port of Shisheng Li and Zhong Zhuang, `daizisheng/erdos-824`.
 -- Source commit: `b4b7099bb8ab9c1c7fc61dae18a73cdbe503fe5a`; MIT License.
 
-import Erdos824.LiZhuang.Defs
+public import Erdos824.LiZhuang.Defs
+
+@[expose] public section
 
 
 /-!

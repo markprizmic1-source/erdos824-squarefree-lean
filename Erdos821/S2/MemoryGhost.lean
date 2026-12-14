@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Graph
+module
+
+public import Erdos821.Blueprint.Graph
+
+@[expose] public section
 
 /-! The literal finite-choice ghost kernel on multiset memory states. -/
 
@@ -85,7 +89,7 @@ theorem memoryGhostKernel_norm_le (F : FixedData) (J n : ℕ) (rho : ℝ) (i : F
     (hphi : ∀ s t c, ‖phi s t c‖ ≤ 1) (s t : P.MemoryState (J + F.ell)) :
     ‖memoryGhostKernel F J n rho i phi s t‖ ≤ absoluteMemoryGhostKernel F J n rho i s t := by
   by_cases h : s.1 = t.1 ∧ s.2.1 = t.2.1
-  · simp only [memoryGhostKernel, absoluteMemoryGhostKernel, if_pos h]
+  · simp only [memoryGhostKernel, and_self, absoluteMemoryGhostKernel, if_pos h]
     calc
       _ ≤ ∑ c : GhostChoice s t,
           ‖if ghostChoiceValid c then (ghostChoiceWeight F n rho i c : ℂ) * phi s t c else 0‖ :=

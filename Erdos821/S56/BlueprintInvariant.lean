@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.TypeII
+module
+
+public import Erdos821.Blueprint.TypeII
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -11,12 +15,12 @@ def groupPrimes (G : PrimeGroups) : Finset ℕ := Finset.univ.biUnion G.primes
 def GroupFree (G : PrimeGroups) (e : ℕ) : Prop :=
   ∀ p ∈ groupPrimes G, ¬p ∣ e
 
-private theorem factorization_zero_of_not_mem (n p : ℕ) (hp : p ∉ n.primeFactors) :
+theorem factorization_zero_of_not_mem (n p : ℕ) (hp : p ∉ n.primeFactors) :
     n.factorization p = 0 := by
   exact Finsupp.notMem_support_iff.mp hp
 
 /-- Extending a prime-factor product only inserts factors of exponent zero. -/
-private theorem factorization_product_extend (n : ℕ) (hn : n ≠ 0)
+theorem factorization_product_extend (n : ℕ) (hn : n ≠ 0)
     (s : Finset ℕ) (hs : n.primeFactors ⊆ s) :
     (∏ p ∈ s, p ^ n.factorization p) = n := by
   calc

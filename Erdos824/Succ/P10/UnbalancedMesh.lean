@@ -1,4 +1,8 @@
-import Erdos824.Succ.S10.Tasks
+module
+
+public import Erdos824.Succ.S10.Tasks
+
+@[expose] public section
 
 /-! Finite exponent-mesh aggregation for the unbalanced P10 contribution. -/
 

@@ -1,7 +1,11 @@
-import Erdos821.S56.CoefficientSplit
-import Erdos821.S56.MultiplicityTasks
-import Erdos821.S56.CoreBound
-import Erdos821.S56.BandSize
+module
+
+public import Erdos821.S56.CoefficientSplit
+public import Erdos821.S56.MultiplicityTasks
+public import Erdos821.S56.CoreBound
+public import Erdos821.S56.BandSize
+
+@[expose] public section
 
 noncomputable section
 open Filter

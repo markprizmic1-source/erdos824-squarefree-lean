@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Structure
+module
+
+public import Erdos821.P3Clean.Structure
+
+@[expose] public section
 
 /-! The cutoff leaves a finite memory state space, without choosing ordered representatives. -/
 

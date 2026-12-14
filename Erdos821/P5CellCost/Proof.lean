@@ -1,5 +1,9 @@
-import Erdos821.P5.ComparisonCellCostTask
-import Erdos821.P5.PatternCosts
+module
+
+public import Erdos821.P5.ComparisonCellCostTask
+public import Erdos821.P5.PatternCosts
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators Classical
@@ -30,9 +34,9 @@ lemma selectedEndpoint_extendAux {G : Blueprint.Graph.PrimeGroups} {J ell m : �
   apply Finset.prod_congr rfl
   intro i hi
   by_cases hc : block g = side ∧ i ∈ ν.changed g.val
-  · simp only [if_pos hc]
+  · simp only [if_pos hc, and_self]
     exact congrArg Subtype.val (extendAux_slot ν a₀ u g i)
-  · simp only [if_neg hc]
+  · simp only [if_neg hc, and_self]
 
 lemma diagonalCharacterSum_re_ge_one {Q : ℕ} (hQ : 1 ≤ Q) (n : ℕ) :
     1 ≤ (∑ χ ∈ primitiveCharacters Q,

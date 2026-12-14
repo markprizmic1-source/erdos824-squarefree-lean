@@ -1,5 +1,9 @@
-import OAI.NumberTheory.PrimeGaps.AdditiveSieve
-import Mathlib
+module
+
+public import OAI.NumberTheory.PrimeGaps.AdditiveSieve
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

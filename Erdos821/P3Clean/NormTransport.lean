@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Contractions
+module
+
+public import Erdos821.P3Clean.Contractions
+
+@[expose] public section
 
 /-! Equivalence and cutoff-subtype transport for finite-support norms. -/
 

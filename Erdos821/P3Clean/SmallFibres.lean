@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Damping
+module
+
+public import Erdos821.P3Clean.Damping
+
+@[expose] public section
 
 /-! Counting the ell-slot extensions of a fixed ordered small prefix. -/
 

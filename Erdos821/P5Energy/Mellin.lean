@@ -1,4 +1,8 @@
-import Erdos821.P5Energy.Kernel
+module
+
+public import Erdos821.P5Energy.Kernel
+
+@[expose] public section
 
 /-! The Mellin kernel `M(t,t')`, its decay, and the Schur bound for the weighted
 `u`-energy of the log-coordinate amplitude transform. -/

@@ -1,4 +1,8 @@
-import Erdos821.S2.PrimeLifespans
+module
+
+public import Erdos821.S2.PrimeLifespans
+
+@[expose] public section
 
 /-! A finite enumeration of the possible ghost endpoints of an active prime. -/
 

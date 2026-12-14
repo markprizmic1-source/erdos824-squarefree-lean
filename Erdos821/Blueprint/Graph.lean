@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Exact finite data and leaf contracts for §2 of Weighted dilation graphs.
 Most theorem proofs are deferred; integrated proofs are audited in Audit.lean. -/

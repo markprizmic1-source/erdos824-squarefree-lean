@@ -1,5 +1,9 @@
-import Erdos824.Succ.P7Char.Assembly
-import Erdos821.P7Char.Asymptotics
+module
+
+public import Erdos824.Succ.P7Char.Assembly
+public import Erdos821.P7Char.Asymptotics
+
+@[expose] public section
 
 /-! Proof of `NonprincipalTypeITask`: parameter choices and asymptotic bookkeeping. -/
 noncomputable section

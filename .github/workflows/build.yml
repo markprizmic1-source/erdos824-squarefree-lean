@@ -28,14 +28,11 @@ jobs:
           key: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
           restore-keys: lake-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-
 
-      - name: Fetch dependencies and apply OpenAI's compatibility patches
-        run: |
-          lake exe cache get || true
-          scripts/apply-oai-patches.sh
-          lake exe cache get
+      - name: Fetch Mathlib's build cache
+        run: lake exe cache get
 
       - name: Build (time-boxed so that the cache is saved and a re-run resumes)
-        run: timeout 320m lake build Erdos824.Squarefree Erdos824.Theorem
+        run: timeout 320m lake build Challenge Solution Erdos824.Theorem
 
       - name: Save build cache
         if: always()

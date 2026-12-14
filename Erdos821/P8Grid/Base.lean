@@ -1,8 +1,12 @@
-import Erdos821.Blueprint.Proxy
-import OAI.NumberTheory.TwoPoint.Bounds.PrimeReciprocalTheorem
-import Erdos821.P8.GridAbsorption
-import Erdos821.P8.SimplexInflation
-import Erdos821.P8Tail.TailRestriction
+module
+
+public import Erdos821.Blueprint.Proxy
+public import OAI.NumberTheory.TwoPoint.Bounds.PrimeReciprocalTheorem
+public import Erdos821.P8.GridAbsorption
+public import Erdos821.P8.SimplexInflation
+public import Erdos821.P8Tail.TailRestriction
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

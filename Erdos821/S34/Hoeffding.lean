@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -54,7 +58,7 @@ theorem hoeffding_fraction (M m ell j : ℕ) (hml : m + ell ≤ M)
     _ = _ := hcross'
     _ = _ := by ring
 
-private theorem prod_one_sub_lower {ι : Type*} [DecidableEq ι]
+theorem prod_one_sub_lower {ι : Type*} [DecidableEq ι]
     (s : Finset ι) (a : ι → ℝ) (h₀ : ∀ i ∈ s, 0 ≤ a i)
     (h₁ : ∀ i ∈ s, a i ≤ 1) :
     1 - (∑ i ∈ s, a i) ≤ ∏ i ∈ s, (1 - a i) := by
@@ -117,7 +121,7 @@ theorem descFactorial_half (M k : ℕ) (hk : 2 ≤ k) (hM : k * (k - 1) ≤ M) :
       mul_le_mul_of_nonneg_left hprod (by positivity)
     _ = _ := hfall.symm
 
-private theorem rpow_weight_pow (p w : ℝ) (hp : 0 ≤ p) (k j : ℕ)
+theorem rpow_weight_pow (p w : ℝ) (hp : 0 ≤ p) (k j : ℕ)
     (he : w * (k : ℝ) = j) : (p ^ w) ^ k = p ^ j := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul hp, he, Real.rpow_natCast]
 

@@ -1,4 +1,8 @@
-import Erdos821.P3Edge.PowRho
+module
+
+public import Erdos821.P3Edge.PowRho
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

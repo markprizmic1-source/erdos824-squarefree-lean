@@ -1,5 +1,9 @@
-import Erdos821.P8.DensityBounds
-import Erdos821.P8.DensitySieve
+module
+
+public import Erdos821.P8.DensityBounds
+public import Erdos821.P8.DensitySieve
+
+@[expose] public section
 
 noncomputable section
 

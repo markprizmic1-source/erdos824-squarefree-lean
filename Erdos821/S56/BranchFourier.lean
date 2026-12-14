@@ -1,5 +1,9 @@
-import Erdos821.S56.Transitions
-import Erdos821.S56.SlotFrequencies
+module
+
+public import Erdos821.S56.Transitions
+public import Erdos821.S56.SlotFrequencies
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

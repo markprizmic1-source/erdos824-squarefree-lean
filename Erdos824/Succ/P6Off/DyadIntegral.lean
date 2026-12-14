@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.DyadAtoms
+module
+
+public import Erdos824.Succ.P6Off.DyadAtoms
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 open MeasureTheory

@@ -1,6 +1,10 @@
-import Erdos821.P8.IntegralTask
-import Erdos821.P8Low.Proof
-import Erdos821.P8.ResidueAssembly
+module
+
+public import Erdos821.P8.IntegralTask
+public import Erdos821.P8Low.Proof
+public import Erdos821.P8.ResidueAssembly
+
+@[expose] public section
 
 noncomputable section
 

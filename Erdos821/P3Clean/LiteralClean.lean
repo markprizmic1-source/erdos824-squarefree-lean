@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.Coordinates
-import Erdos821.P3Clean.Laws
+module
+
+public import Erdos821.P3Clean.Coordinates
+public import Erdos821.P3Clean.Laws
+
+@[expose] public section
 
 /-! Literal clean patterns after separating small prefixes and big labels. -/
 

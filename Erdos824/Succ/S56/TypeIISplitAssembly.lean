@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.TypeIIAssembly
-import Erdos824.Succ.P6Off.PreCauchyProof
+module
+
+public import Erdos824.Succ.S56.TypeIIAssembly
+public import Erdos824.Succ.P6Off.PreCauchyProof
+
+@[expose] public section
 namespace Erdos824.Succ.S56Core
 open Erdos821.Blueprint
 

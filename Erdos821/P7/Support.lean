@@ -1,10 +1,14 @@
-import Erdos821.P7.Positivity
-import Erdos821.S56.SlotBounds
-import Erdos821.S56.GeometricScales
-import Erdos821.S56.GroupParts
-import Erdos821.P6Mass.Mass
-import Erdos821.P6Off.Rough
-import Erdos821.S34.ScaleGrowth
+module
+
+public import Erdos821.P7.Positivity
+public import Erdos821.S56.SlotBounds
+public import Erdos821.S56.GeometricScales
+public import Erdos821.S56.GroupParts
+public import Erdos821.P6Mass.Mass
+public import Erdos821.P6Off.Rough
+public import Erdos821.S34.ScaleGrowth
+
+@[expose] public section
 
 noncomputable section
 open Filter
@@ -125,9 +129,9 @@ theorem candidate_support_bounds (δ : ℝ) (C : CandidateData) (hC : C.Geometry
     refine ⟨?_, hps'.trans hup⟩
     have hmem := (z s).property
     by_cases he : s.1.val = jstar ∧ s.2.val = 0
-    · simp only [BandData.slotValues, he, ite_true] at hmem
+    · simp only [BandData.slotValues, he, and_self, ite_true] at hmem
       exact hw'.trans ((Finset.mem_filter.mp hmem).2.2 p hp hps).le
-    · simp only [BandData.slotValues, he, ite_false] at hmem
+    · simp only [BandData.slotValues, he, and_self, ite_false] at hmem
       have hprime : ((z s).val).Prime := (Finset.mem_filter.mp hmem).2
       have heq : p = (z s).val := (Nat.prime_dvd_prime_iff_eq hp hprime).mp hps
       have hs : C.bands.scale x (C.bands.last x) ≤ C.bands.scale x s.1.val :=

@@ -1,4 +1,8 @@
-import Erdos821.S56.BlueprintInvariant
+module
+
+public import Erdos821.S56.BlueprintInvariant
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -17,7 +21,7 @@ theorem groupPart_mul_freePart (G : PrimeGroups) (n : ℕ) (hn : 0 < n) :
     intro p hp hp'
     exact (Finset.mem_sdiff.mp hp').2 (Finset.mem_inter.mp hp).2
   have hu : n.primeFactors ∩ groupPrimes G ∪ (n.primeFactors \ groupPrimes G) =
-      n.primeFactors := by ext p; simp; tauto
+      n.primeFactors := by ext p; by_cases hp : p ∈ groupPrimes G <;> simp [hp]
   change (∏ p ∈ n.primeFactors ∩ groupPrimes G, p ^ n.factorization p) *
     (∏ p ∈ n.primeFactors \ groupPrimes G, p ^ n.factorization p) = n
   rw [← Finset.prod_union hd, hu]

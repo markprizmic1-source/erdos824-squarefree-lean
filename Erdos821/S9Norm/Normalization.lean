@@ -1,12 +1,16 @@
-import Erdos821.S9.NormalizationTask
-import Erdos821.P7.HarmonicPLower
+module
+
+public import Erdos821.S9.NormalizationTask
+public import Erdos821.P7.HarmonicPLower
+
+@[expose] public section
 
 noncomputable section
 open Filter
 namespace Erdos821.S9Norm
 open Erdos821.Blueprint Erdos821.Blueprint.Analytic
 
-private theorem mertens_sieveProduct_bounds (hc : ClassicalInputs) :
+theorem mertens_sieveProduct_bounds (hc : ClassicalInputs) :
     ∃ c : ℝ, 0 < c ∧
       (∀ᶠ y : ℝ in atTop, c / 2 < Real.log y * sieveProduct y) ∧
       (∀ᶠ y : ℝ in atTop, Real.log y * sieveProduct y < 3 * c / 2) := by
@@ -20,33 +24,33 @@ private theorem mertens_sieveProduct_bounds (hc : ClassicalInputs) :
       (eventually_lt_nhds (by dsimp [c]; linarith [Real.exp_pos (-Real.eulerMascheroniConstant)]))
   exact ⟨c, hcpos, hlow, hhigh⟩
 
-private theorem main_constant_identity (K cZ cmin ell : ℝ)
+theorem main_constant_identity (K cZ cmin ell : ℝ)
     (hell : ell ≠ 0) (hcmin : cmin ≠ 0) :
     K * (cZ / ell) = (K * cZ / cmin) * cmin / ell := by
   field_simp [hell, hcmin]
   <;> ring
 
-private theorem main_factor_identity (Kmain cmin x ell q p w : ℝ)
+theorem main_factor_identity (Kmain cmin x ell q p w : ℝ)
     (hell : ell ≠ 0) :
     (Kmain * cmin / ell) * (x * w ^ 2 * q * p) =
       Kmain * ((cmin * (x / ell) * q * p) * w ^ 2) := by
   field_simp [hell]
   <;> ring
 
-private theorem base_factor_identity (cmin cW x ell q : ℝ)
+theorem base_factor_identity (cmin cW x ell q : ℝ)
     (hell : ell ≠ 0) :
     cmin * cW * (x / ell ^ 2) * q = (cmin * (x / ell) * q) * (cW / ell) := by
   field_simp [hell]
   <;> ring
 
-private theorem error_factor_identity (K cmin cW x ell q : ℝ)
+theorem error_factor_identity (K cmin cW x ell q : ℝ)
     (hell : ell ≠ 0) (hcmin : cmin ≠ 0) (hcW : cW ≠ 0) :
     K * ((x / ell ^ 2) * q) =
       (K / (cmin * cW)) * (cmin * cW * (x / ell ^ 2) * q) := by
   field_simp [hell, hcmin, hcW]
   <;> ring
 
-private theorem log_power_error_scale (x l A : ℝ) (hx : 0 < x) (hl : 0 < l)
+theorem log_power_error_scale (x l A : ℝ) (hx : 0 < x) (hl : 0 < l)
     (hsmall : l ^ (A + 2) / x ^ (9 / 25 : ℝ) < 1) :
     x ^ (0.64 : ℝ) * l ^ A ≤ x / l ^ (2 : ℝ) := by
   have hpow : l ^ (A + 2) < x ^ (9 / 25 : ℝ) := by

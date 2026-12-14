@@ -1,5 +1,9 @@
-import Erdos821.P7.BandGeometryTask
-import Erdos821.P7Band.Proof
+module
+
+public import Erdos821.P7.BandGeometryTask
+public import Erdos821.P7Band.Proof
+
+@[expose] public section
 
 namespace Erdos821.Blueprint
 

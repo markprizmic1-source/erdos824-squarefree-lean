@@ -1,8 +1,12 @@
-import Erdos824.Succ.S56.SlotSplitTasks
-import Erdos824.Succ.S56.CutoffFourier
-import Erdos824.Succ.S56.BranchTruncation
-import Erdos824.Succ.S56.BilinearError
-import Erdos824.Succ.S56.TailSaving
+module
+
+public import Erdos824.Succ.S56.SlotSplitTasks
+public import Erdos824.Succ.S56.CutoffFourier
+public import Erdos824.Succ.S56.BranchTruncation
+public import Erdos824.Succ.S56.BilinearError
+public import Erdos824.Succ.S56.TailSaving
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped BigOperators ContDiff

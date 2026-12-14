@@ -1,5 +1,9 @@
-import Erdos821.S2.CycleCounts
-import Erdos821.S2.CycleSigns
+module
+
+public import Erdos821.S2.CycleCounts
+public import Erdos821.S2.CycleSigns
+
+@[expose] public section
 
 /-! The factorial fibers of the cycle-support map. -/
 

@@ -1,4 +1,8 @@
-import Erdos821.P8.GridAbsorption
+module
+
+public import Erdos821.P8.GridAbsorption
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

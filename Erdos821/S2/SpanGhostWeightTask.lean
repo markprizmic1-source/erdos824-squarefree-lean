@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanGhost
+module
+
+public import Erdos821.S2.SpanGhost
+
+@[expose] public section
 
 /-! Factorial-normalized ghost coefficients factor over distinct prime lifespans. -/
 

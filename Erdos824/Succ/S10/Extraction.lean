@@ -1,11 +1,15 @@
-import Erdos824.Succ.S10.BalancedAssembly
-import Erdos824.Succ.S10.ConditionalAssembly
-import Erdos824.Succ.S10Sharp.TaskProof
-import Erdos824.Succ.S10Bfac.Proof
-import Erdos824.Succ.S10Cover.CompositeCoverage
-import Erdos824.Succ.S10Brough.BalancedWindowRough
-import Erdos824.Succ.S10Prime.Proof
-import Erdos824.Succ.P10.UnbalancedMesh
+module
+
+public import Erdos824.Succ.S10.BalancedAssembly
+public import Erdos824.Succ.S10.ConditionalAssembly
+public import Erdos824.Succ.S10Sharp.TaskProof
+public import Erdos824.Succ.S10Bfac.Proof
+public import Erdos824.Succ.S10Cover.CompositeCoverage
+public import Erdos824.Succ.S10Brough.BalancedWindowRough
+public import Erdos824.Succ.S10Prime.Proof
+public import Erdos824.Succ.P10.UnbalancedMesh
+
+@[expose] public section
 
 noncomputable section
 namespace Erdos824.Succ.P7Core

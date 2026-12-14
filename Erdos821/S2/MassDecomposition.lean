@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanCoefficients
+module
+
+public import Erdos821.S2.SpanCoefficients
+
+@[expose] public section
 
 /-! The original small and big mark normalizations split without extra charges. -/
 

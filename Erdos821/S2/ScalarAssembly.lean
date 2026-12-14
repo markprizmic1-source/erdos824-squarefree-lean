@@ -1,4 +1,8 @@
-import Erdos821.S2.GroupWeights
+module
+
+public import Erdos821.S2.GroupWeights
+
+@[expose] public section
 
 /-! Literal inverse-edge factors and factorial-normalized ghost factors. -/
 

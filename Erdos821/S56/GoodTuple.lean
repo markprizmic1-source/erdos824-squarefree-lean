@@ -1,5 +1,9 @@
-import Erdos821.S56.GroupParts
-import Erdos821.S56.SlotProduct
+module
+
+public import Erdos821.S56.GroupParts
+public import Erdos821.S56.SlotProduct
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

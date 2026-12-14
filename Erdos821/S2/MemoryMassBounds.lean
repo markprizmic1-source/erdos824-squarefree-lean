@@ -1,5 +1,9 @@
-import Erdos821.S2.CountableSchur
-import Erdos821.S2.GhostTasks
+module
+
+public import Erdos821.S2.CountableSchur
+public import Erdos821.S2.GhostTasks
+
+@[expose] public section
 
 /-! Nonnegative memory measures and the assembly of the two ghost estimates. -/
 

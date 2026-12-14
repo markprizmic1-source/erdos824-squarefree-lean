@@ -1,4 +1,8 @@
-import Erdos824.Succ.P10.Extraction
+module
+
+public import Erdos824.Succ.P10.Extraction
+
+@[expose] public section
 
 /-! Exact remaining contracts for the P10 extraction assembly. -/
 noncomputable section

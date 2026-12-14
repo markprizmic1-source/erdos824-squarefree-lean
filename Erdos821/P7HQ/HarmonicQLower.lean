@@ -1,8 +1,12 @@
-import Erdos821.P7.HarmonicQLowerTask
-import Erdos821.P7Band.Proof
-import Erdos821.S56.BandSize
-import Erdos821.S56.GeometricScales
-import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+module
+
+public import Erdos821.P7.HarmonicQLowerTask
+public import Erdos821.P7Band.Proof
+public import Erdos821.S56.BandSize
+public import Erdos821.S56.GeometricScales
+public import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+
+@[expose] public section
 
 noncomputable section
 open Filter

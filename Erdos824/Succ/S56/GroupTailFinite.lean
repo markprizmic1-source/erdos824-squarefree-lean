@@ -1,6 +1,10 @@
-import Erdos821.S56.GroupComponents
-import Erdos821.S56.HarmonicQ
-import Erdos824.Succ.S56.WeightBound
+module
+
+public import Erdos821.S56.GroupComponents
+public import Erdos821.S56.HarmonicQ
+public import Erdos824.Succ.S56.WeightBound
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

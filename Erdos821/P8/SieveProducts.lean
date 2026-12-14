@@ -1,7 +1,11 @@
-import Erdos821.Blueprint.Proxy
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Order.Filter.AtTopBot.Finset
+module
+
+public import Erdos821.Blueprint.Proxy
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Order.Filter.AtTopBot.Finset
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

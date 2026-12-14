@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.SmallNormalization
+module
+
+public import Erdos821.P3Clean.SmallNormalization
+
+@[expose] public section
 
 /-! The physical conditioning map, in the original small mark measure. -/
 

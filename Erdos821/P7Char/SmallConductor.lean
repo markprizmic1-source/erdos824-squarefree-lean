@@ -1,5 +1,9 @@
-import Erdos821.P7Char.Extraction
-import Erdos821.P7Char.FourierRep
+module
+
+public import Erdos821.P7Char.Extraction
+public import Erdos821.P7Char.FourierRep
+
+@[expose] public section
 
 /-! Small conductors: for a fixed complementary variable the extracted prime sum is
 separated harmonically; the coprimality to `h` removes boundedly many primes. -/
@@ -48,7 +52,7 @@ theorem twisted_eq_cv (I : Finset ℕ) (w : ℕ → ℝ) (h : ℕ) {Q : ℕ} (χ
 
 theorem harmonic_sum_continuous {Q : ℕ} (χ : CharacterIndex Q) (S : Finset ℕ) :
     Continuous (fun t => ∑ p ∈ S, charValue χ p * tw p t / (p : ℂ)) :=
-  continuous_finset_sum _ (fun p _ => (continuous_const.mul (tw_continuous p)).div_const _)
+  continuous_finsetSum _ (fun p _ => (continuous_const.mul (tw_continuous p)).div_const _)
 
 /-- Small-conductor bound for one character and one `h`. -/
 theorem small_twisted_bound (C : CandidateData) (x : ℝ) (hx : 0 < x) (jstar : ℕ)

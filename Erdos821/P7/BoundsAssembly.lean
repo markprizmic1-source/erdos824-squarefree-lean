@@ -1,5 +1,9 @@
-import Erdos821.P7.Pointwise
-import Erdos821.P7.Support
+module
+
+public import Erdos821.P7.Pointwise
+public import Erdos821.P7.Support
+
+@[expose] public section
 
 noncomputable section
 open Filter

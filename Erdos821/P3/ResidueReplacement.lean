@@ -1,5 +1,9 @@
-import Erdos821.Blueprint.Graph
-import Mathlib.Data.Int.CardIntervalMod
+module
+
+public import Erdos821.Blueprint.Graph
+public import Mathlib.Data.Int.CardIntervalMod
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

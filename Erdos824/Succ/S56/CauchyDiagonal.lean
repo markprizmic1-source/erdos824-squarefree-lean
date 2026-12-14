@@ -1,4 +1,8 @@
-import Erdos824.Succ.S56.Diagonal
+module
+
+public import Erdos824.Succ.S56.Diagonal
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

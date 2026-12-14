@@ -1,4 +1,8 @@
-import Erdos821.P5MarkedEnergy.Final
+module
+
+public import Erdos821.P5MarkedEnergy.Final
+
+@[expose] public section
 
 /-! The exported proof of `Erdos821.P5Core.MarkedEndpointEnergyTask`. -/
 

@@ -1,4 +1,8 @@
-import Erdos824.Succ.P7TypeI.TypeI
+module
+
+public import Erdos824.Succ.P7TypeI.TypeI
+
+@[expose] public section
 
 /-! Nonprincipal half of the successor-sign candidate Type I estimate. -/
 

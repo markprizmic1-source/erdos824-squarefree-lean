@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Contractions
+module
+
+public import Erdos821.P3Clean.Contractions
+
+@[expose] public section
 
 /-! The weighted adjoint has the same finite-support norm bound. -/
 

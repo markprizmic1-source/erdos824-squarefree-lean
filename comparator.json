@@ -1,10 +1,12 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Erdos824",
+  "solution_module": "Solution",
   "theorem_names": [
-    "Erdos824.erdos_824"
+    "Erdos824.erdos_824_squarefree"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "Erdos824.hSquarefree"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

@@ -1,4 +1,8 @@
-import Erdos821.Leaves.Arith
+module
+
+public import Erdos821.Leaves.Arith
+
+@[expose] public section
 
 /-! Unshared active entries cannot be factors of the dilation step. -/
 

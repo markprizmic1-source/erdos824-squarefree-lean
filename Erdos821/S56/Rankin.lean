@@ -1,5 +1,9 @@
-import Erdos821.S56.Tasks
-import Erdos821.S56.BandSize
+module
+
+public import Erdos821.S56.Tasks
+public import Erdos821.S56.BandSize
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

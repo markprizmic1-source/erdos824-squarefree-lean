@@ -1,4 +1,8 @@
-import Erdos824.Succ.P7Char.Main
+module
+
+public import Erdos824.Succ.P7Char.Main
+
+@[expose] public section
 
 /-! Combine the successor nonprincipal estimate with the sign-free principal correction. -/
 

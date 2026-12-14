@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.DensityBounds
+module
+
+public import Erdos821.P3Clean.DensityBounds
+
+@[expose] public section
 
 /-! Elementary scale estimates and exponential domination of fixed polynomials. -/
 

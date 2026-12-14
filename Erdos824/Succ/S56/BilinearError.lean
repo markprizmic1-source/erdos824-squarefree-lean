@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.AbsoluteMass
-import Erdos824.Succ.Blueprint.TypeII
+module
+
+public import Erdos824.Succ.S56.AbsoluteMass
+public import Erdos824.Succ.Blueprint.TypeII
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

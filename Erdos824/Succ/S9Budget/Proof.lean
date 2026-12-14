@@ -1,6 +1,10 @@
-import Erdos824.Succ.S9.PairBudgetTask
-import Erdos824.Succ.P9.StrongRemainder
-import Erdos821.S9.SieveAggregation
+module
+
+public import Erdos824.Succ.S9.PairBudgetTask
+public import Erdos824.Succ.P9.StrongRemainder
+public import Erdos821.S9.SieveAggregation
+
+@[expose] public section
 
 set_option maxHeartbeats 0
 

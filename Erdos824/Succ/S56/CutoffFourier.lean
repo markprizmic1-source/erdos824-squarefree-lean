@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.FourierCost
-import Erdos824.Succ.S56.CoreBound
+module
+
+public import Erdos824.Succ.S56.FourierCost
+public import Erdos824.Succ.S56.CoreBound
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped ContDiff

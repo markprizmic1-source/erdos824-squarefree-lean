@@ -1,7 +1,11 @@
-import Erdos821.P7.ConditionalBounds
-import Erdos821.P7Prefix.PrefixHarmonicTask
-import Erdos821.P7HQ.HarmonicQLower
-import Erdos821.P7Place.CandidatePlacement
+module
+
+public import Erdos821.P7.ConditionalBounds
+public import Erdos821.P7Prefix.PrefixHarmonicTask
+public import Erdos821.P7HQ.HarmonicQLower
+public import Erdos821.P7Place.CandidatePlacement
+
+@[expose] public section
 
 noncomputable section
 

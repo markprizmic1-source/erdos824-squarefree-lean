@@ -1,5 +1,9 @@
-import Erdos821.S9.EulerTasks
-import Erdos824.Succ.P9.PairSieveData
+module
+
+public import Erdos821.S9.EulerTasks
+public import Erdos824.Succ.P9.PairSieveData
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

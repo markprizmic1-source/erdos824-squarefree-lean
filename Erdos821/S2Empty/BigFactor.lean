@@ -1,4 +1,8 @@
-import Erdos821.S2Empty.SmallFactor
+module
+
+public import Erdos821.S2Empty.SmallFactor
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

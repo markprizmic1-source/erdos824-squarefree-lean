@@ -1,4 +1,8 @@
-import Erdos821.S2.ResiduePaths
+module
+
+public import Erdos821.S2.ResiduePaths
+
+@[expose] public section
 
 /-! The finite physical path expansion before CRT replaces the root residue. -/
 

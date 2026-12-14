@@ -1,9 +1,13 @@
-import Erdos821.S56.Definitions
+module
+
+public import Erdos821.S56.Definitions
+
+@[expose] public section
 
 namespace Erdos821.S56
 open scoped BigOperators
 
-private theorem residual_snoc (n : ℕ) (target : ℝ) (v : Fin (n + 1) → ℝ)
+theorem residual_snoc (n : ℕ) (target : ℝ) (v : Fin (n + 1) → ℝ)
     (δ : Fin n → Bool) (b : Bool) (i : ℕ) (hi : i ≤ n) :
     residual target v (Fin.snoc δ b) i =
       residual target (fun j => v j.castSucc) δ i := by
@@ -11,7 +15,7 @@ private theorem residual_snoc (n : ℕ) (target : ℝ) (v : Fin (n + 1) → ℝ)
   simp only [residual, Finset.sum_filter, Fin.sum_univ_castSucc, Fin.val_last,
     if_neg (Nat.not_lt.mpr hi), add_zero, Fin.val_castSucc, Fin.snoc_castSucc]
 
-private theorem branchMass_snoc (n : ℕ) (target : ℝ) (v s : Fin (n + 1) → ℝ)
+theorem branchMass_snoc (n : ℕ) (target : ℝ) (v s : Fin (n + 1) → ℝ)
     (γ : ℝ → ℝ) (δ : Fin n → Bool) (b : Bool) :
     branchMass target v s γ (Fin.snoc δ b) =
       branchMass target (fun i => v i.castSucc) (fun i => s i.castSucc) γ δ *

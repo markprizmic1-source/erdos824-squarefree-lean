@@ -1,20 +1,24 @@
-import Erdos824.Bridge
-import Erdos824.Succ.Count.Count
-import Erdos824.Succ.P8.ProxyInputs
-import Erdos824.Succ.P7Char.Combine
-import Erdos824.Succ.S9.FinalProof
-import Erdos824.Succ.S10.Extraction
-import Erdos824.Succ.S56.TypeIIProof
-import Erdos821.P1.ClassicalInputs
-import Erdos821.P7.Geometry
-import Erdos821.P7.FinalBounds
-import Erdos821.S34.IdealInputs
-import Erdos821.Prelim.SieveInputsProof
-import Erdos821.P3Final.Transference
-import Erdos821.P3Rare.Proof
-import Erdos821.P5.ShiftTwoTasks
-import Erdos821.P5MinorAdapter.Proof
-import Erdos821.P5MarkedEnergy.Main
+module
+
+public import Erdos824.Bridge
+public import Erdos824.Succ.Count.Count
+public import Erdos824.Succ.P8.ProxyInputs
+public import Erdos824.Succ.P7Char.Combine
+public import Erdos824.Succ.S9.FinalProof
+public import Erdos824.Succ.S10.Extraction
+public import Erdos824.Succ.S56.TypeIIProof
+public import Erdos821.P1.ClassicalInputs
+public import Erdos821.P7.Geometry
+public import Erdos821.P7.FinalBounds
+public import Erdos821.S34.IdealInputs
+public import Erdos821.Prelim.SieveInputsProof
+public import Erdos821.P3Final.Transference
+public import Erdos821.P3Rare.Proof
+public import Erdos821.P5.ShiftTwoTasks
+public import Erdos821.P5MinorAdapter.Proof
+public import Erdos821.P5MarkedEnergy.Main
+
+@[expose] public section
 
 /-!
 # Erdős 824 assembled from the proved packages

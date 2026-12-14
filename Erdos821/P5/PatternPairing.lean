@@ -1,5 +1,9 @@
-import Erdos821.P5.RootPairing
-import Erdos821.P5.FreeDraws
+module
+
+public import Erdos821.P5.RootPairing
+public import Erdos821.P5.FreeDraws
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators Classical
@@ -23,7 +27,7 @@ theorem physicalRaw_false_eq_patterns {F : FixedData} {P : PrimeGroups} {J m : �
       ∑ v : Fin A.patternCount, ∑ u : P.Aux J,
         ((A.pattern v).auxMass u : ℂ) * physicalPatternBody A (A.pattern v) u n n' a b := by
   by_cases hp : P.physical (J + F.ell) n a ∧ P.physical (J + F.ell) n' b
-  · simp only [Model.physicalRaw, hp, if_true, Bool.false_eq_true, if_false]
+  · simp only [Model.physicalRaw, hp, and_self, if_true, Bool.false_eq_true, if_false]
     apply Finset.sum_congr rfl
     intro v hv
     apply Finset.sum_congr rfl

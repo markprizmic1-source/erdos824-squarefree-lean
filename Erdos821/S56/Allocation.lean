@@ -1,4 +1,8 @@
-import Erdos821.S56.BlueprintInvariant
+module
+
+public import Erdos821.S56.BlueprintInvariant
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

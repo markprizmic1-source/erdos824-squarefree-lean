@@ -1,4 +1,8 @@
-import Erdos821.P8.CellIntervals
+module
+
+public import Erdos821.P8.CellIntervals
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

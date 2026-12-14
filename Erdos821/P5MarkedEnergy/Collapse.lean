@@ -1,5 +1,9 @@
-import Erdos821.P5.Basic
-import Erdos821.Classical.DivisorMoments
+module
+
+public import Erdos821.P5.Basic
+public import Erdos821.Classical.DivisorMoments
+
+@[expose] public section
 
 /-! Dyadic harmonic Dirichlet polynomials and their products. A product of
 `k` dyadic polynomials is one Dirichlet polynomial whose coefficient square sum

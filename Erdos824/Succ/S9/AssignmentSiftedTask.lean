@@ -1,6 +1,10 @@
-import Erdos821.S9.AssignmentMoments
-import Erdos824.Succ.S9.PairBudgetTask
-import Erdos824.Succ.Blueprint.Balanced
+module
+
+public import Erdos821.S9.AssignmentMoments
+public import Erdos824.Succ.S9.PairBudgetTask
+public import Erdos824.Succ.Blueprint.Balanced
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

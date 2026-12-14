@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Balanced
+module
+
+public import Erdos821.Blueprint.Balanced
+
+@[expose] public section
 
 noncomputable section
 open Filter

@@ -1,5 +1,9 @@
-import Erdos824.Main
-import Erdos824.LiZhuang.Main
+module
+
+public import Erdos824.Main
+public import Erdos824.LiZhuang.Main
+
+@[expose] public section
 
 /-! The bridge from the successor supply to Li–Zhuang's conditional theorem. -/
 

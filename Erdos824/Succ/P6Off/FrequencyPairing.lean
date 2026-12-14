@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.CharacterPairing
-import Erdos824.Succ.P6Off.Phases
+module
+
+public import Erdos824.Succ.P6Off.CharacterPairing
+public import Erdos824.Succ.P6Off.Phases
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

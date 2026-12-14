@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Real nonnegative alternating path sums controlled by per-operation weighted row bounds. -/
 

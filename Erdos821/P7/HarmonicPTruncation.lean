@@ -1,5 +1,9 @@
-import Erdos821.P7.HarmonicPLower
-import Erdos821.S56.TailSaving
+module
+
+public import Erdos821.P7.HarmonicPLower
+public import Erdos821.S56.TailSaving
+
+@[expose] public section
 
 noncomputable section
 open Filter

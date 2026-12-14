@@ -1,4 +1,8 @@
-import Erdos821.S2.PrimeIndices
+module
+
+public import Erdos821.S2.PrimeIndices
+
+@[expose] public section
 
 /-! The visit choices reconstructed from finite prime lifespans. -/
 

@@ -1,6 +1,10 @@
-import Mathlib
-import Erdos821.Prelim.SieveCalculus
-import Erdos821.Prelim.BlockSieve
+module
+
+public import Mathlib
+public import Erdos821.Prelim.SieveCalculus
+public import Erdos821.Prelim.BlockSieve
+
+@[expose] public section
 
 /-!
 # Sieve expectations: independent-trial averaging for one block (`lem:sieve`)

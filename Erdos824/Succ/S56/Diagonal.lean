@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.DiagonalMoments
-import Erdos824.Succ.S56.Cauchy
+module
+
+public import Erdos824.Succ.S56.DiagonalMoments
+public import Erdos824.Succ.S56.Cauchy
+
+@[expose] public section
 noncomputable section
 open Filter
 open scoped BigOperators

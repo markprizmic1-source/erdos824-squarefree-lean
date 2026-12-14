@@ -1,6 +1,10 @@
-import Erdos821.P5.LocalEnergyTask
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+module
+
+public import Erdos821.P5.LocalEnergyTask
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+
+@[expose] public section
 
 
 noncomputable section

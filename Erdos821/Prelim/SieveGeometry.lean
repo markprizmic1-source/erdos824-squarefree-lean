@@ -1,5 +1,9 @@
-import Mathlib
-import Erdos821.Blueprint.Sieve
+module
+
+public import Mathlib
+public import Erdos821.Blueprint.Sieve
+
+@[expose] public section
 
 /-!
 # Sieve geometry: dyadic blocks `B_j = {p : Z_{j+1} < p ≤ Z_j}` (`lem:sieve`)

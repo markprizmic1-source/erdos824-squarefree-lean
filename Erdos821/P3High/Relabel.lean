@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Constraining one fresh coordinate: an injective relabelling of that coordinate into all
 values multiplies the constrained mass by the total value mass. -/

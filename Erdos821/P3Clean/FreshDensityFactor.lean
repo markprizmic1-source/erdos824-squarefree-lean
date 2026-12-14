@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.ActiveDensity
+module
+
+public import Erdos821.P3Clean.ActiveDensity
+
+@[expose] public section
 
 /-! Shared density factors cancel under the square-root identification. -/
 

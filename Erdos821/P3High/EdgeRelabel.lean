@@ -1,6 +1,10 @@
-import Erdos821.P3High.RelabelState
-import Erdos821.S2High.AllowedMass
-import Erdos821.S2High.Majorant
+module
+
+public import Erdos821.P3High.RelabelState
+public import Erdos821.S2High.AllowedMass
+public import Erdos821.S2High.Majorant
+
+@[expose] public section
 
 /-! Conditional edge rows: constraining fresh target slots to prescribed values costs one
 tilted point mass (times two, for the free-label ban) per slot.  The constrained slots are

@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.AbsoluteTask
-import Erdos821.P6Sq.EndpointSquareTask
+module
+
+public import Erdos824.Succ.P6Off.AbsoluteTask
+public import Erdos821.P6Sq.EndpointSquareTask
+
+@[expose] public section
 
 namespace Erdos824.Succ.P6Off
 

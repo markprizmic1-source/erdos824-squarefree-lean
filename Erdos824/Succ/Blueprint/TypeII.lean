@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.TypeII
+module
+
+public import Erdos821.Blueprint.TypeII
+
+@[expose] public section
 
 /-!
 # P6 for the successor sign: the Type II sum over `mn = 2u - 1`

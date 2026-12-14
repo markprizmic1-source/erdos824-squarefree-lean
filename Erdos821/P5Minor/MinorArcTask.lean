@@ -1,6 +1,10 @@
-import Erdos821.P5.MinorArcTask
-import Mathlib.NumberTheory.DiophantineApproximation.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Erdos821.P5.MinorArcTask
+public import Mathlib.NumberTheory.DiophantineApproximation.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

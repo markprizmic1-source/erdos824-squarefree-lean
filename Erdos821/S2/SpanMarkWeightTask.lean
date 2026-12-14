@@ -1,5 +1,9 @@
-import Erdos821.S2.SpanGhostWeightTask
-import Erdos821.S2.SpanEdge
+module
+
+public import Erdos821.S2.SpanGhostWeightTask
+public import Erdos821.S2.SpanEdge
+
+@[expose] public section
 
 /-! Original active-mark costs and one reciprocal charge per prime lifespan. -/
 

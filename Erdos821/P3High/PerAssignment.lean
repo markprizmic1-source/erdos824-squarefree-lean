@@ -1,5 +1,9 @@
-import Erdos821.P3High.Initial
-import Erdos821.S2High.MarkedAddresses
+module
+
+public import Erdos821.P3High.Initial
+public import Erdos821.S2High.MarkedAddresses
+
+@[expose] public section
 
 /-! Prescribing the values of a finite set `U` of potential birth addresses: the literal
 truncated absolute history sum is controlled by the per-operation conditional rows, with one

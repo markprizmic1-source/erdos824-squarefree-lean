@@ -1,4 +1,8 @@
-import Erdos821.P7Band.Dyadic
+module
+
+public import Erdos821.P7Band.Dyadic
+
+@[expose] public section
 
 /-! The prime-band family of `candidate_geometry`: dyadic P-groups in the gaps
 between the Q-bands, gated to the empty family outside the eventual range. -/

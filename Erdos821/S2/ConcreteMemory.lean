@@ -1,11 +1,15 @@
-import Erdos821.S2.MemoryIdentity
-import Erdos821.P3Live.Anchors
-import Erdos821.P3Live.SpanMemory
-import Erdos821.P3Span.LifespanClassification
-import Erdos821.P3Birth.SpanBirthTask
-import Erdos821.P3GW.SpanGhostWeight
-import Erdos821.P3Mark.SpanMarkWeight
-import Erdos821.P3Sum.SpanSumTask
+module
+
+public import Erdos821.S2.MemoryIdentity
+public import Erdos821.P3Live.Anchors
+public import Erdos821.P3Live.SpanMemory
+public import Erdos821.P3Span.LifespanClassification
+public import Erdos821.P3Birth.SpanBirthTask
+public import Erdos821.P3GW.SpanGhostWeight
+public import Erdos821.P3Mark.SpanMarkWeight
+public import Erdos821.P3Sum.SpanSumTask
+
+@[expose] public section
 
 /-! Instantiate all completed structural and local-weight leaves of the memory identity. -/
 

@@ -1,5 +1,9 @@
-import Erdos821.P7.FreeWindowTask
-import Erdos821.P7Free.Window
+module
+
+public import Erdos821.P7.FreeWindowTask
+public import Erdos821.P7Free.Window
+
+@[expose] public section
 
 noncomputable section
 open Filter

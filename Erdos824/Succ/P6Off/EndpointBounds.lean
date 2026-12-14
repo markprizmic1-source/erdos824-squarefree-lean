@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.ShiftBound
-import Erdos824.Succ.P6Off.Growth
+module
+
+public import Erdos824.Succ.P6Off.ShiftBound
+public import Erdos824.Succ.P6Off.Growth
+
+@[expose] public section
 noncomputable section
 open Filter
 

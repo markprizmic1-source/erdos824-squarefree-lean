@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Finite data for §2 of Weighted dilation graphs. No placeholder proofs. -/
 

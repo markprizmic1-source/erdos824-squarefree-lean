@@ -1,4 +1,8 @@
-import Erdos821.P9.Lattice
+module
+
+public import Erdos821.P9.Lattice
+
+@[expose] public section
 
 open scoped BigOperators
 

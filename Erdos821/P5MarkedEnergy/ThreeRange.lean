@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Abstract three-range integral estimate (paper §4, completion): on a time
 range, a product of four continuous functions is controlled by

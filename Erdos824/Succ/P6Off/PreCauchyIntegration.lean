@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.PreCauchySeparation
-import Erdos821.P5.Basic
+module
+
+public import Erdos824.Succ.P6Off.PreCauchySeparation
+public import Erdos821.P5.Basic
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

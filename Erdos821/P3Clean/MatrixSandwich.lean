@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Sandwich
+module
+
+public import Erdos821.P3Clean.Sandwich
+
+@[expose] public section
 
 /-! Recover a conditioned bilinear form from an entrywise matrix factorization. -/
 

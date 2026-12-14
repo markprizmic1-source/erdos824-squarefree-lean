@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Exact integer determinant identities for §5's Type II parametrization. -/
 

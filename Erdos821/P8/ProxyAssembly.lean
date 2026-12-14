@@ -1,6 +1,10 @@
-import Erdos821.P8.ActualCancellation
-import Erdos821.P8.RoughProxyDensity
-import Erdos821.P8.IdentityAssembly
+module
+
+public import Erdos821.P8.ActualCancellation
+public import Erdos821.P8.RoughProxyDensity
+public import Erdos821.P8.IdentityAssembly
+
+@[expose] public section
 
 noncomputable section
 

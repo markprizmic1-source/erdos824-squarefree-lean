@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Graph
+module
+
+public import Erdos821.Blueprint.Graph
+
+@[expose] public section
 
 /-! Restricting both endpoint states preserves a nonnegative weighted norm bound. -/
 

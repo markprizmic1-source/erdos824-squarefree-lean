@@ -1,5 +1,9 @@
-import Erdos821.P3Clean.CycleDisplacement
-import Erdos821.P3Clean.RawNormAssembly
+module
+
+public import Erdos821.P3Clean.CycleDisplacement
+public import Erdos821.P3Clean.RawNormAssembly
+
+@[expose] public section
 
 /-! The regular cyclic lift of the literal conditioned kernel. -/
 
@@ -77,7 +81,7 @@ theorem cutoffConditionedKernel_cycle (A : Model F P J m) (n B : ℕ)
     rw [Subtype.ext_iff]
     exact eq_comm
   by_cases h : (A.pattern v).matchesBig a.1 b.1 ∧ bigBan (A.pattern v) a.1 b.1 u
-  · simp only [bigCleanGate, h.1, h.2, true_and]
+  · simp only [bigCleanGate, h.1, h.2, and_self, true_and]
     symm
     rw [Finset.sum_eq_single (cycleDisplacement A B (A.pattern v) forward d a.1 u)]
     · simp only [if_pos rfl]

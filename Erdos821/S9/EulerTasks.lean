@@ -1,6 +1,10 @@
-import Erdos821.P9.GlobalMarks
-import Erdos821.P9.PermissionMask
-import Erdos821.P9.PairEulerProduct
+module
+
+public import Erdos821.P9.GlobalMarks
+public import Erdos821.P9.PermissionMask
+public import Erdos821.P9.PairEulerProduct
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

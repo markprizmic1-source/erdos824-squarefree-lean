@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Classical
+module
+
+public import Erdos821.Blueprint.Classical
+
+@[expose] public section
 
 /-! P7: geometric slot lists, their literal coefficient and uniform candidate bounds. -/
 noncomputable section

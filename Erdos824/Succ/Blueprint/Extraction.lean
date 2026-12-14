@@ -1,7 +1,11 @@
-import Erdos824.Succ.Blueprint.Candidate
-import Erdos824.Succ.Blueprint.TypeII
-import Erdos824.Succ.Blueprint.Balanced
-import Erdos824.Succ.Supply
+module
+
+public import Erdos824.Succ.Blueprint.Candidate
+public import Erdos824.Succ.Blueprint.TypeII
+public import Erdos824.Succ.Blueprint.Balanced
+public import Erdos824.Succ.Supply
+
+@[expose] public section
 
 /-!
 # P10 for the successor sign: prime extraction and the count

@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Analytic
+module
+
+public import Erdos821.Blueprint.Analytic
+
+@[expose] public section
 
 /-! A fixed smooth partition of unity on `[lo, hi]` whose pieces have supports
 of ratio at most two, and the derivative bounds of the pieces of a cutoff

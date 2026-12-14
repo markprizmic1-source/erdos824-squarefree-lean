@@ -1,6 +1,10 @@
-import Erdos821.S2.SpanLifecycle
-import Erdos821.S2.LifespanEnds
-import Erdos821.S2.OrphanResidues
+module
+
+public import Erdos821.S2.SpanLifecycle
+public import Erdos821.S2.LifespanEnds
+public import Erdos821.S2.OrphanResidues
+
+@[expose] public section
 
 /-! The finite one-prime lifespan sum, including the absent and orphan cases. -/
 

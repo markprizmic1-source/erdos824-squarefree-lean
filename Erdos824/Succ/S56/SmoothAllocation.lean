@@ -1,6 +1,10 @@
-import Erdos821.S56.GoodTuple
-import Erdos824.Succ.S56.AllocatedFactors
-import Erdos821.S56.SplittingScale
+module
+
+public import Erdos821.S56.GoodTuple
+public import Erdos824.Succ.S56.AllocatedFactors
+public import Erdos821.S56.SplittingScale
+
+@[expose] public section
 
 noncomputable section
 open Filter

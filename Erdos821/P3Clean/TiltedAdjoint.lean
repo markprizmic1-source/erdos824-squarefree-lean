@@ -1,6 +1,10 @@
-import Erdos821.P3Clean.TiltedComparison
-import Erdos821.P3Clean.Adjoint
-import Erdos821.P3Clean.MassPositivity
+module
+
+public import Erdos821.P3Clean.TiltedComparison
+public import Erdos821.P3Clean.Adjoint
+public import Erdos821.P3Clean.MassPositivity
+
+@[expose] public section
 
 /-! The backward signed big kernel is the weighted adjoint at opposite frequency. -/
 

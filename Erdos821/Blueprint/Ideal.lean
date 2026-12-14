@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Transference
+module
+
+public import Erdos821.Blueprint.Transference
+
+@[expose] public section
 
 /-! P4: an actual raw-plus-comparison model, independent of θ and ζ. -/
 noncomputable section

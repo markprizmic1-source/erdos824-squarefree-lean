@@ -1,6 +1,10 @@
-import Erdos821.S2.MemoryIdentity
-import Erdos821.S2.ClosedPaths
-import Erdos821.S2.MemoryTailTask
+module
+
+public import Erdos821.S2.MemoryIdentity
+public import Erdos821.S2.ClosedPaths
+public import Erdos821.S2.MemoryTailTask
+
+@[expose] public section
 
 /-! Absolute closed paths from the same finite history fibers and absolute rows. -/
 

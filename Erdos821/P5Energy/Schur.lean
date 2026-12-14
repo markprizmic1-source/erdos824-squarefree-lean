@@ -1,4 +1,8 @@
-import Erdos821.P5Energy.Mellin
+module
+
+public import Erdos821.P5Energy.Mellin
+
+@[expose] public section
 
 /-! Schur bound for the weighted `u`-energy of the log-coordinate amplitude transform:
 expanding the square, Fubini, the Mellin kernel decay and AM–GM. No Plancherel or

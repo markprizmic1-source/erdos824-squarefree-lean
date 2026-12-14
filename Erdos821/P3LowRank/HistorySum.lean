@@ -1,6 +1,10 @@
-import Erdos821.S2.LowRankTask
-import Erdos821.P3Tail.MemoryTail
-import Erdos821.P3LowRank.ChainBound
+module
+
+public import Erdos821.S2.LowRankTask
+public import Erdos821.P3Tail.MemoryTail
+public import Erdos821.P3LowRank.ChainBound
+
+@[expose] public section
 
 /-! Truncated valid histories with local multipliers form an exact finite kernel chain.
 

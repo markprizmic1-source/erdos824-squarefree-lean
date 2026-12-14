@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Graph
+module
+
+public import Erdos821.Blueprint.Graph
+
+@[expose] public section
 
 /-! Schur bounds on arbitrary state spaces, proved on finite supports. -/
 

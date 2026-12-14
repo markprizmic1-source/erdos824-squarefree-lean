@@ -1,4 +1,8 @@
-import Erdos821.S2.GhostResources
+module
+
+public import Erdos821.S2.GhostResources
+
+@[expose] public section
 
 /-! Live prime multiplicities are bounded by the original performed births. -/
 

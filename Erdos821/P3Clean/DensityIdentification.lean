@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Contractions
+module
+
+public import Erdos821.P3Clean.Contractions
+
+@[expose] public section
 
 /-! Unitary square-root density identification in the finite-support norm. -/
 

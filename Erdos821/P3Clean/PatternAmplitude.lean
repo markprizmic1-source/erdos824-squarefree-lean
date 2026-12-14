@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.TiltedIdealKernel
+module
+
+public import Erdos821.P3Clean.TiltedIdealKernel
+
+@[expose] public section
 
 /-! The finite coefficient supremum used by the literal pattern-mass hypothesis. -/
 

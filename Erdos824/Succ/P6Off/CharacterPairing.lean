@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.Characters
-import Erdos824.Succ.P6Off.Precision
+module
+
+public import Erdos824.Succ.P6Off.Characters
+public import Erdos824.Succ.P6Off.Precision
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

@@ -1,7 +1,11 @@
-import Erdos824.Succ.P9.PairRemainder
-import Erdos824.Succ.P9.PairEulerProduct
-import Erdos821.Blueprint.Sieve
-import Erdos821.Blueprint.Classical
+module
+
+public import Erdos824.Succ.P9.PairRemainder
+public import Erdos824.Succ.P9.PairEulerProduct
+public import Erdos821.Blueprint.Sieve
+public import Erdos821.Blueprint.Classical
+
+@[expose] public section
 
 open scoped BigOperators
 open Erdos821.P9Core

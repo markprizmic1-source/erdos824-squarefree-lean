@@ -1,11 +1,15 @@
-import Erdos821.Blueprint.Classical
-import OAI.NumberTheory.PrimeGaps.Main
+module
+
+public import Erdos821.Blueprint.Classical
+public import OAI.NumberTheory.PrimeGaps.Main
+
+@[expose] public section
 
 open scoped BigOperators
 
 namespace Erdos821.P1
 
-private theorem sum_Icc_eq_fin {α : Type} [AddCommMonoid α] (N : ℕ) (f : ℕ → α) :
+theorem sum_Icc_eq_fin {α : Type} [AddCommMonoid α] (N : ℕ) (f : ℕ → α) :
     (∑ n ∈ Finset.Icc 1 N, f n) = ∑ i : Fin N, f (i.val + 1) := by
   classical
   let i (n : ℕ) (hn : n ∈ Finset.Icc 1 N) : Fin N :=
@@ -29,9 +33,9 @@ private theorem sum_Icc_eq_fin {α : Type} [AddCommMonoid α] (N : ℕ) (f : ℕ
     have hn' := Finset.mem_Icc.mp hn
     simp [i, Nat.sub_add_cancel hn'.1]
 
-private noncomputable def sieveK : ℝ := 3 + (Real.log 2)⁻¹
+noncomputable def sieveK : ℝ := 3 + (Real.log 2)⁻¹
 
-private theorem harmonic_log_bound (R : ℕ) :
+theorem harmonic_log_bound (R : ℕ) :
     (harmonic (R ^ 2) : ℝ) ≤ sieveK * Real.log (2 * (R : ℝ)) := by
   by_cases hR : R = 0
   · simp [hR, sieveK]

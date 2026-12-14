@@ -1,5 +1,9 @@
-import Erdos824.Succ.Blueprint.Extraction
-import Mathlib.NumberTheory.AbelSummation
+module
+
+public import Erdos824.Succ.Blueprint.Extraction
+public import Mathlib.NumberTheory.AbelSummation
+
+@[expose] public section
 
 /-! Finite-sum bookkeeping for the §7 extraction argument. -/
 noncomputable section

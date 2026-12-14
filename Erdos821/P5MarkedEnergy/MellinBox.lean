@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! The weighted energy of a finite sum of Mellin-separated box polynomials:
 Cauchy--Schwarz in the separation variable and Tonelli. -/

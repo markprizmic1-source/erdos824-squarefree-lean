@@ -1,4 +1,8 @@
-import Erdos821.S2.MemoryTailTask
+module
+
+public import Erdos821.S2.MemoryTailTask
+
+@[expose] public section
 
 /-! Eventual analytic facts needed to instantiate the literal memory estimates. -/
 

@@ -1,4 +1,8 @@
-import Erdos821.S56.SumCoefficientTask
+module
+
+public import Erdos821.S56.SumCoefficientTask
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -6,7 +10,7 @@ attribute [local instance] Classical.propDecidable
 
 namespace Erdos821.P6Sum
 
-private lemma sum_ite_and_mul {α β : Type*} [Fintype α] [Fintype β]
+lemma sum_ite_and_mul {α β : Type*} [Fintype α] [Fintype β]
     (P : α → Prop) (Q : β → Prop) [DecidablePred P] [DecidablePred Q]
     (f : α → ℂ) (g : β → ℂ) :
     (∑ a, ∑ b, if P a ∧ Q b then f a * g b else 0) =

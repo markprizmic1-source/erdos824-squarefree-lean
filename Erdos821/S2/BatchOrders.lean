@@ -1,5 +1,9 @@
-import Erdos821.S2.SpanHistory
-import Mathlib.Data.List.FinRange
+module
+
+public import Erdos821.S2.SpanHistory
+public import Mathlib.Data.List.FinRange
+
+@[expose] public section
 
 /-! Ordered ghost batches have permutation fibers with invariant coefficients. -/
 

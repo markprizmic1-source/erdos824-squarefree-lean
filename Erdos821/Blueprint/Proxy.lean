@@ -1,5 +1,9 @@
-import Erdos821.Blueprint.Sieve
-import Erdos821.Blueprint.Candidate
+module
+
+public import Erdos821.Blueprint.Sieve
+public import Erdos821.Blueprint.Candidate
+
+@[expose] public section
 
 /-! P8: full-cell matching and ordinary rough-integer densities, independent of Type II. -/
 noncomputable section

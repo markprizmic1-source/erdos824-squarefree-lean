@@ -1,4 +1,8 @@
-import Erdos821.P5.UnsharedBan
+module
+
+public import Erdos821.P5.UnsharedBan
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators Classical
@@ -28,7 +32,7 @@ theorem unsharedBanRow_norm_le {G : PrimeGroups} {J ell m : ℕ}
         (if UnsharedPhysical ν n' s then (1 : ℝ) else 0) := by
     by_cases h : UnsharedPhysical ν n r ∧ UnsharedPhysical ν n' s ∧ ¬UnsharedBan ν r s u
     · simpa only [f, h, h.1, h.2.1, true_and, not_false_eq_true, if_true, mul_one] using hc r s
-    · simp only [f, h, if_false, norm_zero]
+    · simp only [f, h, and_self, if_false, norm_zero]
       apply mul_nonneg
       · exact mul_nonneg hB (by split_ifs <;> norm_num)
       · split_ifs <;> norm_num

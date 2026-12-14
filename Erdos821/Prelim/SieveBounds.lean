@@ -1,4 +1,8 @@
-import Erdos821.Prelim.SieveCountingLower
+module
+
+public import Erdos821.Prelim.SieveCountingLower
+
+@[expose] public section
 
 /-!
 # Uniform counting bounds for the block sieve

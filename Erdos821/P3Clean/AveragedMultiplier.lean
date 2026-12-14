@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.IdealMultiplier
+module
+
+public import Erdos821.P3Clean.IdealMultiplier
+
+@[expose] public section
 
 /-! Averages of local multiplier magnitudes suffice for the ideal Schur estimate. -/
 

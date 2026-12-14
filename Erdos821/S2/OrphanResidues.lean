@@ -1,4 +1,8 @@
-import Erdos821.S2.LifespanAlgebra
+module
+
+public import Erdos821.S2.LifespanAlgebra
+
+@[expose] public section
 
 /-! Exact averaging of the one-prime orphan polynomial over uniform residues. -/
 

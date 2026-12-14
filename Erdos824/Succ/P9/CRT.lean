@@ -1,4 +1,8 @@
-import Erdos824.Succ.P9.PairSieve
+module
+
+public import Erdos824.Succ.P9.PairSieve
+
+@[expose] public section
 
 open scoped BigOperators
 

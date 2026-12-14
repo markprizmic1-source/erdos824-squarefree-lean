@@ -1,4 +1,8 @@
-import Erdos821.S2.GhostTasks
+module
+
+public import Erdos821.S2.GhostTasks
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -10,13 +14,13 @@ attribute [local instance] Classical.propDecidable
 
 universe u v
 
-private def PiProdSummableProp (ι : Type u) [Fintype ι] : Prop :=
+def PiProdSummableProp (ι : Type u) [Fintype ι] : Prop :=
   ∀ (β : ι → Type v) (f : (i : ι) → β i → ℝ),
     (∀ i x, 0 ≤ f i x) → (∀ i, Summable (f i)) →
       Summable (fun x : (i : ι) → β i => ∏ i, f i (x i))
 
 set_option maxHeartbeats 1000000 in
-private theorem piProdSummable {ι : Type u} [Fintype ι]
+theorem piProdSummable {ι : Type u} [Fintype ι]
     (β : ι → Type v) (f : (i : ι) → β i → ℝ)
     (h0 : ∀ i x, 0 ≤ f i x) (hs : ∀ i, Summable (f i)) :
     Summable (fun x : (i : ι) → β i => ∏ i, f i (x i)) := by
@@ -80,14 +84,14 @@ private theorem piProdSummable {ι : Type u} [Fintype ι]
     funext x
     exact hterm x
 
-private def PiProdTsumProp (ι : Type u) [Fintype ι] : Prop :=
+def PiProdTsumProp (ι : Type u) [Fintype ι] : Prop :=
   ∀ (β : ι → Type v) (f : (i : ι) → β i → ℝ),
     (∀ i x, 0 ≤ f i x) → (∀ i, Summable (f i)) →
       Summable (fun x : (i : ι) → β i => ∏ i, f i (x i)) ∧
         (∑' x : (i : ι) → β i, ∏ i, f i (x i)) = ∏ i, ∑' x, f i x
 
 set_option maxHeartbeats 1000000 in
-private theorem piProdTsum {ι : Type u} [Fintype ι]
+theorem piProdTsum {ι : Type u} [Fintype ι]
     (β : ι → Type v) (f : (i : ι) → β i → ℝ)
     (h0 : ∀ i x, 0 ≤ f i x) (hs : ∀ i, Summable (f i)) :
     Summable (fun x : (i : ι) → β i => ∏ i, f i (x i)) ∧
@@ -193,7 +197,7 @@ private theorem piProdTsum {ι : Type u} [Fintype ι]
               rw [hrest']
               simp
 
-private theorem ghostBirthSeries_bound {α : Type*} [Fintype α]
+theorem ghostBirthSeries_bound {α : Type*} [Fintype α]
     (μ : α → ℝ) (hμ : ∀ a, 0 ≤ μ a) (hμsum : (∑ a, μ a) ≤ 2)
     (x : ℝ) (hx : 0 ≤ x) :
     Summable (fun c : Σ b : ℕ, Fin b → α =>
@@ -248,7 +252,7 @@ private theorem ghostBirthSeries_bound {α : Type*} [Fintype α]
     x * S ≤ x * 2 := mul_le_mul_of_nonneg_left hS hx
     _ = 2 * x := by ring
 
-private theorem ghostDeletedPowerSum {α : Type*} [Fintype α] [DecidableEq α]
+theorem ghostDeletedPowerSum {α : Type*} [Fintype α] [DecidableEq α]
     (Z : Finset α) (a b : ℝ) :
     (∑ A : {A : Finset α // A ⊆ Z},
       b ^ A.1.card * a ^ (Z.card - A.1.card)) = (a + b) ^ Z.card := by
@@ -268,7 +272,7 @@ private theorem ghostDeletedPowerSum {α : Type*} [Fintype α] [DecidableEq α]
     _ = (a + b) ^ Z.card := by
           simpa [add_comm] using Finset.sum_pow_mul_eq_add_pow b a Z
 
-private theorem ghostDeletionFactor_bound {α : Type*} [Fintype α] [DecidableEq α]
+theorem ghostDeletionFactor_bound {α : Type*} [Fintype α] [DecidableEq α]
     (Z : Finset α) (N : ℕ) (hZN : Z.card ≤ N) (a b v : ℝ)
     (hv : 0 < v) (hx0 : 0 ≤ a + b / v) (hx1 : a + b / v ≤ 1) :
     (∑' A : {A : Finset α // A ⊆ Z},
@@ -445,7 +449,7 @@ def ghostGroupRevFactor (F : FixedData) (n : ℕ) (rho d v : ℝ)
         (b.factorial : ℝ)) *
       ∏ j : Fin b, tiltedMu F P n g.val ((c.2).2 j))
 
-private theorem ghostGroupRowFactor_summable_bound
+theorem ghostGroupRowFactor_summable_bound
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M) (g : P.BigGroup)
@@ -601,7 +605,7 @@ private theorem ghostGroupRowFactor_summable_bound
   refine ⟨?_, hbound⟩
   simpa [ghostGroupRowFactor, D, B, X, δ, α] using hlocal
 
-private theorem ghostGroupRevFactor_summable_bound
+theorem ghostGroupRevFactor_summable_bound
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M) (g : P.BigGroup)
@@ -788,7 +792,7 @@ def ghostTransitionGroupRawWeight (F : FixedData) (n : ℕ) (rho : ℝ)
     (-(eta F n i * P.V g.val / rho)) ^ b *
     ∏ j : Fin b, tiltedMu F P n g.val (c.2.2 j)
 
-private theorem ghostTransitionGroupRawWeight_abs
+theorem ghostTransitionGroupRawWeight_abs
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (i : Fin (n + 1)) {M : ℕ} (s : P.MemoryState M) (g : P.BigGroup)
     (c : GhostGroupTransition s g)
@@ -823,7 +827,7 @@ private theorem ghostTransitionGroupRawWeight_abs
   simp [ghostTransitionGroupRawWeight, abs_mul, abs_pow, hnegA, hnegB,
     abs_of_nonneg hq, abs_of_nonneg hf, abs_of_nonneg hμp]
 
-private theorem ghostChoiceWeight_transition_eq_prod
+theorem ghostChoiceWeight_transition_eq_prod
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (rho : ℝ)
     (i : Fin (n + 1)) {M : ℕ} (s : P.MemoryState M)
     (c : GhostTransition s) :
@@ -834,7 +838,7 @@ private theorem ghostChoiceWeight_transition_eq_prod
     ghostTransitionDeleted, ghostTransitionBirths, div_neg, neg_div]
   rfl
 
-private theorem ghostTransitionRowFactor_eq_kernelWeight
+theorem ghostTransitionRowFactor_eq_kernelWeight
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M)
@@ -898,7 +902,7 @@ private theorem ghostTransitionRowFactor_eq_kernelWeight
           P.memoryWeight r.v t := by
             rw [← habs, ← hdPow, ← hvPow]
 
-private theorem ghostGroupRevFactor_eq_reversal_mul_row
+theorem ghostGroupRevFactor_eq_reversal_mul_row
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M) (c : GhostTransition s) (g : P.BigGroup)
@@ -989,7 +993,7 @@ private theorem ghostGroupRevFactor_eq_reversal_mul_row
           ghostGroupRowFactor F n r.rho d r.v i s g (c g) := by
             rw [hrowToRev]
 
-private theorem ghostTransitionRevFactor_eq_reversal_kernelWeight
+theorem ghostTransitionRevFactor_eq_reversal_kernelWeight
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M)
@@ -1050,7 +1054,7 @@ lemma ghostTransitionOfChoice_target {M : ℕ} (s t : P.MemoryState M)
     · funext g
       exact (hc g).2
 
-private theorem ghostChoiceWeight_ofChoice
+theorem ghostChoiceWeight_ofChoice
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (rho : ℝ) (i : Fin (n + 1))
     {M : ℕ} (s t : P.MemoryState M) (c : GhostChoice s t)
     (hc : ghostChoiceValid c) :
@@ -1065,7 +1069,7 @@ private theorem ghostChoiceWeight_ofChoice
     ghostTransitionDeleted, ghostTransitionBirths]
   rfl
 
-private theorem ghostBirthCount_ofChoice
+theorem ghostBirthCount_ofChoice
     {P : PrimeGroups} {M : ℕ} (s t : P.MemoryState M) (c : GhostChoice s t)
     (hc : ghostChoiceValid c) :
     ghostBirthCount c = ghostBirthCount
@@ -1089,7 +1093,7 @@ def ghostRowsChoiceTerm (F : FixedData) (n : ℕ) (rho d v : ℝ)
     (c : GhostChoice s t) : ℝ :=
   |ghostChoiceWeight F n rho i c| * d ^ ghostBirthCount c * P.memoryWeight v t
 
-private theorem sum_ite_eq_subtype_sum {α : Type*} [Fintype α]
+theorem sum_ite_eq_subtype_sum {α : Type*} [Fintype α]
     (p : α → Prop) [DecidablePred p] (f : α → ℝ) :
     (∑ x : α, if p x then f x else 0) = ∑ x : {x // p x}, f x.1 := by
   classical
@@ -1109,7 +1113,7 @@ lemma ghostRowTerm_eq_supportedChoiceSum
         ghostRowsChoiceTerm F n r.rho d r.v i s t c.1 := by
   classical
   by_cases hside : s.1 = t.1 ∧ s.2.1 = t.2.1
-  · simp only [absoluteScaledMemoryGhostKernel, if_pos hside]
+  · simp only [absoluteScaledMemoryGhostKernel, if_pos hside, and_self]
     have hmul :
         (∑ c : GhostChoice s t,
           if ghostChoiceValid c then
@@ -1167,7 +1171,7 @@ def ghostSupportedChoiceAtTransition {M : ℕ} {s t : P.MemoryState M}
     (c : GhostSupportedChoiceAt s t) : GhostTransition s :=
   ghostSupportedChoiceTransition (ghostSupportedChoiceAtPackage c)
 
-private theorem ghostRowsChoiceTerm_eq_transitionRowFactor
+theorem ghostRowsChoiceTerm_eq_transitionRowFactor
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s t : P.MemoryState M)
@@ -1190,7 +1194,7 @@ private theorem ghostRowsChoiceTerm_eq_transitionRowFactor
   unfold ghostRowsChoiceTerm
   rw [← hweight, ← hcount, htarget]
 
-private theorem ghostRowsPartial_eq_transitionPartial
+theorem ghostRowsPartial_eq_transitionPartial
     (F : FixedData) (P : PrimeGroups) (J n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1)) (s : P.MemoryState (J + F.ell))
     (S : Finset (P.MemoryState (J + F.ell)))
@@ -1231,7 +1235,7 @@ private theorem ghostRowsPartial_eq_transitionPartial
       exact ghostRowsChoiceTerm_eq_transitionRowFactor F P n r d hd i s x.1.val
         hV hbase x.2
 
-private theorem ghostReverseSupportedChoiceTerm_eq_transitionRevFactor
+theorem ghostReverseSupportedChoiceTerm_eq_transitionRevFactor
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s t : P.MemoryState M)
@@ -1258,7 +1262,7 @@ private theorem ghostReverseSupportedChoiceTerm_eq_transitionRevFactor
   rw [← hweight, ← hcount, htarget]
   ring
 
-private theorem ghostTransitionOfChoice_injective_on_fixed_target
+theorem ghostTransitionOfChoice_injective_on_fixed_target
     {M : ℕ} (s t : P.MemoryState M)
     (c₁ c₂ : GhostChoice s t) (hc₁ : ghostChoiceValid c₁) (hc₂ : ghostChoiceValid c₂)
     (h : ghostTransitionOfChoice s t c₁ hc₁ = ghostTransitionOfChoice s t c₂ hc₂) :
@@ -1296,7 +1300,7 @@ private theorem ghostTransitionOfChoice_injective_on_fixed_target
   cases hp
   rfl
 
-private theorem ghostSupportedChoiceTransition_injective
+theorem ghostSupportedChoiceTransition_injective
     {M : ℕ} (s : P.MemoryState M) :
     Function.Injective (ghostSupportedChoiceTransition (s := s)) := by
   classical
@@ -1321,7 +1325,7 @@ private theorem ghostSupportedChoiceTransition_injective
       subst hs'
       rfl
 
-private theorem ghostSupportedChoiceAtTransition_injective_on_sigma
+theorem ghostSupportedChoiceAtTransition_injective_on_sigma
     {M : ℕ} (S : Finset (P.MemoryState M)) (s : P.MemoryState M) :
     Function.Injective (fun e : Σ t : (↑S : Type), GhostSupportedChoiceAt s t.val =>
       ghostSupportedChoiceAtTransition e.2) := by
@@ -1347,7 +1351,7 @@ private theorem ghostSupportedChoiceAtTransition_injective_on_sigma
   cases hcx
   rfl
 
-private theorem ghostGroupRowFactor_nonneg
+theorem ghostGroupRowFactor_nonneg
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M) (g : P.BigGroup)
@@ -1373,7 +1377,7 @@ private theorem ghostGroupRowFactor_nonneg
         (Nat.cast_nonneg _)
     · exact Finset.prod_nonneg fun j _ => hμ _
 
-private theorem ghostGroupRevFactor_nonneg
+theorem ghostGroupRevFactor_nonneg
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M) (g : P.BigGroup)
@@ -1399,7 +1403,7 @@ private theorem ghostGroupRevFactor_nonneg
         (Nat.cast_nonneg _)
     · exact Finset.prod_nonneg fun j _ => hμ _
 
-private theorem ghostTransitionRowFactor_summable_bound
+theorem ghostTransitionRowFactor_summable_bound
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M)
@@ -1475,7 +1479,7 @@ private theorem ghostTransitionRowFactor_summable_bound
     rw [hsum]
     exact hprod.trans hprodEq.le
 
-private theorem ghostTransitionRevFactor_summable_bound
+theorem ghostTransitionRevFactor_summable_bound
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M)
@@ -1551,7 +1555,7 @@ private theorem ghostTransitionRevFactor_summable_bound
     rw [hsum]
     exact hprod.trans hprodEq.le
 
-private theorem ghostTransitionRowFactor_nonneg
+theorem ghostTransitionRowFactor_nonneg
     (F : FixedData) (P : PrimeGroups) (n : ℕ) (r : MemoryParameters F)
     (d : ℝ) (hd : d = 1 ∨ d = 2) (i : Fin (n + 1))
     {M : ℕ} (s : P.MemoryState M)
@@ -1565,7 +1569,7 @@ private theorem ghostTransitionRowFactor_nonneg
   intro g hg
   exact ghostGroupRowFactor_nonneg F P n r d hd i s g (hV g.val) (hbase g) (c g)
 
-private theorem ghostRows_forward_bound
+theorem ghostRows_forward_bound
     (F : FixedData) (P : PrimeGroups) (J n : ℕ) (r : MemoryParameters F)
     (hV : ∀ g : P.Group, 0 < P.V g ∧ P.V g ≤ F.vMax)
     (hbase : ∀ g : P.BigGroup, ∀ p : P.Prime g.val, 0 < baselinePrime F n p.val)
@@ -1589,7 +1593,7 @@ private theorem ghostRows_forward_bound
       0 ≤ absoluteScaledMemoryGhostKernel F J n r.rho d i s t * P.memoryWeight r.v t := by
     intro t
     by_cases hsides : s.1 = t.1 ∧ s.2.1 = t.2.1
-    · simp only [absoluteScaledMemoryGhostKernel, if_pos hsides]
+    · simp only [absoluteScaledMemoryGhostKernel, if_pos hsides, and_self]
       apply mul_nonneg
       · apply Finset.sum_nonneg
         intro c hc
@@ -1643,7 +1647,7 @@ private theorem ghostRows_forward_bound
   exact ⟨summable_of_sum_le hrow0 hpartial,
     Real.tsum_le_of_sum_le hrow0 hpartial⟩
 
-private theorem ghostRows_reversed_bound
+theorem ghostRows_reversed_bound
     (F : FixedData) (P : PrimeGroups) (J n : ℕ) (r : MemoryParameters F)
     (hV : ∀ g : P.Group, 0 < P.V g ∧ P.V g ≤ F.vMax)
     (hbase : ∀ g : P.BigGroup, ∀ p : P.Prime g.val, 0 < baselinePrime F n p.val)
@@ -1672,7 +1676,7 @@ private theorem ghostRows_reversed_bound
       0 ≤ absoluteScaledMemoryGhostKernel F J n r.rho d i s t * P.memoryWeight r.v t := by
     intro t
     by_cases hsides : s.1 = t.1 ∧ s.2.1 = t.2.1
-    · simp only [absoluteScaledMemoryGhostKernel, if_pos hsides]
+    · simp only [absoluteScaledMemoryGhostKernel, if_pos hsides, and_self]
       apply mul_nonneg
       · apply Finset.sum_nonneg
         intro c hc

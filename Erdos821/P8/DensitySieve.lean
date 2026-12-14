@@ -1,8 +1,12 @@
-import Erdos821.P8.SieveBasics
-import Erdos821.P8.DensityLowerTask
-import Erdos821.P8.PrincipalDiscrepancy
-import Erdos821.P8.SieveProducts
-import Erdos821.P8.DensitySieveLevel
+module
+
+public import Erdos821.P8.SieveBasics
+public import Erdos821.P8.DensityLowerTask
+public import Erdos821.P8.PrincipalDiscrepancy
+public import Erdos821.P8.SieveProducts
+public import Erdos821.P8.DensitySieveLevel
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

@@ -1,4 +1,8 @@
-import Erdos824.Succ.S56.Determinant
+module
+
+public import Erdos824.Succ.S56.Determinant
+
+@[expose] public section
 namespace Erdos824.Succ.S56
 
 /-- The common factor equations produce the nonzero signed shift used in §5. -/

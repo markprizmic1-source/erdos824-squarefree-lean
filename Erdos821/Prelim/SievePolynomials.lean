@@ -1,4 +1,8 @@
-import Erdos821.Prelim.SieveBounds
+module
+
+public import Erdos821.Prelim.SieveBounds
+
+@[expose] public section
 
 /-!
 # Coefficient certificates for the block-sieve polynomials

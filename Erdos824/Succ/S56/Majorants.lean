@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.MajorantsTask
-import Erdos821.P6Maj.Basic
+module
+
+public import Erdos824.Succ.S56.MajorantsTask
+public import Erdos821.P6Maj.Basic
+
+@[expose] public section
 
 namespace Erdos824.Succ.S56Core
 

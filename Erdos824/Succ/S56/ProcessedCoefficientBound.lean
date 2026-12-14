@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.SlotSplitTasks
-import Erdos821.P6Slot.SlotMultiplicity
+module
+
+public import Erdos824.Succ.S56.SlotSplitTasks
+public import Erdos821.P6Slot.SlotMultiplicity
+
+@[expose] public section
 
 namespace Erdos824.Succ.S56Core
 

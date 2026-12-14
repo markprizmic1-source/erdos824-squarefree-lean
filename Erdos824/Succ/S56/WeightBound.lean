@@ -1,7 +1,11 @@
-import Erdos821.P6Slot.SlotMultiplicity
-import Erdos821.P6Sq.EndpointSquareTask
-import Erdos824.Succ.S56.CoreBound
-import Erdos821.S56.BandSize
+module
+
+public import Erdos821.P6Slot.SlotMultiplicity
+public import Erdos821.P6Sq.EndpointSquareTask
+public import Erdos824.Succ.S56.CoreBound
+public import Erdos821.S56.BandSize
+
+@[expose] public section
 
 noncomputable section
 open Filter

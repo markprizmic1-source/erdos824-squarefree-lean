@@ -1,7 +1,11 @@
-import Erdos821.P7.Positivity
-import Erdos821.S56.HarmonicQ
-import Erdos821.S56.GroupComponents
-import Erdos821.S56.RoughFree
+module
+
+public import Erdos821.P7.Positivity
+public import Erdos821.S56.HarmonicQ
+public import Erdos821.S56.GroupComponents
+public import Erdos821.S56.RoughFree
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -58,9 +62,9 @@ theorem listProduct_groupFree (D : BandData) (x : ℝ) (jstar : ℕ)
   have hz := (z s).property
   change (z s).val ∈ D.slotValues x jstar s at hz
   by_cases he : s.1.val = jstar ∧ s.2.val = 0
-  · simp only [BandData.slotValues, if_pos he] at hz
+  · simp only [BandData.slotValues, if_pos he, and_self] at hz
     exact hrough _ (Finset.mem_filter.mp hz).2
-  · simp only [BandData.slotValues, if_neg he] at hz
+  · simp only [BandData.slotValues, if_neg he, and_self] at hz
     have hzprime := (Finset.mem_filter.mp hz).2
     intro p hp hdvd
     obtain ⟨g, _, hpg⟩ := Finset.mem_biUnion.mp hp

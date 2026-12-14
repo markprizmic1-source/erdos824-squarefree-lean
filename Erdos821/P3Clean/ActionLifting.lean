@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.FourierLifting
+module
+
+public import Erdos821.P3Clean.FourierLifting
+
+@[expose] public section
 
 /-! Transferring from the regular translation representation to finite weighted orbits. -/
 

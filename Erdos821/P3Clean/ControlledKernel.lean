@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.ActionLifting
+module
+
+public import Erdos821.P3Clean.ActionLifting
+
+@[expose] public section
 
 /-! Kernel formulation of the finite weighted action norm bridge. -/
 

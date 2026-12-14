@@ -1,4 +1,8 @@
-import Erdos821.P5MarkedEnergy.Numerics
+module
+
+public import Erdos821.P5MarkedEnergy.Numerics
+
+@[expose] public section
 
 /-! The scale conditions of the final assembly, uniform over the admissible
 `Y`, `H` and smooth pieces. -/

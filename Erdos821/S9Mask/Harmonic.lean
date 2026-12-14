@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Candidate
+module
+
+public import Erdos821.Blueprint.Candidate
+
+@[expose] public section
 
 /-! Weighted Euler products and the multi-group marked harmonic sum `harmonicP`. -/
 

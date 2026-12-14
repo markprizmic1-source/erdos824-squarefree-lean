@@ -1,7 +1,11 @@
-import Erdos821.P7.Positivity
-import Erdos821.P7.RoughCoefficient
-import Erdos821.P6Sq.EndpointSquareTask
-import Erdos821.S56.GroupParts
+module
+
+public import Erdos821.P7.Positivity
+public import Erdos821.P7.RoughCoefficient
+public import Erdos821.P6Sq.EndpointSquareTask
+public import Erdos821.S56.GroupParts
+
+@[expose] public section
 
 noncomputable section
 open Filter

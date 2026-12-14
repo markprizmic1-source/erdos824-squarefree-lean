@@ -1,5 +1,9 @@
-import Erdos821.S2.SpanEdgeValidity
-import Erdos821.S2.PrimeLifespans
+module
+
+public import Erdos821.S2.SpanEdgeValidity
+public import Erdos821.S2.PrimeLifespans
+
+@[expose] public section
 
 /-! Separate small conditional damping from independent big-prime expectations. -/
 

@@ -1,8 +1,12 @@
-import Mathlib
-import Erdos821.Prelim.SieveCalculus
-import Erdos821.Prelim.BlockSieve
-import Erdos821.Prelim.SieveGeometry
-import Erdos821.Blueprint.Sieve
+module
+
+public import Mathlib
+public import Erdos821.Prelim.SieveCalculus
+public import Erdos821.Prelim.BlockSieve
+public import Erdos821.Prelim.SieveGeometry
+public import Erdos821.Blueprint.Sieve
+
+@[expose] public section
 
 /-!
 # Sieve level: support products are `≤ z^{4h+2}` (`lem:sieve`)

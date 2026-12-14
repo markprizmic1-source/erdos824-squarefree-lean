@@ -1,4 +1,8 @@
-import Erdos821.S2.RankSummability
+module
+
+public import Erdos821.S2.RankSummability
+
+@[expose] public section
 
 /-! The actual truncated history sum admits the finite equality-rank expansion. -/
 

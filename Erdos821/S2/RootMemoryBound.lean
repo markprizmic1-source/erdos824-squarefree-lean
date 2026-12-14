@@ -1,6 +1,10 @@
-import Erdos821.S2.MemoryIdentity
-import Erdos821.S2.FourierClosure
-import Erdos821.P3Adj.Weight
+module
+
+public import Erdos821.S2.MemoryIdentity
+public import Erdos821.S2.FourierClosure
+public import Erdos821.P3Adj.Weight
+
+@[expose] public section
 
 /-! The baseline and Fourier closure transfer a uniform memory bound to closed paths. -/
 

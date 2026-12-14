@@ -1,5 +1,9 @@
-import Erdos821.P7.HarmonicMass
-import Erdos821.P7.FreeWindowTask
+module
+
+public import Erdos821.P7.HarmonicMass
+public import Erdos821.P7.FreeWindowTask
+
+@[expose] public section
 
 noncomputable section
 open Filter

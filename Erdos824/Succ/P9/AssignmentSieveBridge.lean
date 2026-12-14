@@ -1,5 +1,9 @@
-import Erdos821.P9.AssignmentConditions
-import Erdos824.Succ.P9.PairSifted
+module
+
+public import Erdos821.P9.AssignmentConditions
+public import Erdos824.Succ.P9.PairSifted
+
+@[expose] public section
 
 open scoped BigOperators
 

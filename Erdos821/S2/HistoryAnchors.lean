@@ -1,5 +1,9 @@
-import Erdos821.S2.HistoryProjection
-import Erdos821.S2.HistoryFinite
+module
+
+public import Erdos821.S2.HistoryProjection
+public import Erdos821.S2.HistoryFinite
+
+@[expose] public section
 
 /-! Each distinct birth fixes one prime's congruence anchor for its entire lifespan. -/
 

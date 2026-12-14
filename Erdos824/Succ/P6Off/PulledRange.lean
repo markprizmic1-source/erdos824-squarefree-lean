@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.Range
-import Erdos824.Succ.P6Off.Discrepancy
+module
+
+public import Erdos824.Succ.P6Off.Range
+public import Erdos824.Succ.P6Off.Discrepancy
+
+@[expose] public section
 noncomputable section
 
 namespace Erdos824.Succ.P6Off

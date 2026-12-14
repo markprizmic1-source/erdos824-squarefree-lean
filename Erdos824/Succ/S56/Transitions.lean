@@ -1,6 +1,10 @@
-import Erdos821.S56.FixedFourier
-import Erdos824.Succ.S56.BranchPartition
-import Erdos824.Succ.S56.BranchRange
+module
+
+public import Erdos821.S56.FixedFourier
+public import Erdos824.Succ.S56.BranchPartition
+public import Erdos824.Succ.S56.BranchRange
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators ContDiff
 attribute [local instance] Classical.propDecidable

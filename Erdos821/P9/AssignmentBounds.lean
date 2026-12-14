@@ -1,5 +1,9 @@
-import Erdos821.P9.Assignment
-import Erdos821.P9.PairEulerProduct
+module
+
+public import Erdos821.P9.Assignment
+public import Erdos821.P9.PairEulerProduct
+
+@[expose] public section
 
 open scoped BigOperators
 open Filter

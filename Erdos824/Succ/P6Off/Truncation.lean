@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.Growth
+module
+
+public import Erdos824.Succ.P6Off.Growth
+
+@[expose] public section
 noncomputable section
 open Filter
 open scoped BigOperators

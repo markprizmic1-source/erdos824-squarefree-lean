@@ -1,6 +1,10 @@
-import Erdos821.S56.GroupTail
-import Erdos821.S56.RoughDivisorBound
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Erdos821.S56.GroupTail
+public import Erdos821.S56.RoughDivisorBound
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 noncomputable section
 open Filter

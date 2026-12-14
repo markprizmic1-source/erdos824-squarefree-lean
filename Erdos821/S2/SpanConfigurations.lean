@@ -1,6 +1,10 @@
-import Erdos821.S2.HistoryOrders
-import Erdos821.S2.SpanBirthTask
-import Erdos821.S2.SpanUniqueness
+module
+
+public import Erdos821.S2.HistoryOrders
+public import Erdos821.S2.SpanBirthTask
+public import Erdos821.S2.SpanUniqueness
+
+@[expose] public section
 
 /-! Finite configurations parameterize the full ordered lifespan construction. -/
 

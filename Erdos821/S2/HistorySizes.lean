@@ -1,4 +1,8 @@
-import Erdos821.S2.MemoryHistory
+module
+
+public import Erdos821.S2.MemoryHistory
+
+@[expose] public section
 
 /-! Cardinal accounting for old indices, stores and original ghost births. -/
 

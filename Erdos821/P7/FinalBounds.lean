@@ -1,6 +1,10 @@
-import Erdos821.P7.Bounds
-import Erdos821.P7.Geometry
-import Erdos821.P7Free.Proof
+module
+
+public import Erdos821.P7.Bounds
+public import Erdos821.P7.Geometry
+public import Erdos821.P7Free.Proof
+
+@[expose] public section
 
 namespace Erdos821.Blueprint
 

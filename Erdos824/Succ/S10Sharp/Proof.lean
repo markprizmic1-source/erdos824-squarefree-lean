@@ -1,5 +1,9 @@
-import Erdos824.Succ.P10.Extraction
-import Erdos824.Succ.S10.Tasks
+module
+
+public import Erdos824.Succ.P10.Extraction
+public import Erdos824.Succ.S10.Tasks
+
+@[expose] public section
 
 /-! Sharp presieve lower bound with the block-sieve witness fixed first. -/
 noncomputable section

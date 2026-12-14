@@ -1,6 +1,10 @@
-import Erdos821.P5MarkedEnergy.Factorization
-import Erdos821.P5MarkedEnergy.Collapse
-import Erdos821.P5.MellinVectors
+module
+
+public import Erdos821.P5MarkedEnergy.Factorization
+public import Erdos821.P5MarkedEnergy.Collapse
+public import Erdos821.P5.MellinVectors
+
+@[expose] public section
 
 /-! The Mellin box identity: a smoothly cut four-fold convolution, as a Dirichlet
 polynomial, is `Y` times a finite sum over relevant dyadic boxes of
@@ -305,7 +309,7 @@ theorem mellin_box_identity (f1 f2 f3 f4 : ℕ → ℂ) (Ψi : ℝ → ℂ) (a :
       · apply Continuous.aestronglyMeasurable
         unfold Blueprint.Analytic.mellin; fun_prop
       · rw [norm_mul, P5Core.norm_mellin, mul_one]
-    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← integral_finset_sum _ hint]
+    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← integral_finsetSum _ hint]
     congr 1
     congr 1
     funext ξ

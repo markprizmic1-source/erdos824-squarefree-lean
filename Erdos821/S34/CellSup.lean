@@ -1,5 +1,9 @@
-import Erdos821.P4Char.Basic
-import Erdos821.S34.CharacterTasks
+module
+
+public import Erdos821.P4Char.Basic
+public import Erdos821.S34.CharacterTasks
+
+@[expose] public section
 
 set_option autoImplicit false
 

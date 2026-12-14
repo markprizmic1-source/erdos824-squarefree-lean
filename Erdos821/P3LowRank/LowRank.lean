@@ -1,5 +1,9 @@
-import Erdos821.P3LowRank.Fourier
-import Erdos821.P3LowRank.HistorySum
+module
+
+public import Erdos821.P3LowRank.Fourier
+public import Erdos821.P3LowRank.HistorySum
+
+@[expose] public section
 
 /-! The low-rank equality contribution on literal valid truncated histories.
 

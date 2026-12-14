@@ -1,4 +1,8 @@
-import Erdos821.S56.CoefficientSplit
+module
+
+public import Erdos821.S56.CoefficientSplit
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

@@ -1,5 +1,9 @@
-import Erdos824.Succ.S9.AssignmentSiftedTask
-import Erdos824.Succ.P9.AssignmentSieveBridge
+module
+
+public import Erdos824.Succ.S9.AssignmentSiftedTask
+public import Erdos824.Succ.P9.AssignmentSieveBridge
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

@@ -1,6 +1,10 @@
-import Erdos824.Succ.Blueprint.TypeII
-import Erdos824.Succ.S56.Determinant
-import Erdos824.Succ.S56.DeterminantConverse
+module
+
+public import Erdos824.Succ.Blueprint.TypeII
+public import Erdos824.Succ.S56.Determinant
+public import Erdos824.Succ.S56.DeterminantConverse
+
+@[expose] public section
 namespace Erdos824.Succ
 theorem determinant_forward (m m' n e h h' k : ℤ)
     (hm : m * n + 1 = 2 * e * h) (hm' : m' * n + 1 = 2 * e * h')

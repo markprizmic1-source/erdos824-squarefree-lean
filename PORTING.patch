@@ -1,0 +1,827 @@
+diff -ruN a/Erdos821/Classical/DirichletMean.lean b/Erdos821/Classical/DirichletMean.lean
+--- a/Erdos821/Classical/DirichletMean.lean
++++ b/Erdos821/Classical/DirichletMean.lean
+@@ -338,7 +338,7 @@
+         (fun t _ => hqc.integrableOn_Ioc)).symm
+     _ ≤ _ := setIntegral_mono_set hqc.integrableOn_Icc
+       (Filter.Eventually.of_forall (fun x => by dsimp [Q]; positivity))
+-      hsub.eventuallyLE
++      (Filter.EventuallySubset.of_subset hsub)
+ 
+ /-- The discrete estimate follows from the continuous bound on the interval
+ extended by one unit, together with the derivative energy bound. -/
+diff -ruN a/Erdos821/P3Adj/Basic.lean b/Erdos821/P3Adj/Basic.lean
+--- a/Erdos821/P3Adj/Basic.lean
++++ b/Erdos821/P3Adj/Basic.lean
+@@ -27,7 +27,7 @@
+   let v : List.Vector (P.Particle g) z.card := ⟨z.toList, by rw [hlen]⟩
+   have hvec : v.toList.count u = z.toList.count u := rfl
+   have hcard := Fin.card_filter_univ_eq_vector_get_eq_count u v
+-  rw [← hvec, ← hcard]
++  rw [← hvec, hcard]
+   have heq : ∀ i : Fin z.card, v.get i = memoryEntry z i := by
+     intro i
+     unfold memoryEntry
+diff -ruN a/Erdos821/P3Clean/FibreSandwich.lean b/Erdos821/P3Clean/FibreSandwich.lean
+--- a/Erdos821/P3Clean/FibreSandwich.lean
++++ b/Erdos821/P3Clean/FibreSandwich.lean
+@@ -64,9 +64,9 @@
+       _ = _ := by
+         rw [hentry]
+         by_cases h : a.1 ∈ s a.2 ∧ b.1 ∈ s b.2 ∧ p a.1 = p b.1
+-        · simp only [if_pos h]
++        · simp only [if_pos h, and_self]
+           ring
+-        · simp only [if_neg h, mul_zero]
++        · simp only [if_neg h, and_self, mul_zero]
+   · simp [fibreMass, ha]
+ 
+ theorem fibreMass_energy {X Y : Type*} [Fintype X] [Fintype Y]
+diff -ruN a/Erdos821/P3Clean/TiltedIdealKernel.lean b/Erdos821/P3Clean/TiltedIdealKernel.lean
+--- a/Erdos821/P3Clean/TiltedIdealKernel.lean
++++ b/Erdos821/P3Clean/TiltedIdealKernel.lean
+@@ -81,7 +81,7 @@
+   apply Finset.sum_congr rfl
+   intro u _
+   by_cases h : (A.pattern v).matchesBig a b ∧ bigBan (A.pattern v) a b u
+-  · simp only [if_pos h, bigCleanCoefficient, ht, bigStep_real]
++  · simp only [if_pos h, and_self, bigCleanCoefficient, ht, bigStep_real]
+     change _ = _
+     have hp : phase (theta * (base * ((A.pattern v).DBig a u : ℝ))) *
+         phase (t * ((A.pattern v).DBig a u : ℝ)) =
+diff -ruN a/Erdos821/P3Clean/TwistedKernel.lean b/Erdos821/P3Clean/TwistedKernel.lean
+--- a/Erdos821/P3Clean/TwistedKernel.lean
++++ b/Erdos821/P3Clean/TwistedKernel.lean
+@@ -81,7 +81,7 @@
+     rw [Subtype.ext_iff]
+     exact eq_comm
+   by_cases h : (A.pattern v).matchesBig a.1 b.1 ∧ bigBan (A.pattern v) a.1 b.1 u
+-  · simp only [bigCleanGate, h.1, h.2, true_and]
++  · simp only [bigCleanGate, h.1, h.2, and_self, true_and]
+     symm
+     rw [Finset.sum_eq_single (cycleDisplacement A B (A.pattern v) forward d a.1 u)]
+     · simp only [if_pos rfl]
+diff -ruN a/Erdos821/P3Pair/PairingFromMoment.lean b/Erdos821/P3Pair/PairingFromMoment.lean
+--- a/Erdos821/P3Pair/PairingFromMoment.lean
++++ b/Erdos821/P3Pair/PairingFromMoment.lean
+@@ -133,7 +133,7 @@
+     unfold Model.physicalRaw
+     by_cases hphys : P.physical (J + F.ell) z.1 (P.act π z.2) ∧
+         P.physical (J + F.ell) z'.1 (P.act τ z'.2)
+-    · simp only [if_pos hphys]
++    · simp only [if_pos hphys, and_self]
+       apply Finset.sum_eq_zero
+       intro v hv
+       apply Finset.sum_eq_zero
+diff -ruN a/Erdos821/P3Rare/Base.lean b/Erdos821/P3Rare/Base.lean
+--- a/Erdos821/P3Rare/Base.lean
++++ b/Erdos821/P3Rare/Base.lean
+@@ -3064,7 +3064,7 @@
+     apply Finset.sum_congr rfl
+     intro tr htr
+     dsimp [edgeChoiceContextEquiv, f]
+-    rfl
++    try rfl
+   have hsum :
+       (∑ ctx : EdgeTransferContext A,
+         ∑ πS : OmissionSmallFiber P J F.ell O,
+@@ -3217,7 +3217,7 @@
+     intro tr htr
+     dsimp [edgeChoiceTargetContextEquiv, edgeChoiceSourceTargetSwapEquiv,
+       edgeChoiceContextEquiv, f]
+-    rfl
++    try rfl
+   have hsum :
+       (∑ ctx : EdgeTransferContext A,
+         ∑ τS : OmissionSmallFiber P J F.ell O,
+diff -ruN a/Erdos821/P3Rows/GhostRows.lean b/Erdos821/P3Rows/GhostRows.lean
+--- a/Erdos821/P3Rows/GhostRows.lean
++++ b/Erdos821/P3Rows/GhostRows.lean
+@@ -1113,7 +1113,7 @@
+         ghostRowsChoiceTerm F n r.rho d r.v i s t c.1 := by
+   classical
+   by_cases hside : s.1 = t.1 ∧ s.2.1 = t.2.1
+-  · simp only [absoluteScaledMemoryGhostKernel, if_pos hside]
++  · simp only [absoluteScaledMemoryGhostKernel, if_pos hside, and_self]
+     have hmul :
+         (∑ c : GhostChoice s t,
+           if ghostChoiceValid c then
+@@ -1593,7 +1593,7 @@
+       0 ≤ absoluteScaledMemoryGhostKernel F J n r.rho d i s t * P.memoryWeight r.v t := by
+     intro t
+     by_cases hsides : s.1 = t.1 ∧ s.2.1 = t.2.1
+-    · simp only [absoluteScaledMemoryGhostKernel, if_pos hsides]
++    · simp only [absoluteScaledMemoryGhostKernel, if_pos hsides, and_self]
+       apply mul_nonneg
+       · apply Finset.sum_nonneg
+         intro c hc
+@@ -1676,7 +1676,7 @@
+       0 ≤ absoluteScaledMemoryGhostKernel F J n r.rho d i s t * P.memoryWeight r.v t := by
+     intro t
+     by_cases hsides : s.1 = t.1 ∧ s.2.1 = t.2.1
+-    · simp only [absoluteScaledMemoryGhostKernel, if_pos hsides]
++    · simp only [absoluteScaledMemoryGhostKernel, if_pos hsides, and_self]
+       apply mul_nonneg
+       · apply Finset.sum_nonneg
+         intro c hc
+diff -ruN a/Erdos821/P3Sum/SpanSumTask.lean b/Erdos821/P3Sum/SpanSumTask.lean
+--- a/Erdos821/P3Sum/SpanSumTask.lean
++++ b/Erdos821/P3Sum/SpanSumTask.lean
+@@ -179,7 +179,7 @@
+     by_cases hpairs : birth < stop ∧ h birth = h stop
+     · rw [ResiduePath.spanWeight, if_pos ((hvalid birth stop).2 hpairs)]
+       simp_rw [hcast]
+-      simp only [pairTerm, if_pos hpairs]
++      simp only [pairTerm, if_pos hpairs, and_self]
+       rw [hactive]
+       have hfilter :
+           Finset.univ.filter (fun t : Fin (n + 1) =>
+diff -ruN a/Erdos821/P5/EdgePropagation.lean b/Erdos821/P5/EdgePropagation.lean
+--- a/Erdos821/P5/EdgePropagation.lean
++++ b/Erdos821/P5/EdgePropagation.lean
+@@ -72,7 +72,7 @@
+     exact (not_lt_of_ge h) hfar
+   unfold Model.physicalRaw
+   by_cases hp : G.physical (J + F.ell) n a ∧ G.physical (J + F.ell) n' b
+-  · simp only [hp, ite_true]
++  · simp only [hp, and_self, ite_true]
+     apply Finset.sum_eq_zero
+     intro v hv
+     apply Finset.sum_eq_zero
+diff -ruN a/Erdos821/P5/FreeMarkedExclusion.lean b/Erdos821/P5/FreeMarkedExclusion.lean
+--- a/Erdos821/P5/FreeMarkedExclusion.lean
++++ b/Erdos821/P5/FreeMarkedExclusion.lean
+@@ -32,7 +32,7 @@
+         (if UnsharedPhysical ν n' s then (1 : ℝ) else 0) := by
+     by_cases h : UnsharedPhysical ν n r ∧ UnsharedPhysical ν n' s ∧ ¬UnsharedBan ν r s u
+     · simpa only [f, h, h.1, h.2.1, true_and, not_false_eq_true, if_true, mul_one] using hc r s
+-    · simp only [f, h, if_false, norm_zero]
++    · simp only [f, h, and_self, if_false, norm_zero]
+       apply mul_nonneg
+       · exact mul_nonneg hB (by split_ifs <;> norm_num)
+       · split_ifs <;> norm_num
+diff -ruN a/Erdos821/P5/GoodLiftedRow.lean b/Erdos821/P5/GoodLiftedRow.lean
+--- a/Erdos821/P5/GoodLiftedRow.lean
++++ b/Erdos821/P5/GoodLiftedRow.lean
+@@ -36,7 +36,7 @@
+   rw [physical_assemble_good_iff ν z r n n' D hn hn' hD hz,
+     physical_assemble_good_right_iff ν z s n n' D hn hn' hD hz]
+   by_cases hp : UnsharedPhysical ν n r ∧ UnsharedPhysical ν n' s
+-  · simp only [hp, if_true]
++  · simp only [hp, and_self, if_true]
+     rw [damping_sq_good_shared P G J m A ν z r n n' D hn hn' hD hz,
+       damping_sq_strip_of_counts P G J m A ν (sharedDrawProduct ν z) n' hcop.2.1
+         (sharedProduct_counts_of_draw_injective G ν z hgood.2 r)]
+diff -ruN a/Erdos821/P5/PatternPairing.lean b/Erdos821/P5/PatternPairing.lean
+--- a/Erdos821/P5/PatternPairing.lean
++++ b/Erdos821/P5/PatternPairing.lean
+@@ -27,7 +27,7 @@
+       ∑ v : Fin A.patternCount, ∑ u : P.Aux J,
+         ((A.pattern v).auxMass u : ℂ) * physicalPatternBody A (A.pattern v) u n n' a b := by
+   by_cases hp : P.physical (J + F.ell) n a ∧ P.physical (J + F.ell) n' b
+-  · simp only [Model.physicalRaw, hp, if_true, Bool.false_eq_true, if_false]
++  · simp only [Model.physicalRaw, hp, and_self, if_true, Bool.false_eq_true, if_false]
+     apply Finset.sum_congr rfl
+     intro v hv
+     apply Finset.sum_congr rfl
+diff -ruN a/Erdos821/P5/PhysicalKernelDomination.lean b/Erdos821/P5/PhysicalKernelDomination.lean
+--- a/Erdos821/P5/PhysicalKernelDomination.lean
++++ b/Erdos821/P5/PhysicalKernelDomination.lean
+@@ -21,7 +21,7 @@
+       ((∑ v : Fin A.patternCount, ∑ u : G.Aux J,
+         (A.pattern v).auxMass u * ‖physicalPatternBody A (A.pattern v) u n n' a b‖ : ℝ) : ℂ) := by
+   by_cases hp : G.physical (J + F.ell) n a ∧ G.physical (J + F.ell) n' b
+-  · simp only [Model.physicalRaw, hp, ite_true, Complex.ofReal_sum]
++  · simp only [Model.physicalRaw, hp, and_self, ite_true, Complex.ofReal_sum]
+     apply Finset.sum_congr rfl
+     intro v hv
+     apply Finset.sum_congr rfl
+diff -ruN a/Erdos821/P5CellCost/Proof.lean b/Erdos821/P5CellCost/Proof.lean
+--- a/Erdos821/P5CellCost/Proof.lean
++++ b/Erdos821/P5CellCost/Proof.lean
+@@ -34,9 +34,9 @@
+   apply Finset.prod_congr rfl
+   intro i hi
+   by_cases hc : block g = side ∧ i ∈ ν.changed g.val
+-  · simp only [if_pos hc]
++  · simp only [if_pos hc, and_self]
+     exact congrArg Subtype.val (extendAux_slot ν a₀ u g i)
+-  · simp only [if_neg hc]
++  · simp only [if_neg hc, and_self]
+ 
+ lemma diagonalCharacterSum_re_ge_one {Q : ℕ} (hQ : 1 ≤ Q) (n : ℕ) :
+     1 ≤ (∑ χ ∈ primitiveCharacters Q,
+diff -ruN a/Erdos821/P5Energy/ErrorStep.lean b/Erdos821/P5Energy/ErrorStep.lean
+--- a/Erdos821/P5Energy/ErrorStep.lean
++++ b/Erdos821/P5Energy/ErrorStep.lean
+@@ -259,7 +259,7 @@
+       ((localLogConvolution_continuousOn s a H).mono hsubset)).norm).pow 2
+   have hgint : Integrable (fun v => (2 * H + 1) * ((L : ℝ) * (H / Y)) ^ 2 *
+       ∑ n ∈ s, chi H n v * ‖a n‖ ^ 2) :=
+-    (integrable_finset_sum s (fun n _ => (integrable_chi H n).mul_const _)).const_mul _
++    (integrable_finsetSum s (fun n _ => (integrable_chi H n).mul_const _)).const_mul _
+   have hsq0 : 0 ≤ sqNorm s a := Finset.sum_nonneg (fun n _ => sq_nonneg _)
+   calc ∫ v in (Y / 2)..(5 * Y / 2),
+         ‖localConvolution s a H v - localLogConvolution s a H v‖ ^ 2 ≤
+@@ -269,7 +269,7 @@
+           (fun v hv => diff_pointwise_sq hL s a hY hH1 hHY hs hv.1)
+     _ = (2 * H + 1) * ((L : ℝ) * (H / Y)) ^ 2 *
+         ∑ n ∈ s, (∫ v in (Y / 2)..(5 * Y / 2), chi H n v) * ‖a n‖ ^ 2 := by
+-        rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_finset_sum
++        rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_finsetSum
+           (fun n _ => ((integrable_chi H n).mul_const _).intervalIntegrable)]
+         congr 1
+         exact Finset.sum_congr rfl (fun n _ => intervalIntegral.integral_mul_const _ _)
+diff -ruN a/Erdos821/P5Log/LogPhaseSum.lean b/Erdos821/P5Log/LogPhaseSum.lean
+--- a/Erdos821/P5Log/LogPhaseSum.lean
++++ b/Erdos821/P5Log/LogPhaseSum.lean
+@@ -1555,7 +1555,7 @@
+           N ^ ((k : ℝ) - (19 : ℝ) / 10) ≤ U ∧
+           U ≤ N ^ ((k : ℝ) - (1 : ℝ) / 10) := by
+   induction m using Nat.strong_induction_on with
+-  | h m ih =>
++  | ind m ih =>
+     intro hm N U hN hbound
+     by_cases hbase : m = 2
+     · subst m
+diff -ruN a/Erdos821/P5MarkedEnergy/BoxIdentity.lean b/Erdos821/P5MarkedEnergy/BoxIdentity.lean
+--- a/Erdos821/P5MarkedEnergy/BoxIdentity.lean
++++ b/Erdos821/P5MarkedEnergy/BoxIdentity.lean
+@@ -309,7 +309,7 @@
+       · apply Continuous.aestronglyMeasurable
+         unfold Blueprint.Analytic.mellin; fun_prop
+       · rw [norm_mul, P5Core.norm_mellin, mul_one]
+-    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← integral_finset_sum _ hint]
++    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← integral_finsetSum _ hint]
+     congr 1
+     congr 1
+     funext ξ
+diff -ruN a/Erdos821/P5MarkedEnergy/BoxInputs.lean b/Erdos821/P5MarkedEnergy/BoxInputs.lean
+--- a/Erdos821/P5MarkedEnergy/BoxInputs.lean
++++ b/Erdos821/P5MarkedEnergy/BoxInputs.lean
+@@ -136,7 +136,7 @@
+   by_cases h : E.lo ≤ (n : ℝ) ∧ (n : ℝ) ≤ E.hi ∧ rough (W x) n
+   · simp only [h, and_self, if_true]
+     rw [P5Core.mellin_add (n : ℝ) t E.sigma₁]; ring
+-  · simp only [h, if_false]; ring
++  · simp only [h, and_self, if_false]; ring
+ 
+ /-- The `m` polynomial of a dyad, with the product character. -/
+ theorem hpoly_A0_eq (E : Endpoint) (r : ℕ) (χ : DirichletCharacter ℂ r) (i : ℕ)
+diff -ruN a/Erdos821/P7/LiteralMass.lean b/Erdos821/P7/LiteralMass.lean
+--- a/Erdos821/P7/LiteralMass.lean
++++ b/Erdos821/P7/LiteralMass.lean
+@@ -62,9 +62,9 @@
+   have hz := (z s).property
+   change (z s).val ∈ D.slotValues x jstar s at hz
+   by_cases he : s.1.val = jstar ∧ s.2.val = 0
+-  · simp only [BandData.slotValues, if_pos he] at hz
++  · simp only [BandData.slotValues, if_pos he, and_self] at hz
+     exact hrough _ (Finset.mem_filter.mp hz).2
+-  · simp only [BandData.slotValues, if_neg he] at hz
++  · simp only [BandData.slotValues, if_neg he, and_self] at hz
+     have hzprime := (Finset.mem_filter.mp hz).2
+     intro p hp hdvd
+     obtain ⟨g, _, hpg⟩ := Finset.mem_biUnion.mp hp
+diff -ruN a/Erdos821/P7/Support.lean b/Erdos821/P7/Support.lean
+--- a/Erdos821/P7/Support.lean
++++ b/Erdos821/P7/Support.lean
+@@ -129,9 +129,9 @@
+     refine ⟨?_, hps'.trans hup⟩
+     have hmem := (z s).property
+     by_cases he : s.1.val = jstar ∧ s.2.val = 0
+-    · simp only [BandData.slotValues, he, ite_true] at hmem
++    · simp only [BandData.slotValues, he, and_self, ite_true] at hmem
+       exact hw'.trans ((Finset.mem_filter.mp hmem).2.2 p hp hps).le
+-    · simp only [BandData.slotValues, he, ite_false] at hmem
++    · simp only [BandData.slotValues, he, and_self, ite_false] at hmem
+       have hprime : ((z s).val).Prime := (Finset.mem_filter.mp hmem).2
+       have heq : p = (z s).val := (Nat.prime_dvd_prime_iff_eq hp hprime).mp hps
+       have hs : C.bands.scale x (C.bands.last x) ≤ C.bands.scale x s.1.val :=
+diff -ruN a/Erdos821/P7Char/Bilinear.lean b/Erdos821/P7Char/Bilinear.lean
+--- a/Erdos821/P7Char/Bilinear.lean
++++ b/Erdos821/P7Char/Bilinear.lean
+@@ -205,14 +205,14 @@
+         ext t
+         rw [norm_mul]
+     _ = ∫ t, ∑ i ∈ s, wt i * (‖a t‖ * ‖g i t‖) := by
+-        rw [integral_finset_sum]
++        rw [integral_finsetSum]
+         · refine Finset.sum_congr rfl (fun i _ => ?_)
+           rw [integral_const_mul]
+         · intro i hi
+           exact (hint i hi).const_mul _
+     _ ≤ ∫ t, ‖a t‖ * B := by
+         apply integral_mono
+-        · exact integrable_finset_sum _ (fun i hi => (hint i hi).const_mul _)
++        · exact integrable_finsetSum _ (fun i hi => (hint i hi).const_mul _)
+         · exact ha.norm.mul_const B
+         · intro t
+           simp only
+diff -ruN a/Erdos821/P7Char/FourierRep.lean b/Erdos821/P7Char/FourierRep.lean
+--- a/Erdos821/P7Char/FourierRep.lean
++++ b/Erdos821/P7Char/FourierRep.lean
+@@ -101,13 +101,13 @@
+         Finset.sum_congr rfl (fun n hn => Finset.sum_congr rfl (fun r hr => hterm n hn r hr))
+     _ = ∫ t, ∑ n ∈ S, ∑ r ∈ T,
+           a t * ((α n * γ r) * (e (-t * Real.log x) * (tw n t * tw r t))) := by
+-        rw [integral_finset_sum]
++        rw [integral_finsetSum]
+         · refine Finset.sum_congr rfl (fun n _ => ?_)
+-          rw [integral_finset_sum]
++          rw [integral_finsetSum]
+           intro r _
+           exact hint n r _
+         · intro n _
+-          exact integrable_finset_sum _ (fun r _ => hint n r _)
++          exact integrable_finsetSum _ (fun r _ => hint n r _)
+     _ = _ := by
+         congr 1
+         ext t
+@@ -158,7 +158,7 @@
+     push_cast
+     field_simp
+     try ring
+-  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← integral_finset_sum]
++  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← integral_finsetSum]
+   · congr 1
+     congr 1
+     ext t
+diff -ruN a/Erdos821/P7Char/LargeConductor.lean b/Erdos821/P7Char/LargeConductor.lean
+--- a/Erdos821/P7Char/LargeConductor.lean
++++ b/Erdos821/P7Char/LargeConductor.lean
+@@ -49,7 +49,7 @@
+ theorem charPoly_continuous {Q : ℕ} (N : ℕ) (a : ℝ → ℕ → ℂ) (ha : ∀ n, Continuous (fun t => a t n))
+     (χ : CharacterIndex Q) : Continuous (fun t => charPoly N (a t) χ) := by
+   unfold charPoly
+-  exact continuous_finset_sum _ (fun n _ => (ha n).mul continuous_const)
++  exact continuous_finsetSum _ (fun n _ => (ha n).mul continuous_const)
+ 
+ theorem charPoly_norm_le {Q : ℕ} (N : ℕ) (a : ℕ → ℂ) (χ : CharacterIndex Q) (c : ℕ → ℝ)
+     (hc : ∀ n, ‖a n‖ ≤ c n) : ‖charPoly N a χ‖ ≤ ∑ n ∈ Finset.Icc 1 N, c n := by
+diff -ruN a/Erdos821/P7Char/SmallConductor.lean b/Erdos821/P7Char/SmallConductor.lean
+--- a/Erdos821/P7Char/SmallConductor.lean
++++ b/Erdos821/P7Char/SmallConductor.lean
+@@ -52,7 +52,7 @@
+ 
+ theorem harmonic_sum_continuous {Q : ℕ} (χ : CharacterIndex Q) (S : Finset ℕ) :
+     Continuous (fun t => ∑ p ∈ S, charValue χ p * tw p t / (p : ℂ)) :=
+-  continuous_finset_sum _ (fun p _ => (continuous_const.mul (tw_continuous p)).div_const _)
++  continuous_finsetSum _ (fun p _ => (continuous_const.mul (tw_continuous p)).div_const _)
+ 
+ /-- Small-conductor bound for one character and one `h`. -/
+ theorem small_twisted_bound (C : CandidateData) (x : ℝ) (hx : 0 < x) (jstar : ℕ)
+diff -ruN a/Erdos821/P8/CellCounting.lean b/Erdos821/P8/CellCounting.lean
+--- a/Erdos821/P8/CellCounting.lean
++++ b/Erdos821/P8/CellCounting.lean
+@@ -32,7 +32,7 @@
+     {a z : ℕ} (ha : 0 < a) (hz : (z : ℝ) ≤ x ^ (2 : ℕ)) :
+     (((Finset.Icc a z).image (logIndex delta)).card : ℝ) ≤ 2 * L x / delta + 2 := by
+   let J : ℤ := ⌈2 * L x / delta⌉
+-  have hJ : 0 ≤ J := Int.ceil_nonneg (by have := (Real.log_pos hx).le; positivity)
++  have hJ : 0 ≤ J := Int.ceil_nonneg (div_nonneg (mul_nonneg zero_le_two (Real.log_pos hx).le) hdelta.le)
+   have hsubset : (Finset.Icc a z).image (logIndex delta) ⊆ Finset.Icc (-1) (J - 1) := by
+     intro j hj
+     rcases Finset.mem_image.mp hj with ⟨n, hn, rfl⟩
+diff -ruN a/Erdos821/P8Int/Integral.lean b/Erdos821/P8Int/Integral.lean
+--- a/Erdos821/P8Int/Integral.lean
++++ b/Erdos821/P8Int/Integral.lean
+@@ -162,7 +162,7 @@
+     have h2 : MeasurableSet {p : ℝ × (Fin (l - 1) → ℝ) | (∑ i, p.2 i) ≤ (1 - p.1) - p.1} := by
+       have hcont : Continuous (fun p : ℝ × (Fin (l - 1) → ℝ) => (∑ i, p.2 i) + 2 * p.1) := by
+         have hs : Continuous (fun p : ℝ × (Fin (l - 1) → ℝ) => ∑ i, p.2 i) :=
+-          continuous_finset_sum _ (fun i _ => (continuous_apply i).comp continuous_snd)
++          continuous_finsetSum _ (fun i _ => (continuous_apply i).comp continuous_snd)
+         exact hs.add (continuous_const.mul continuous_fst)
+       have hmeas : Measurable (fun p : ℝ × (Fin (l - 1) → ℝ) => (∑ i, p.2 i) + 2 * p.1) :=
+         hcont.measurable
+diff -ruN a/Erdos821/P8Low/Proof.lean b/Erdos821/P8Low/Proof.lean
+--- a/Erdos821/P8Low/Proof.lean
++++ b/Erdos821/P8Low/Proof.lean
+@@ -2664,7 +2664,7 @@
+       LowerCountStatement b := by
+     intro n
+     induction n using Nat.strong_induction_on with
+-    | h n ih =>
++    | ind n ih =>
+       intro b hb hbOne hfloor
+       apply roughDyadicLower_of_ih hC hDI hb hbOne
+       intro gamma hgamma hgammaOne hrank
+diff -ruN a/Erdos821/S2/BirthExpansion.lean b/Erdos821/S2/BirthExpansion.lean
+--- a/Erdos821/S2/BirthExpansion.lean
++++ b/Erdos821/S2/BirthExpansion.lean
+@@ -76,8 +76,8 @@
+       apply Finset.sum_congr rfl
+       intro σ _
+       by_cases h : σ.support ⊆ performed ∧ ∀ i, value (σ i) = value i
+-      · simp only [term, if_pos h]
+-      · simp only [term, if_neg h]
++      · simp only [term, if_pos h, and_self]
++      · simp only [term, if_neg h, and_self]
+     _ = ∑ π ∈ C,
+         ∑ σ ∈ Finset.univ.filter (fun σ => cycleBirthBlocks σ = π), term σ :=
+       (Finset.sum_fiberwise_of_maps_to hmap term).symm
+diff -ruN a/Erdos821/S2/ClosedPaths.lean b/Erdos821/S2/ClosedPaths.lean
+--- a/Erdos821/S2/ClosedPaths.lean
++++ b/Erdos821/S2/ClosedPaths.lean
+@@ -84,7 +84,7 @@
+       by_cases hv : Q.Valid ∧ Q.offset (Fin.last n) = 0
+       · simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+         exact mul_le_mul_of_nonneg_left (hreplace Q hv.1) (norm_nonneg _)
+-      · simp only [closedPathCoefficient, ite_eq_right hv, norm_zero, zero_mul, le_refl]
++      · simp only [closedPathCoefficient, ite_eq_right hv, and_self, norm_zero, zero_mul, le_refl]
+     _ = epsilon * closedAbsoluteResidueExpression A n := by
+       unfold closedAbsoluteResidueExpression
+       rw [Finset.mul_sum]
+diff -ruN a/Erdos821/S2/FourierClosure.lean b/Erdos821/S2/FourierClosure.lean
+--- a/Erdos821/S2/FourierClosure.lean
++++ b/Erdos821/S2/FourierClosure.lean
+@@ -107,7 +107,7 @@
+ theorem residueExpression_continuous {F : FixedData} {P : PrimeGroups} {J m : ℕ}
+     (A : Model F P J m) (n : ℕ) : Continuous (fun theta : ℝ => residueExpression A n theta) := by
+   unfold residueExpression
+-  apply continuous_finset_sum
++  apply continuous_finsetSum
+   intro Q _
+   by_cases h : Q.Valid
+   · simp only [h, ite_true]
+diff -ruN a/Erdos821/S2/HistoryDamping.lean b/Erdos821/S2/HistoryDamping.lean
+--- a/Erdos821/S2/HistoryDamping.lean
++++ b/Erdos821/S2/HistoryDamping.lean
+@@ -94,9 +94,9 @@
+   apply tsum_congr
+   intro H
+   by_cases hh : H.Valid ∧ H.DistinctBirths
+-  · simp only [distinctMemoryExpression, ite_eq_left hh]
++  · simp only [distinctMemoryExpression, ite_eq_left hh, and_self]
+     exact H.weight_rho_independent rho theta hρ hh.1
+-  · simp only [ite_eq_right hh]
++  · simp only [ite_eq_right hh, and_self]
+ 
+ 
+ end Erdos821.S2Core
+diff -ruN a/Erdos821/S2/MemoryEdge.lean b/Erdos821/S2/MemoryEdge.lean
+--- a/Erdos821/S2/MemoryEdge.lean
++++ b/Erdos821/S2/MemoryEdge.lean
+@@ -223,7 +223,7 @@
+       ¬ (∀ g, c.2.2.2.2.1 g = ∅ ∧ c.2.2.2.2.2.1 g = ∅) at hd
+     by_cases hclean : ∀ g, c.2.2.2.2.1 g = ∅ ∧ c.2.2.2.2.2.1 g = ∅
+     · have hdirty := hd.not.mpr (not_not.mpr hclean)
+-      simp only [hv, ite_true, true_and, if_pos hclean, if_neg hdirty, add_zero]
++      simp only [hv, ite_true, true_and, if_pos hclean, and_self, if_neg hdirty, add_zero]
+     · have hdirty := hd.mpr hclean
+       simp only [hv, ite_true, true_and, if_neg hclean, if_pos hdirty, zero_add]
+   · simp [hv]
+diff -ruN a/Erdos821/S2/MemoryGhost.lean b/Erdos821/S2/MemoryGhost.lean
+--- a/Erdos821/S2/MemoryGhost.lean
++++ b/Erdos821/S2/MemoryGhost.lean
+@@ -89,7 +89,7 @@
+     (hphi : ∀ s t c, ‖phi s t c‖ ≤ 1) (s t : P.MemoryState (J + F.ell)) :
+     ‖memoryGhostKernel F J n rho i phi s t‖ ≤ absoluteMemoryGhostKernel F J n rho i s t := by
+   by_cases h : s.1 = t.1 ∧ s.2.1 = t.2.1
+-  · simp only [memoryGhostKernel, absoluteMemoryGhostKernel, if_pos h]
++  · simp only [memoryGhostKernel, and_self, absoluteMemoryGhostKernel, if_pos h]
+     calc
+       _ ≤ ∑ c : GhostChoice s t,
+           ‖if ghostChoiceValid c then (ghostChoiceWeight F n rho i c : ℂ) * phi s t c else 0‖ :=
+diff -ruN a/Erdos821/S2Contr/Contraction.lean b/Erdos821/S2Contr/Contraction.lean
+--- a/Erdos821/S2Contr/Contraction.lean
++++ b/Erdos821/S2Contr/Contraction.lean
+@@ -311,7 +311,7 @@
+     have hAll := Erdos821.S2Core.memoryEdgeKernel_all A (N x) r.rho theta i
+       (fun _ _ _ => (1 : ℂ)) s t
+     by_cases hkeep : keep s ∧ keep t
+-    · simp only [projectKernel, if_pos hkeep]
++    · simp only [projectKernel, if_pos hkeep, and_self]
+       exact hAll
+     · simp [projectKernel, hkeep]
+   have hCleanNorm : NormBound (P.memoryMass F J (N x)) Kclean
+diff -ruN a/Erdos821/S2Packet/AbsolutePhysicalPacket.lean b/Erdos821/S2Packet/AbsolutePhysicalPacket.lean
+--- a/Erdos821/S2Packet/AbsolutePhysicalPacket.lean
++++ b/Erdos821/S2Packet/AbsolutePhysicalPacket.lean
+@@ -35,7 +35,7 @@
+   classical
+   by_cases hphys : P.physical (J + F.ell) z.1 z.2 ∧
+       P.physical (J + F.ell) z'.1 z'.2
+-  · simp only [absolutePhysicalRawReal, Model.physicalRaw, if_pos hphys, if_true]
++  · simp only [absolutePhysicalRawReal, Model.physicalRaw, if_pos hphys, and_self, if_true]
+     simp only [Complex.ofReal_sum]
+     apply Finset.sum_congr rfl
+     intro v hv
+diff -ruN a/Erdos821/S34/PrimeProducts.lean b/Erdos821/S34/PrimeProducts.lean
+--- a/Erdos821/S34/PrimeProducts.lean
++++ b/Erdos821/S34/PrimeProducts.lean
+@@ -85,7 +85,7 @@
+     (S34.Core.product G k z).factorization p =
+       List.count p (List.ofFn (fun i => (z g i).val)) := by
+   rw [tuple_factorization, count_nat_ofFn]
+-  simp only [Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.single_apply]
++  simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply]
+   apply Finset.sum_eq_single g
+   · intro h _ hne
+     apply Finset.sum_eq_zero
+diff -ruN a/Erdos821/S56/GroupParts.lean b/Erdos821/S56/GroupParts.lean
+--- a/Erdos821/S56/GroupParts.lean
++++ b/Erdos821/S56/GroupParts.lean
+@@ -21,7 +21,7 @@
+     intro p hp hp'
+     exact (Finset.mem_sdiff.mp hp').2 (Finset.mem_inter.mp hp).2
+   have hu : n.primeFactors ∩ groupPrimes G ∪ (n.primeFactors \ groupPrimes G) =
+-      n.primeFactors := by ext p; simp; tauto
++      n.primeFactors := by ext p; by_cases hp : p ∈ groupPrimes G <;> simp [hp]
+   change (∏ p ∈ n.primeFactors ∩ groupPrimes G, p ^ n.factorization p) *
+     (∏ p ∈ n.primeFactors \ groupPrimes G, p ^ n.factorization p) = n
+   rw [← Finset.prod_union hd, hu]
+diff -ruN a/Erdos824/Succ/S10Brough/BalancedWindowRough.lean b/Erdos824/Succ/S10Brough/BalancedWindowRough.lean
+--- a/Erdos824/Succ/S10Brough/BalancedWindowRough.lean
++++ b/Erdos824/Succ/S10Brough/BalancedWindowRough.lean
+@@ -165,7 +165,7 @@
+       C.weighted x jstar ((m * n + 1) / 2) ≠ 0 := by
+   unfold roughWindowPairTerm at hterm
+   by_cases hcond : Odd (m * n) ∧ 1 < m * n
+-  · simp only [if_pos hcond] at hterm
++  · simp only [if_pos hcond, and_self] at hterm
+     rcases hcond with ⟨hodd, hgt⟩
+     have hmrough : rough (Analytic.W x) m := by
+       by_contra hm
+diff -ruN a/Erdos824/Succ/S10Prime/Basic.lean b/Erdos824/Succ/S10Prime/Basic.lean
+--- a/Erdos824/Succ/S10Prime/Basic.lean
++++ b/Erdos824/Succ/S10Prime/Basic.lean
+@@ -125,7 +125,7 @@
+   intro m _
+   unfold cut
+   by_cases hm : lo ≤ (m : ℝ) ∧ (m : ℝ) ≤ hi
+-  · simp only [if_pos hm]
++  · simp only [if_pos hm, and_self]
+     apply Finset.sum_congr rfl
+     intro n _
+     split_ifs <;> simp
+diff -ruN a/Erdos824/Succ/S10Prime/Proof.lean b/Erdos824/Succ/S10Prime/Proof.lean
+--- a/Erdos824/Succ/S10Prime/Proof.lean
++++ b/Erdos824/Succ/S10Prime/Proof.lean
+@@ -315,7 +315,7 @@
+     intro n
+     simp only [hp_def, hR, cut]
+     by_cases hw : lo ≤ (n : ℝ) ∧ (n : ℝ) ≤ hi
+-    · simp only [if_pos hw]
++    · simp only [if_pos hw, and_self]
+       unfold proxy
+       by_cases hr : Analytic.rough (Analytic.W x) n
+       · simp only [if_pos hr, mul_one]
+diff -ruN a/OAI/NumberTheory/PrimeGaps/DetectorMoments.lean b/OAI/NumberTheory/PrimeGaps/DetectorMoments.lean
+--- a/OAI/NumberTheory/PrimeGaps/DetectorMoments.lean
++++ b/OAI/NumberTheory/PrimeGaps/DetectorMoments.lean
+@@ -226,7 +226,7 @@
+     fin_cases i <;> rfl
+   unfold extraAverage
+   simp_rw [hd,mul_pow,←mul_assoc]
+-  rw [average_finset_sum]
++  rw [average_finsetSum]
+   rw [sum_distinctBox_pair (fun b c : Fin h => average X (fun m =>
+     H m*divisorSum X (cumulativeProfile tau g) m (fun _ => 1+(b:ℕ))^2*
+       divisorSum X (cumulativeProfile tau g) m (fun _ => 1+(c:ℕ))^2)),
+diff -ruN a/OAI/NumberTheory/PrimeGaps/Detectors.lean b/OAI/NumberTheory/PrimeGaps/Detectors.lean
+--- a/OAI/NumberTheory/PrimeGaps/Detectors.lean
++++ b/OAI/NumberTheory/PrimeGaps/Detectors.lean
+@@ -370,7 +370,7 @@
+     average X (fun m => c*f m)=c*average X f := by
+   simp only [average,←Finset.mul_sum,mul_div_assoc]
+ 
+-theorem average_finset_sum {α : Type*} (X : ℕ) (S : Finset α) (f : α → ℕ → ℝ) :
++theorem average_finsetSum {α : Type*} (X : ℕ) (S : Finset α) (f : α → ℕ → ℝ) :
+     average X (fun m => ∑ i∈S,f i m)=∑ i∈S,average X (f i) := by
+   unfold average
+   rw [Finset.sum_comm,Finset.sum_div]
+@@ -409,8 +409,8 @@
+     rw [hs]
+     ring
+   rw [he,average_add,average_const_mul,average_const_mul,
+-    average_finset_sum] at hh
+-  simpa only [average_finset_sum] using hh
++    average_finsetSum] at hh
++  simpa only [average_finsetSum] using hh
+ 
+ theorem detector_log_ratio_tendsto {lam : ℝ} (hlam : 0≤lam) :
+     Tendsto (fun X : ℕ => Real.log (2*X+2*blockLength lam X)/Real.log X) atTop (𝓝 1) := by
+diff -ruN a/OAI/NumberTheory/PrimeGaps/DirichletGrowth.lean b/OAI/NumberTheory/PrimeGaps/DirichletGrowth.lean
+--- a/OAI/NumberTheory/PrimeGaps/DirichletGrowth.lean
++++ b/OAI/NumberTheory/PrimeGaps/DirichletGrowth.lean
+@@ -115,7 +115,7 @@
+     (hp : ∀ n, f (q+n) = f n) (hz : ∑ n ∈ range q, f n = 0)
+     (hb : ∀ n, ‖f n‖ ≤ 1) (N : ℕ) : ‖∑ n ∈ range N, f n‖ ≤ q := by
+   induction N using Nat.strong_induction_on with
+-  | h N ih =>
++  | ind N ih =>
+     by_cases hN : N < q
+     · calc
+         _ ≤ ∑ n ∈ range N, ‖f n‖ := norm_sum_le _ _
+diff -ruN a/OAI/NumberTheory/PrimeGaps/MarkedMoments.lean b/OAI/NumberTheory/PrimeGaps/MarkedMoments.lean
+--- a/OAI/NumberTheory/PrimeGaps/MarkedMoments.lean
++++ b/OAI/NumberTheory/PrimeGaps/MarkedMoments.lean
+@@ -56,7 +56,7 @@
+   have he (X : ℕ) : average X (fun m => orderedWeight tau lam k f X m^2*orderedDetector X (blockLength lam X) m)=
+       ∑ i : Fin (k+1),∑ j : Fin (k+1),average X (fun m => H i X m*H j X m*orderedDetector X (blockLength lam X) m) := by
+     unfold orderedWeight
+-    simp only [pow_two,Finset.sum_mul,Finset.mul_sum,average_finset_sum]
++    simp only [pow_two,Finset.sum_mul,Finset.mul_sum,average_finsetSum]
+     rw [Finset.sum_comm]
+   simp only [Finset.sum_ite_eq,Finset.mem_univ,↓reduceIte] at hs
+   have hv : (∑ i : Fin (k+1),lam*alpha lam i*l2Mass (f i))=lam*familyW lam k f := by
+@@ -83,7 +83,7 @@
+     intro i
+     cases i using Fin.lastCases with
+     | last => simpa using contDiff_snd.neg
+-    | cast i => simpa [Function.comp_def] using (contDiff_apply ℝ ℝ i).comp contDiff_fst
++    | cast i => simpa [Function.comp_def] using (contDiff_apply ℝ (fun _ : Fin _ => ℝ) i).comp contDiff_fst
+   have hh := MeasureTheory.contDiffOn_convolution_right_with_param
+     (μ:=volume) (ContinuousLinearMap.mul ℝ ℝ) isOpen_univ hK hgs
+     (f:=fun _ : ℝ => (1:ℝ)) (continuous_const.locallyIntegrable) (hfs.comp hsm).contDiffOn
+diff -ruN a/OAI/NumberTheory/PrimeGaps/PairedDetectors.lean b/OAI/NumberTheory/PrimeGaps/PairedDetectors.lean
+--- a/OAI/NumberTheory/PrimeGaps/PairedDetectors.lean
++++ b/OAI/NumberTheory/PrimeGaps/PairedDetectors.lean
+@@ -450,7 +450,7 @@
+     (H : α → ℕ → ℝ) (W : (Fin d → ℝ) → ℝ) :
+     extraAverage X h (fun m => ∑ i∈S,H i m) W=∑ i∈S,extraAverage X h (H i) W := by
+   unfold extraAverage
+-  simp only [Finset.sum_mul,average_finset_sum]
++  simp only [Finset.sum_mul,average_finsetSum]
+   rw [Finset.sum_comm]
+ 
+ theorem extra_divisor_product {n p d X h : ℕ} {tau sigma : ℝ} (hX : 2≤X)
+@@ -496,7 +496,7 @@
+     simp only [tensorCoefficient,append_ker_left,append_ker_right,Fin.append_left,Fin.append_right]
+     ring
+   unfold extraAverage
+-  simp only [he,average_finset_sum,average_const_mul,Complex.ofReal_sum,Complex.ofReal_mul]
++  simp only [he,average_finsetSum,average_const_mul,Complex.ofReal_sum,Complex.ofReal_mul]
+   rw [Finset.sum_comm]
+   apply Finset.sum_congr rfl
+   intro b _
+diff -ruN a/OAI/NumberTheory/PrimeGaps/PatternMoments.lean b/OAI/NumberTheory/PrimeGaps/PatternMoments.lean
+--- a/OAI/NumberTheory/PrimeGaps/PatternMoments.lean
++++ b/OAI/NumberTheory/PrimeGaps/PatternMoments.lean
+@@ -478,7 +478,7 @@
+     average X (weightedBlock X h a F k)=
+     ∑ b : Fin n → Fin h, k (Setoid.ker b)*average X (fun m => divisorSum X F m (fun i => a+(b i:ℕ))) := by
+   unfold weightedBlock
+-  rw [average_finset_sum]
++  rw [average_finsetSum]
+   simp only [average_const_mul]
+ 
+ end LargePrimeGaps
+diff -ruN a/OAI/NumberTheory/PrimeGaps/ProfileSymmetry.lean b/OAI/NumberTheory/PrimeGaps/ProfileSymmetry.lean
+--- a/OAI/NumberTheory/PrimeGaps/ProfileSymmetry.lean
++++ b/OAI/NumberTheory/PrimeGaps/ProfileSymmetry.lean
+@@ -97,7 +97,7 @@
+   have he (X : ℕ) : average X (fun m => orderedWeight tau lam k f X m^2)=
+       ∑ i : Fin (k+1),∑ j : Fin (k+1),average X (fun m => H i X m*H j X m) := by
+     unfold orderedWeight
+-    simp only [pow_two,Finset.sum_mul_sum,average_finset_sum]
++    simp only [pow_two,Finset.sum_mul_sum,average_finsetSum]
+     rfl
+   simp only [Finset.sum_ite_eq,Finset.mem_univ,↓reduceIte] at hs
+   have hv : (∑ i : Fin (k+1),alpha lam i*l2Mass (f i))=familyW lam k f := by
+@@ -428,7 +428,7 @@
+     apply Finset.sum_congr rfl
+     intro c _
+     rw [mul_assoc]
+-  simp only [he,average_finset_sum,average_div,average_const_mul,
++  simp only [he,average_finsetSum,average_div,average_const_mul,
+     Complex.ofReal_sum,Complex.ofReal_div,Complex.ofReal_mul]
+   apply Finset.sum_congr rfl
+   intro b _
+diff -ruN a/OAI/NumberTheory/PrimeGaps/RestrictedWeights.lean b/OAI/NumberTheory/PrimeGaps/RestrictedWeights.lean
+--- a/OAI/NumberTheory/PrimeGaps/RestrictedWeights.lean
++++ b/OAI/NumberTheory/PrimeGaps/RestrictedWeights.lean
+@@ -172,7 +172,7 @@
+   classical
+   unfold internalMarked restrictedBlock
+   simp only [Finset.mem_erase,Finset.mem_univ,and_true,Finset.sum_mul,Finset.sum_div,
+-    average_finset_sum,Complex.ofReal_sum]
++    average_finsetSum,Complex.ofReal_sum]
+   rw [Finset.sum_comm]
+   apply Finset.sum_congr rfl
+   intro b _
+@@ -289,7 +289,7 @@
+     (H : α → ℕ → Fin h → ℝ) :
+     internalMarked X h (fun m c => ∑ i∈S,H i m c)=∑ i∈S,internalMarked X h (H i) := by
+   unfold internalMarked
+-  simp only [Finset.sum_mul,Finset.sum_div,average_finset_sum]
++  simp only [Finset.sum_mul,Finset.sum_div,average_finsetSum]
+   rw [Finset.sum_comm]
+ 
+ theorem restricted_cumulative_pair_limit (hBV : BombieriVinogradov) {n p : ℕ} {tau lam : ℝ}
+diff -ruN a/OAI/NumberTheory/PrimeGaps/TensorProfiles.lean b/OAI/NumberTheory/PrimeGaps/TensorProfiles.lean
+--- a/OAI/NumberTheory/PrimeGaps/TensorProfiles.lean
++++ b/OAI/NumberTheory/PrimeGaps/TensorProfiles.lean
+@@ -112,8 +112,8 @@
+     (g : (Fin m → ℝ) → ℝ) (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) :
+     ContDiff ℝ ∞ (tensorProfile f g) := by
+   unfold tensorProfile
+-  exact (hf.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ ℝ (i.castAdd m)))).mul
+-    (hg.comp (contDiff_pi.mpr (fun i => contDiff_apply ℝ ℝ (i.natAdd n))))
++  exact (hf.comp (contDiff_pi.mpr (fun i => by fun_prop))).mul
++    (hg.comp (contDiff_pi.mpr (fun i => by fun_prop)))
+ 
+ theorem tensorProfile_tsupport {n m : ℕ} {a b : ℝ}
+     (f : (Fin n → ℝ) → ℝ) (g : (Fin m → ℝ) → ℝ)
+diff -ruN a/OAI/NumberTheory/PrimeGaps/WeightMoments.lean b/OAI/NumberTheory/PrimeGaps/WeightMoments.lean
+--- a/OAI/NumberTheory/PrimeGaps/WeightMoments.lean
++++ b/OAI/NumberTheory/PrimeGaps/WeightMoments.lean
+@@ -165,7 +165,7 @@
+       average_mono _ _ (fun m _ => by
+         simpa only [Finset.card_univ] using
+           (fourth_power_sum_le Finset.univ (fun j => f j X m)))
+-    _ = _ := by rw [average_const_mul,average_finset_sum]
++    _ = _ := by rw [average_const_mul,average_finsetSum]
+ 
+ theorem orderedWeight_fourth_bound {tau lam : ℝ} {k : ℕ}
+     (f : (j : ℕ) → (Fin j → ℝ) → ℝ) (hf : AdmissibleFamily tau k f)
+diff -ruN a/OAI/NumberTheory/PrimeGaps/ZeroFreeBounds.lean b/OAI/NumberTheory/PrimeGaps/ZeroFreeBounds.lean
+--- a/OAI/NumberTheory/PrimeGaps/ZeroFreeBounds.lean
++++ b/OAI/NumberTheory/PrimeGaps/ZeroFreeBounds.lean
+@@ -16,7 +16,7 @@
+     (hp : ∀ n,f (q+n)=f n) (hz : ∑ n∈range q,f n=0)
+     (hb : ∀ n,‖f n‖≤D) (N : ℕ) : ‖∑ n∈range N,f n‖≤q*D := by
+   induction N using Nat.strong_induction_on with
+-  | h N ih =>
++  | ind N ih =>
+     by_cases hN : N<q
+     · calc
+         _ ≤ ∑ n∈range N,‖f n‖ := norm_sum_le _ _
+diff -ruN a/PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean b/PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean
+--- a/PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean
++++ b/PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import Mathlib.NumberTheory.AbelSummation
++public import Mathlib.MeasureTheory.Function.Floor
+ 
+ @[expose] public section
+ 
+@@ -15,7 +16,8 @@
+ @[fun_prop]
+ lemma aestronglyMeasurable_B1 : AEStronglyMeasurable B1 := by
+   unfold B1
+-  fun_prop
++  exact (((measurable_id.sub ((measurable_from_nat (f := fun n : ℕ => (n : ℝ))).comp
++    Nat.measurable_floor)).sub measurable_const)).aestronglyMeasurable
+ 
+ lemma abs_B1_le_half {x : ℝ} (hx : 0 ≤ x) : |B1 x| ≤ 1 / 2 := by
+   unfold B1
+diff -ruN a/PrimeNumberTheoremAnd/Erdos970/MertensClassical.lean b/PrimeNumberTheoremAnd/Erdos970/MertensClassical.lean
+--- a/PrimeNumberTheoremAnd/Erdos970/MertensClassical.lean
++++ b/PrimeNumberTheoremAnd/Erdos970/MertensClassical.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import Mathlib.Algebra.Order.Field.GeomSum
++public import Mathlib.Algebra.Order.Floor.Semifield
+ public import Mathlib.Analysis.SumIntegralComparisons
+ public import Mathlib.NumberTheory.Chebyshev
+ public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+@@ -9,7 +10,7 @@
+ public import Mathlib.NumberTheory.Harmonic.GammaDeriv
+ public import Mathlib.Analysis.Asymptotics.Lemmas
+ public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+-public import Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic
++public import Mathlib.Analysis.SpecialFunctions.Integrability.Log
+ public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+ public import Mathlib.NumberTheory.EulerProduct.ExpLog
+ public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+@@ -1111,7 +1112,7 @@
+     set A : Set ℝ := Set.Ioi (1:ℝ) ∩ Set.Ici (d:ℝ) with hA
+     have hae : A =ᵐ[volume] Set.Ioi (d:ℝ) := by
+       have h1 : A =ᵐ[volume] (Set.Ici (1:ℝ) ∩ Set.Ici (d:ℝ) : Set ℝ) :=
+-        MeasureTheory.ae_eq_set_inter MeasureTheory.Ioi_ae_eq_Ici (ae_eq_refl _)
++        MeasureTheory.ae_eq_set_inter MeasureTheory.Ioi_ae_eq_Ici Filter.EventuallyEqSet.rfl
+       rw [Set.Ici_inter_Ici, max_eq_right hdR] at h1
+       exact h1.trans MeasureTheory.Ioi_ae_eq_Ici.symm
+     rw [MeasureTheory.setIntegral_congr_set hae]
+@@ -1129,7 +1130,7 @@
+         (volume.restrict (Set.Ioi (1:ℝ)))
+       ↔ MeasureTheory.IntegrableOn ((Set.Ici (d:ℝ)).indicator fun x => x ^ (-s))
+           (Set.Ioi (1:ℝ)) volume from Iff.rfl,
+-      MeasureTheory.integrableOn_indicator_iff measurableSet_Ici]
++      MeasureTheory.integrableOn_indicator_iff measurableSet_Ici.nullMeasurableSet]
+     apply MeasureTheory.IntegrableOn.mono_set
+       (integrableOn_Ioi_rpow_of_lt (by linarith : (-s:ℝ) < -1) (by norm_num : (0:ℝ) < 1/2))
+     intro x hx
+@@ -1784,10 +1785,12 @@
+ 
+ lemma tsum_primes_eq_tsum_ite (f : ℕ → ℝ) :
+     ∑' (n : Nat.Primes), f n = ∑' (n : ℕ), if n.Prime then f n else 0 := by
+-  convert! _root_.tsum_subtype Nat.Prime f using 2
+-  ext
+-  simp [Set.indicator]
+-  congr
++  rw [← Subtype.val_injective.tsum_eq (f := fun n : ℕ => if n.Prime then f n else 0)]
++  · exact tsum_congr fun p => by simp [p.2]
++  · intro n hn
++    by_cases h : n.Prime
++    · exact ⟨⟨n, h⟩, rfl⟩
++    · simp [Function.mem_support, h] at hn
+ 
+ lemma tsum_M_eq_f_eq_tsum :
+     -∑' (n : ℕ), M_eq_f n = ∑' p : ℕ, if p.Prime then log (1 - 1 / p) + 1 / p else 0 := by

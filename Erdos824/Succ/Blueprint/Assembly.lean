@@ -1,5 +1,9 @@
-import Erdos824.Succ.Blueprint.Extraction
-import Erdos821.P1.ClassicalInputs
+module
+
+public import Erdos824.Succ.Blueprint.Extraction
+public import Erdos821.P1.ClassicalInputs
+
+@[expose] public section
 
 /-!
 # The successor supply from the package interfaces

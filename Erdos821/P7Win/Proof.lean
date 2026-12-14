@@ -1,6 +1,10 @@
-import Erdos821.Blueprint.Classical
-import Erdos821.P7.PrimeWindowTask
-import OAI.NumberTheory.PrimeGaps.Main
+module
+
+public import Erdos821.Blueprint.Classical
+public import Erdos821.P7.PrimeWindowTask
+public import OAI.NumberTheory.PrimeGaps.Main
+
+@[expose] public section
 
 set_option maxHeartbeats 1000000
 

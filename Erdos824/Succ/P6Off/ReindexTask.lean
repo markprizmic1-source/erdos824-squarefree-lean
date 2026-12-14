@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.Determinant
+module
+
+public import Erdos824.Succ.P6Off.Determinant
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

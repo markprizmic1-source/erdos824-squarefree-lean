@@ -26,6 +26,20 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound`; see [Verification/Squarefre
 
 Added by Mark Vladimir Prizmic with the assistance of Claude (Anthropic).
 
+### Lean v4.36.0 port (Palomar package)
+
+This branch ports the whole development, including Yao Xu's files, the 71 OpenAI modules it imports
+(`OAI/`) and two PrimeNumberTheoremAnd modules (`PrimeNumberTheoremAnd/`), from Lean v4.34.1 to Lean
+and Mathlib v4.36.0, with every file in the module system, so that Palomar can register the result.
+`Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` are the Palomar package
+for `Erdos824.erdos_824_squarefree`. No statement was changed; see [PORTING.md](PORTING.md) and
+[PORTING.patch](PORTING.patch).
+
+```
+lake exe cache get
+lake build Challenge Solution Verification
+```
+
 ---
 
 # Coprime pairs with equal divisor sums in Lean 4

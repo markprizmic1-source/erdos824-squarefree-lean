@@ -1,4 +1,8 @@
-import Erdos821.P8.DensityPerturbation
+module
+
+public import Erdos821.P8.DensityPerturbation
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

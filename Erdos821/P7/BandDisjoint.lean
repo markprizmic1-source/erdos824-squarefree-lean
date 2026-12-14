@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Candidate
+module
+
+public import Erdos821.Blueprint.Candidate
+
+@[expose] public section
 
 noncomputable section
 

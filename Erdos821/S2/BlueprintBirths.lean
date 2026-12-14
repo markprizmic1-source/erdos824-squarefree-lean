@@ -1,5 +1,9 @@
-import Erdos821.Blueprint.Graph
-import Erdos821.S2.RankCount
+module
+
+public import Erdos821.Blueprint.Graph
+public import Erdos821.S2.RankCount
+
+@[expose] public section
 
 /-! Exact P3 blueprint exports for the equality-rank combinatorics. -/
 

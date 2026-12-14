@@ -1,4 +1,8 @@
-import Erdos821.S9Mask.Harmonic
+module
+
+public import Erdos821.S9Mask.Harmonic
+
+@[expose] public section
 
 /-! The literal `harmonicP` sum factors over groups and dominates the full Euler product. -/
 

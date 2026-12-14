@@ -1,9 +1,13 @@
+module
+
 -- Port of Shisheng Li and Zhong Zhuang, `daizisheng/erdos-824`.
 -- Source commit: `b4b7099bb8ab9c1c7fc61dae18a73cdbe503fe5a`; MIT License.
 -- Modified copy (December 2026): the count `h` requires `a`, `b` squarefree instead of coprime.
 
-import Erdos824.LiZhuangSq.Core
-import Erdos824.LiZhuangSq.Analytic
+public import Erdos824.LiZhuangSq.Core
+public import Erdos824.LiZhuangSq.Analytic
+
+@[expose] public section
 
 
 /-!

@@ -1,4 +1,8 @@
-import Erdos821.S2Phys.PhysicalPathExpansion
+module
+
+public import Erdos821.S2Phys.PhysicalPathExpansion
+
+@[expose] public section
 
 /-! Identification of the literal root-moment path expansion with
 `closedPhysicalExpression`, and the proof of `PhysicalPathExpansionTask`. -/

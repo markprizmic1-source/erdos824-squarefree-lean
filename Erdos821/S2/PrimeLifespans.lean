@@ -1,4 +1,8 @@
-import Erdos821.S2.LifespanAlgebra
+module
+
+public import Erdos821.S2.LifespanAlgebra
+
+@[expose] public section
 
 /-! The active-prime part of the exact lifespan expansion. -/
 

@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.Rough
+module
+
+public import Erdos824.Succ.P6Off.Rough
+
+@[expose] public section
 noncomputable section
 open Filter
 

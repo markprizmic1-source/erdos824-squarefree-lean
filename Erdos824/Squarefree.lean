@@ -1,7 +1,11 @@
-import Erdos824.SquarefreeChallenge
-import Erdos824.Bridge
-import Erdos824.Final
-import Erdos824.LiZhuangSq.Main
+module
+
+public import Erdos824.SquarefreeChallenge
+public import Erdos824.Bridge
+public import Erdos824.Final
+public import Erdos824.LiZhuangSq.Main
+
+@[expose] public section
 
 /-!
 # Erdős Problem 824, squarefree variant

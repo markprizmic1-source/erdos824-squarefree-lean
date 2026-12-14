@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.Localizer
+module
+
+public import Erdos824.Succ.P6Off.Localizer
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 

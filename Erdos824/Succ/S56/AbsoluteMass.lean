@@ -1,5 +1,9 @@
-import Erdos824.Succ.S56.DiagonalMoments
-import Erdos824.Succ.S56.WeightBound
+module
+
+public import Erdos824.Succ.S56.DiagonalMoments
+public import Erdos824.Succ.S56.WeightBound
+
+@[expose] public section
 noncomputable section
 open Filter
 open scoped BigOperators

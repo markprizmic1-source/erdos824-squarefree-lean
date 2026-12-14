@@ -1,14 +1,18 @@
-import Erdos824.Succ.S56.SlotSplitTasks
-import Erdos824.Succ.S56.Separated
-import Erdos821.S56.BlueprintInvariant
-import Erdos821.S56.SlotProduct
-import Erdos824.Succ.S56.AllocationRange
-import Erdos821.S56.CoefficientSplit
-import Erdos821.S56.ProcessedSlots
-import Erdos821.S56.Allocation
-import Erdos821.S56.GroupFreeDivision
-import Erdos821.S56.SumCoefficientTask
-import Erdos821.P6Sum.SumCoefficientTask
+module
+
+public import Erdos824.Succ.S56.SlotSplitTasks
+public import Erdos824.Succ.S56.Separated
+public import Erdos821.S56.BlueprintInvariant
+public import Erdos821.S56.SlotProduct
+public import Erdos824.Succ.S56.AllocationRange
+public import Erdos821.S56.CoefficientSplit
+public import Erdos821.S56.ProcessedSlots
+public import Erdos821.S56.Allocation
+public import Erdos821.S56.GroupFreeDivision
+public import Erdos821.S56.SumCoefficientTask
+public import Erdos821.P6Sum.SumCoefficientTask
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

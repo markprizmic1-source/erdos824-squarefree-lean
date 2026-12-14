@@ -1,4 +1,8 @@
-import Erdos821.P8.ProxySupport
+module
+
+public import Erdos821.P8.ProxySupport
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

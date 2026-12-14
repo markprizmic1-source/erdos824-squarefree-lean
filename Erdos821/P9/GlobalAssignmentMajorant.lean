@@ -1,5 +1,9 @@
-import Erdos821.P9.GlobalMarks
-import Erdos821.P9.PermissionMask
+module
+
+public import Erdos821.P9.GlobalMarks
+public import Erdos821.P9.PermissionMask
+
+@[expose] public section
 
 open scoped BigOperators
 

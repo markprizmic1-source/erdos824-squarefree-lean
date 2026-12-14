@@ -1,4 +1,8 @@
-import Erdos821.S2.CountableSchur
+module
+
+public import Erdos821.S2.CountableSchur
+
+@[expose] public section
 
 /-! Schur control by a finite mixture of reversible probability transition laws. -/
 

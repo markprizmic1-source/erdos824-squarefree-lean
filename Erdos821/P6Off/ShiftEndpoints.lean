@@ -1,5 +1,9 @@
-import Erdos821.P6Off.Endpoint
-import Erdos821.P6Off.Twists
+module
+
+public import Erdos821.P6Off.Endpoint
+public import Erdos821.P6Off.Twists
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

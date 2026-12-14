@@ -1,6 +1,10 @@
-import Erdos821.S56.GroupTailFinite
-import Erdos821.S56.HarmonicQBound
-import Erdos821.P6Mass.Mass
+module
+
+public import Erdos821.S56.GroupTailFinite
+public import Erdos821.S56.HarmonicQBound
+public import Erdos821.P6Mass.Mass
+
+@[expose] public section
 
 noncomputable section
 open Filter

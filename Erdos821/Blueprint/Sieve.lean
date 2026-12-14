@@ -1,4 +1,8 @@
-import Erdos821.Blueprint.Classical
+module
+
+public import Erdos821.Blueprint.Classical
+
+@[expose] public section
 
 /-! P2: the block sieve, including its coefficient and level certificates. -/
 noncomputable section

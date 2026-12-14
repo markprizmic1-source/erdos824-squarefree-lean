@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.Structure
+module
+
+public import Erdos821.P3Clean.Structure
+
+@[expose] public section
 
 /-! Probability normalization of the original auxiliary laws. -/
 

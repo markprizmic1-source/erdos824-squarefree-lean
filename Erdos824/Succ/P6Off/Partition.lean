@@ -1,6 +1,10 @@
-import Erdos824.Succ.P6Off.DyadicScales
-import Erdos824.Succ.P6Off.PulledRange
-import Erdos824.Succ.P6Off.ReindexTask
+module
+
+public import Erdos824.Succ.P6Off.DyadicScales
+public import Erdos824.Succ.P6Off.PulledRange
+public import Erdos824.Succ.P6Off.ReindexTask
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

@@ -1,5 +1,9 @@
-import Erdos821.P8Np.ActualTestNonprincipal
-import Erdos821.P8.DiscrepancyAssembly
+module
+
+public import Erdos821.P8Np.ActualTestNonprincipal
+public import Erdos821.P8.DiscrepancyAssembly
+
+@[expose] public section
 
 noncomputable section
 

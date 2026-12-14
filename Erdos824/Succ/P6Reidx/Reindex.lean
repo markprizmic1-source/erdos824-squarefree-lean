@@ -1,8 +1,12 @@
-import Erdos821.Blueprint.Analytic
-import Erdos824.Succ.S56.Determinant
-import Erdos824.Succ.S56.DeterminantConverse
-import Erdos824.Succ.S56.DeterminantExistence
-import Erdos824.Succ.S56.BlueprintDeterminant
+module
+
+public import Erdos821.Blueprint.Analytic
+public import Erdos824.Succ.S56.Determinant
+public import Erdos824.Succ.S56.DeterminantConverse
+public import Erdos824.Succ.S56.DeterminantExistence
+public import Erdos824.Succ.S56.BlueprintDeterminant
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

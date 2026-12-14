@@ -1,4 +1,8 @@
-import Erdos821.P8.ProxyCells
+module
+
+public import Erdos821.P8.ProxyCells
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

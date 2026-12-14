@@ -1,6 +1,10 @@
-import Erdos824.Succ.S56.SlotFrequencies
-import Erdos821.S56.GeometricScales
-import Erdos821.S56.SplittingScale
+module
+
+public import Erdos824.Succ.S56.SlotFrequencies
+public import Erdos821.S56.GeometricScales
+public import Erdos821.S56.SplittingScale
+
+@[expose] public section
 
 noncomputable section
 open Filter

@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.PreCauchyError
-import Erdos821.S56.RoughDivisorBound
+module
+
+public import Erdos824.Succ.P6Off.PreCauchyError
+public import Erdos821.S56.RoughDivisorBound
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

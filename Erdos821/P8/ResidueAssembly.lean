@@ -1,5 +1,9 @@
-import Erdos821.P8Res.RoughResidueInterval
-import Erdos821.P8.ProxyAssembly
+module
+
+public import Erdos821.P8Res.RoughResidueInterval
+public import Erdos821.P8.ProxyAssembly
+
+@[expose] public section
 
 noncomputable section
 

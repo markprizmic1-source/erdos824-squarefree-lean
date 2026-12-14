@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanLifecycle
+module
+
+public import Erdos821.S2.SpanLifecycle
+
+@[expose] public section
 
 /-! The forward classification of a literal distinct history into prime spans. -/
 

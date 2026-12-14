@@ -1,4 +1,8 @@
-import Erdos821.S2.Definitions
+module
+
+public import Erdos821.S2.Definitions
+
+@[expose] public section
 
 /-! Equality-rank combinatorics for the distinct-birth expansion. -/
 

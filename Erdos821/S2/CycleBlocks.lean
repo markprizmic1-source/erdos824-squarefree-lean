@@ -1,4 +1,8 @@
-import Erdos821.S2.Definitions
+module
+
+public import Erdos821.S2.Definitions
+
+@[expose] public section
 
 /-! Cycle supports as disjoint blocks of birth addresses. -/
 

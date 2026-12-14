@@ -1,5 +1,9 @@
-import Erdos821.P7Char.Task
-import Erdos821.S56.CharacterCongruence
+module
+
+public import Erdos821.P7Char.Task
+public import Erdos821.S56.CharacterCongruence
+
+@[expose] public section
 
 /-! Character orthogonality for `d ∣ 2u+1` and reduction of nonprincipal characters
 modulo `d` to primitive characters modulo conductors `f ∣ d`, `f > 1`. -/

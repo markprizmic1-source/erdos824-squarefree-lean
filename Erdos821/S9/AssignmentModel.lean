@@ -1,4 +1,8 @@
-import Erdos821.S9.EulerTasks
+module
+
+public import Erdos821.S9.EulerTasks
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

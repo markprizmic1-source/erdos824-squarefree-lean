@@ -1,7 +1,11 @@
-import Erdos821.P7.Positivity
-import Erdos821.P6Mass.Mass
-import Erdos821.S56.Rankin
-import Erdos821.S56.GeometricScales
+module
+
+public import Erdos821.P7.Positivity
+public import Erdos821.P6Mass.Mass
+public import Erdos821.S56.Rankin
+public import Erdos821.S56.GeometricScales
+
+@[expose] public section
 
 noncomputable section
 open Filter

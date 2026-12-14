@@ -1,6 +1,10 @@
-import Erdos821.P3Clean.ControlledKernel
-import Erdos821.P3Clean.SymmetricFibre
-import Erdos821.P3Clean.MassPositivity
+module
+
+public import Erdos821.P3Clean.ControlledKernel
+public import Erdos821.P3Clean.SymmetricFibre
+public import Erdos821.P3Clean.MassPositivity
+
+@[expose] public section
 
 /-! Transfer the symmetrized big Fourier bounds to the literal conditioned family. -/
 

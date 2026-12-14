@@ -1,4 +1,8 @@
-import Erdos821.S2.HistorySizes
+module
+
+public import Erdos821.S2.HistorySizes
+
+@[expose] public section
 
 /-! Index multiplicities and zero counts used for local damping cancellation. -/
 

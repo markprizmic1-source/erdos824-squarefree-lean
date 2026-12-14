@@ -1,5 +1,9 @@
-import Erdos821.S56.MultiplicityTasks
-import Erdos821.P6Slot.SlotMultiplicity
+module
+
+public import Erdos821.S56.MultiplicityTasks
+public import Erdos821.P6Slot.SlotMultiplicity
+
+@[expose] public section
 
 namespace Erdos824.Succ.S56Core
 open Erdos821.S56Core

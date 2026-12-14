@@ -1,7 +1,11 @@
-import Erdos821.P7.BandGeometryTask
-import Erdos821.P7.LastBand
-import Erdos821.P7.BandDisjoint
-import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+module
+
+public import Erdos821.P7.BandGeometryTask
+public import Erdos821.P7.LastBand
+public import Erdos821.P7.BandDisjoint
+public import PrimeNumberTheoremAnd.Erdos970.MertensClassical
+
+@[expose] public section
 
 /-! Dyadic prime groups for the candidate geometry: elementary interval facts
 and the reciprocal-mass estimate. -/

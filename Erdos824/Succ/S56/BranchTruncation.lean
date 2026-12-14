@@ -1,6 +1,10 @@
-import Erdos824.Succ.S56.FourierCost
-import Erdos821.S56.ProductError
-import Erdos824.Succ.S56.FrequencyBound
+module
+
+public import Erdos824.Succ.S56.FourierCost
+public import Erdos821.S56.ProductError
+public import Erdos824.Succ.S56.FrequencyBound
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped BigOperators

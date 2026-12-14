@@ -1,5 +1,9 @@
-import Erdos821.P8.RoughProxyDensity
-import Erdos824.Succ.P8.CofactorGeometry
+module
+
+public import Erdos821.P8.RoughProxyDensity
+public import Erdos824.Succ.P8.CofactorGeometry
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

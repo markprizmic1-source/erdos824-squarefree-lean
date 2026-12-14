@@ -1,4 +1,8 @@
-import Erdos821.S2.SpanGhostWeightTask
+module
+
+public import Erdos821.S2.SpanGhostWeightTask
+
+@[expose] public section
 
 /-! The factorial-normalized local ghost coefficient, factored by prime spans. -/
 

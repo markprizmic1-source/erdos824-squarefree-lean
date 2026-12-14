@@ -1,4 +1,8 @@
-import Erdos824.Succ.S10.BalancedTasks
+module
+
+public import Erdos824.Succ.S10.BalancedTasks
+
+@[expose] public section
 
 /-! Finite-sum bookkeeping for the balanced prime-to-proxy replacements. -/
 noncomputable section
@@ -121,7 +125,7 @@ theorem windowPair_eq_fullPair (C : CandidateData) (x : ℝ) (jstar : ℕ)
   intro m _
   unfold cut
   by_cases hm : lo ≤ (m : ℝ) ∧ (m : ℝ) ≤ hi
-  · simp only [if_pos hm]
+  · simp only [if_pos hm, and_self]
     apply Finset.sum_congr rfl
     intro n _
     split_ifs <;> simp

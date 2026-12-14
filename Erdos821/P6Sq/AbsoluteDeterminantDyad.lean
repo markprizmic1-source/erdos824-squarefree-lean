@@ -1,7 +1,11 @@
-import Erdos821.P6Sq.EndpointSquareTask
-import Erdos821.P6Off.ShiftEndpoints
-import Erdos821.P6Off.Rough
-import Erdos821.P6Off.Discrepancy
+module
+
+public import Erdos821.P6Sq.EndpointSquareTask
+public import Erdos821.P6Off.ShiftEndpoints
+public import Erdos821.P6Off.Rough
+public import Erdos821.P6Off.Discrepancy
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators
@@ -35,35 +39,35 @@ def AbsoluteDeterminantDyadTask : Prop :=
         absoluteDeterminantDyad P G x U Z lo hi rho sigma N k psi c alpha ≤
           K * Z * L x ^ C'
 
-private def normSeq (a : ℕ → ℂ) : ℕ → ℂ := fun n => (‖a n‖ : ℂ)
+def normSeq (a : ℕ → ℂ) : ℕ → ℂ := fun n => (‖a n‖ : ℂ)
 
-private def absCoreReal (x lo hi : ℝ) (c : ℕ → ℂ) (t : ℕ) : ℝ :=
+def absCoreReal (x lo hi : ℝ) (c : ℕ → ℂ) (t : ℕ) : ℝ :=
   ∑ pr ∈ t.divisorsAntidiagonal,
     if lo ≤ (pr.1 : ℝ) ∧ (pr.1 : ℝ) ≤ hi ∧ rough (W x) pr.1 then ‖c pr.2‖ else 0
 
-private def absHReal (P : Geometry) (G : PrimeGroups) (x lo hi : ℝ)
+def absHReal (P : Geometry) (G : PrimeGroups) (x lo hi : ℝ)
     (c : ℕ → ℂ) (n : ℕ) : ℝ :=
   markWeight G P.q (fun _ => P.ell) n * absCoreReal x lo hi c (groupFreePart G n)
 
-private def absFactor (U : ℝ) (c alpha : ℕ → ℂ) (P : Geometry) (G : PrimeGroups)
+def absFactor (U : ℝ) (c alpha : ℕ → ℂ) (P : Geometry) (G : PrimeGroups)
     (x lo hi : ℝ) (n : ℕ) : ℝ :=
   ∑ m ∈ dyad U, if m ∣ n then ‖alpha m‖ * absHReal P G x lo hi c (n / m) else 0
 
-private theorem absCoreReal_nonneg (x lo hi : ℝ) (c : ℕ → ℂ) (t : ℕ) :
+theorem absCoreReal_nonneg (x lo hi : ℝ) (c : ℕ → ℂ) (t : ℕ) :
     0 ≤ absCoreReal x lo hi c t := by
   unfold absCoreReal
   apply Finset.sum_nonneg
   intro pr hpr
   split_ifs <;> positivity
 
-private theorem absHReal_nonneg (P : Geometry) (G : PrimeGroups) (x lo hi : ℝ)
+theorem absHReal_nonneg (P : Geometry) (G : PrimeGroups) (x lo hi : ℝ)
     (hG : Admissible P x G) (c : ℕ → ℂ) (n : ℕ) :
     0 ≤ absHReal P G x lo hi c n := by
   unfold absHReal
   exact mul_nonneg (Erdos821.P6Sq.markWeight_nonneg P G x hG n)
     (absCoreReal_nonneg x lo hi c _)
 
-private theorem hCoefficient_norm_le_absHReal (P : Geometry) (G : PrimeGroups)
+theorem hCoefficient_norm_le_absHReal (P : Geometry) (G : PrimeGroups)
     (x lo hi rho sigma : ℝ) (hG : Admissible P x G) (c : ℕ → ℂ) (n : ℕ) :
     ‖hCoefficient P G x lo hi rho sigma c n‖ ≤ absHReal P G x lo hi c n := by
   have hw := Erdos821.P6Sq.markWeight_nonneg P G x hG n
@@ -87,7 +91,7 @@ private theorem hCoefficient_norm_le_absHReal (P : Geometry) (G : PrimeGroups)
   rw [Erdos821.P5Core.norm_mellin, hw', one_mul]
   exact mul_le_mul_of_nonneg_left hcore hw
 
-private theorem hCoefficient_normSeq_eq_absHReal (P : Geometry) (G : PrimeGroups)
+theorem hCoefficient_normSeq_eq_absHReal (P : Geometry) (G : PrimeGroups)
     (x lo hi : ℝ) (hG : Admissible P x G) (c : ℕ → ℂ) (n : ℕ) :
     hCoefficient P G x lo hi 0 0 (normSeq c) n = (absHReal P G x lo hi c n : ℂ) := by
   have hcore : roughCore x lo hi 0 (normSeq c) (groupFreePart G n) =
@@ -102,7 +106,7 @@ private theorem hCoefficient_normSeq_eq_absHReal (P : Geometry) (G : PrimeGroups
     simp [Erdos821.Blueprint.Analytic.mellin], hcore]
   simp only [Complex.ofReal_mul, one_mul]
 
-private theorem absFactor_nonneg (U : ℝ) (c alpha : ℕ → ℂ) (P : Geometry)
+theorem absFactor_nonneg (U : ℝ) (c alpha : ℕ → ℂ) (P : Geometry)
     (G : PrimeGroups) (x lo hi : ℝ) (hG : Admissible P x G) (n : ℕ) :
     0 ≤ absFactor U c alpha P G x lo hi n := by
   unfold absFactor
@@ -112,7 +116,7 @@ private theorem absFactor_nonneg (U : ℝ) (c alpha : ℕ → ℂ) (P : Geometry
   · exact mul_nonneg (norm_nonneg _) (absHReal_nonneg P G x lo hi hG c (n / m))
   · exact le_rfl
 
-private theorem absFactor_endpoint_eq (P : Geometry) (G : PrimeGroups)
+theorem absFactor_endpoint_eq (P : Geometry) (G : PrimeGroups)
     (x U lo hi : ℝ) (hU : 0 < U) (hG : Admissible P x G)
     (hxL : 1 ≤ L x) (c alpha : ℕ → ℂ) (n : ℕ) (hn : n ≠ 0)
     (hfree : ∀ m, normSeq alpha m ≠ 0 → GroupFree G m) :
@@ -199,7 +203,7 @@ private theorem absFactor_endpoint_eq (P : Geometry) (G : PrimeGroups)
             hCoefficient P G x lo hi 0 0 (normSeq c) (n / m) := hfactor
     _ = endpoint G x F n * (markWeight G P.q (fun _ => P.ell) n : ℂ) := hanti.symm
 
-private theorem absFactor_eq_endpoint_norm (P : Geometry) (G : PrimeGroups)
+theorem absFactor_eq_endpoint_norm (P : Geometry) (G : PrimeGroups)
     (x U lo hi : ℝ) (hU : 0 < U) (hG : Admissible P x G)
     (hxL : 1 ≤ L x) (c alpha : ℕ → ℂ) (n : ℕ) (hn : n ≠ 0)
     (hfree : ∀ m, normSeq alpha m ≠ 0 → GroupFree G m) :
@@ -217,7 +221,7 @@ private theorem absFactor_eq_endpoint_norm (P : Geometry) (G : PrimeGroups)
           1 (by norm_num) 1) n * (markWeight G P.q (fun _ => P.ell) n : ℂ)‖ := by
       rw [hEq]
 
-private theorem absCross_pair_le (P : Geometry) (G : PrimeGroups)
+theorem absCross_pair_le (P : Geometry) (G : PrimeGroups)
     (x U lo hi rho sigma : ℝ) (hG : Admissible P x G) (c alpha : ℕ → ℂ)
     (z : ℕ) (k : ℤ) (hzshift : 0 < (z : ℤ) + k)
     (z' : ℕ) (hz' : z' = ((z : ℤ) + k).toNat) :

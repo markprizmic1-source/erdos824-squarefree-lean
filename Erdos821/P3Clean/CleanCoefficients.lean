@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.LiteralClean
+module
+
+public import Erdos821.P3Clean.LiteralClean
+
+@[expose] public section
 
 /-! Signed clean coefficients after the exact small normalization. -/
 

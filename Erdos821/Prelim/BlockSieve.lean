@@ -1,5 +1,9 @@
-import Mathlib
-import Erdos821.Prelim.SieveCalculus
+module
+
+public import Mathlib
+public import Erdos821.Prelim.SieveCalculus
+
+@[expose] public section
 
 /-!
 # Block sieve, pointwise assembly (`lem:sieve`, "more precisely" part)

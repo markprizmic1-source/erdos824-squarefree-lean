@@ -1,5 +1,9 @@
-import Erdos821.P7Char.LargeConductor
-import Erdos824.Succ.P7Char.Orthogonality
+module
+
+public import Erdos821.P7Char.LargeConductor
+public import Erdos824.Succ.P7Char.Orthogonality
+
+@[expose] public section
 
 /-! Deterministic assembly for one `x`: the summed nonprincipal differences are bounded by
 the small-conductor and large-conductor contributions. -/

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Finite alternating kernel chains: path sums and weighted operator-norm composition. -/
 

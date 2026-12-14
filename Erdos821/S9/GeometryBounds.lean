@@ -1,4 +1,8 @@
-import Erdos821.S9.AssignmentMoments
+module
+
+public import Erdos821.S9.AssignmentMoments
+
+@[expose] public section
 
 noncomputable section
 open Filter

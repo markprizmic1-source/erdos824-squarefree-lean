@@ -1,4 +1,8 @@
-import Erdos821.P4Probe.Anova
+module
+
+public import Erdos821.P4Probe.Anova
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped BigOperators

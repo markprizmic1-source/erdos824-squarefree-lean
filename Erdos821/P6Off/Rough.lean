@@ -1,4 +1,8 @@
-import Erdos821.P6Off.Determinant
+module
+
+public import Erdos821.P6Off.Determinant
+
+@[expose] public section
 
 noncomputable section
 open Filter

@@ -1,4 +1,8 @@
-import Erdos821.S56.SlotBounds
+module
+
+public import Erdos821.S56.SlotBounds
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

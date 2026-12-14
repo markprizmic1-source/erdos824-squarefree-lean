@@ -1,4 +1,8 @@
-import Erdos821.P5Energy.Additive
+module
+
+public import Erdos821.P5Energy.Additive
+
+@[expose] public section
 
 /-! Derivative bounds for the dilated Fourier amplitude and the resulting decay of the
 `u`-Fourier transform of the compact Mellin amplitude product. -/

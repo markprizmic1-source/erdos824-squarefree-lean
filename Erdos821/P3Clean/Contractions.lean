@@ -1,4 +1,8 @@
-import Erdos821.S2.EdgeTasks
+module
+
+public import Erdos821.S2.EdgeTasks
+
+@[expose] public section
 
 /-! Contractions in the finite-support formulation of the clean norm. -/
 

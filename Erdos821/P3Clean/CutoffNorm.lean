@@ -1,6 +1,10 @@
-import Erdos821.P3Clean.SmallAverage
-import Erdos821.P3Clean.ConditionedNorm
-import Erdos821.P3Clean.Damping
+module
+
+public import Erdos821.P3Clean.SmallAverage
+public import Erdos821.P3Clean.ConditionedNorm
+public import Erdos821.P3Clean.Damping
+
+@[expose] public section
 
 /-! The finite conditioned estimate controls the original projected clean memory kernel. -/
 

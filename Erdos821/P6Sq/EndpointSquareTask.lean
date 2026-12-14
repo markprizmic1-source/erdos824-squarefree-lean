@@ -1,7 +1,11 @@
-import Erdos821.Blueprint.Analytic
-import Erdos821.Classical.DivisorMoments
-import Erdos821.P5.Basic
-import Erdos821.Leaves.MarkSup
+module
+
+public import Erdos821.Blueprint.Analytic
+public import Erdos821.Classical.DivisorMoments
+public import Erdos821.P5.Basic
+public import Erdos821.Leaves.MarkSup
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

@@ -1,4 +1,8 @@
-import Erdos824.Succ.S10Prime.Basic
+module
+
+public import Erdos824.Succ.S10Prime.Basic
+
+@[expose] public section
 
 /-! Two Type II prime-to-proxy replacements in the balanced window (paper §7,
 balanced composites). The first prime indicator is replaced using Type II with
@@ -311,7 +315,7 @@ theorem BalancedWindowPrimeTask_proof : BalancedWindowPrimeTask := by
     intro n
     simp only [hp_def, hR, cut]
     by_cases hw : lo ≤ (n : ℝ) ∧ (n : ℝ) ≤ hi
-    · simp only [if_pos hw]
+    · simp only [if_pos hw, and_self]
       unfold proxy
       by_cases hr : Analytic.rough (Analytic.W x) n
       · simp only [if_pos hr, mul_one]

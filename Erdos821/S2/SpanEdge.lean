@@ -1,5 +1,9 @@
-import Erdos821.S2.SpanGhost
-import Erdos821.S2.PhysicalCompatibility
+module
+
+public import Erdos821.S2.SpanGhost
+public import Erdos821.S2.PhysicalCompatibility
+
+@[expose] public section
 
 /-! Transfer masks and old-index injections reconstructed from prime lifespans. -/
 

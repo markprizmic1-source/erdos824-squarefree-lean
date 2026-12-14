@@ -1,6 +1,10 @@
-import Erdos824.Succ.S56.SeparatedBranchBound
-import Erdos824.Succ.S56.ExpansionBound
-import Erdos824.Succ.S56.ProcessedCoefficientBound
+module
+
+public import Erdos824.Succ.S56.SeparatedBranchBound
+public import Erdos824.Succ.S56.ExpansionBound
+public import Erdos824.Succ.S56.ProcessedCoefficientBound
+
+@[expose] public section
 noncomputable section
 open Filter MeasureTheory
 open scoped BigOperators ContDiff

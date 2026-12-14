@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.Endpoint
-import Erdos824.Succ.P6Off.Twists
+module
+
+public import Erdos824.Succ.P6Off.Endpoint
+public import Erdos824.Succ.P6Off.Twists
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

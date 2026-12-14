@@ -1,5 +1,9 @@
-import Erdos824.Succ.P6Off.Correlation
-import Erdos824.Succ.P6Off.Dyadic
+module
+
+public import Erdos824.Succ.P6Off.Correlation
+public import Erdos824.Succ.P6Off.Dyadic
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators ContDiff
 open Filter

@@ -1,6 +1,10 @@
-import Erdos824.Succ.S56.TypeIISplitAssembly
-import Erdos824.Succ.S56.BlueprintDeterminant
-import Erdos824.Succ.P6Split.Basic
+module
+
+public import Erdos824.Succ.S56.TypeIISplitAssembly
+public import Erdos824.Succ.S56.BlueprintDeterminant
+public import Erdos824.Succ.P6Split.Basic
+
+@[expose] public section
 namespace Erdos824.Succ.S56Core
 
 theorem slot_coefficient_split : SlotCoefficientSplitTask := by

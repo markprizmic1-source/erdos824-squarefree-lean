@@ -1,4 +1,8 @@
-import Erdos821.P7.WindowAverage
+module
+
+public import Erdos821.P7.WindowAverage
+
+@[expose] public section
 
 noncomputable section
 open Filter

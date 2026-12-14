@@ -1,6 +1,10 @@
-import Erdos821.P3Clean.TwistedKernel
-import Erdos821.P3Clean.PermutationSplit
-import Erdos821.P3Clean.BigRefresh
+module
+
+public import Erdos821.P3Clean.TwistedKernel
+public import Erdos821.P3Clean.PermutationSplit
+public import Erdos821.P3Clean.BigRefresh
+
+@[expose] public section
 
 /-! The signed big kernel at the character frequency, with literal density and ban changes. -/
 
@@ -77,7 +81,7 @@ theorem regularCycleKernel_ideal_frequency (A : Model F P J m) (n B : ℕ)
   apply Finset.sum_congr rfl
   intro u _
   by_cases h : (A.pattern v).matchesBig a b ∧ bigBan (A.pattern v) a b u
-  · simp only [if_pos h, bigCleanCoefficient, ht, bigStep_real]
+  · simp only [if_pos h, and_self, bigCleanCoefficient, ht, bigStep_real]
     change _ = _
     have hp : phase (theta * (base * ((A.pattern v).DBig a u : ℝ))) *
         phase (t * ((A.pattern v).DBig a u : ℝ)) =

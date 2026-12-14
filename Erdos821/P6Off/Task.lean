@@ -1,4 +1,8 @@
-import Erdos821.S56.Separated
+module
+
+public import Erdos821.S56.Separated
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators ContDiff

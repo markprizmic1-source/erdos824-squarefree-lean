@@ -1,5 +1,9 @@
-import Erdos821.S2.MemoryGhost
-import Erdos821.Blueprint.Transference
+module
+
+public import Erdos821.S2.MemoryGhost
+public import Erdos821.Blueprint.Transference
+
+@[expose] public section
 
 /-! Frozen independently verifiable P3 helper tasks. -/
 

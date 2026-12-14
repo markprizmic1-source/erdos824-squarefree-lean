@@ -1,7 +1,11 @@
-import Erdos821.P6Off.Convolution
-import Erdos821.P6Off.Discrepancy
-import Erdos821.P6Off.Rough
-import Erdos821.P5.Basic
+module
+
+public import Erdos821.P6Off.Convolution
+public import Erdos821.P6Off.Discrepancy
+public import Erdos821.P6Off.Rough
+public import Erdos821.P5.Basic
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

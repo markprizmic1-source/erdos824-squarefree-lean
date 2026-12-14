@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.ShiftEndpoints
+module
+
+public import Erdos824.Succ.P6Off.ShiftEndpoints
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 attribute [local instance] Classical.propDecidable

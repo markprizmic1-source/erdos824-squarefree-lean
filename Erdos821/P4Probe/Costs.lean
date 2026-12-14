@@ -1,5 +1,9 @@
-import Erdos821.P4Probe.Family
-import Erdos821.P4Char.Basic
+module
+
+public import Erdos821.P4Probe.Family
+public import Erdos821.P4Char.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped BigOperators Classical

@@ -1,4 +1,8 @@
-import Erdos824.Succ.S10.BalancedTasks
+module
+
+public import Erdos824.Succ.S10.BalancedTasks
+
+@[expose] public section
 
 noncomputable section
 open Filter

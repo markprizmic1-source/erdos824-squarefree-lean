@@ -1,4 +1,8 @@
-import Erdos821.P7Char.SmallConductor
+module
+
+public import Erdos821.P7Char.SmallConductor
+
+@[expose] public section
 
 /-! Large conductors: dyadic decomposition of the extracted prime, Fourier separation of
 the cutoff, and the large sieve on dyadic conductor blocks. -/
@@ -45,7 +49,7 @@ theorem bco_norm_le (β : ℕ → ℝ) (hβ : ∀ r, 0 ≤ β r) (h : ℕ) (t : 
 theorem charPoly_continuous {Q : ℕ} (N : ℕ) (a : ℝ → ℕ → ℂ) (ha : ∀ n, Continuous (fun t => a t n))
     (χ : CharacterIndex Q) : Continuous (fun t => charPoly N (a t) χ) := by
   unfold charPoly
-  exact continuous_finset_sum _ (fun n _ => (ha n).mul continuous_const)
+  exact continuous_finsetSum _ (fun n _ => (ha n).mul continuous_const)
 
 theorem charPoly_norm_le {Q : ℕ} (N : ℕ) (a : ℕ → ℂ) (χ : CharacterIndex Q) (c : ℕ → ℝ)
     (hc : ∀ n, ‖a n‖ ≤ c n) : ‖charPoly N a χ‖ ≤ ∑ n ∈ Finset.Icc 1 N, c n := by

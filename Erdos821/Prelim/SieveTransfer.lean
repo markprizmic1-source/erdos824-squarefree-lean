@@ -1,5 +1,9 @@
-import Mathlib
-import Erdos821.Blueprint.Sieve
+module
+
+public import Mathlib
+public import Erdos821.Blueprint.Sieve
+
+@[expose] public section
 
 /-!
 # Sieve transfer: finset prime sets ↔ squarefree divisors (`lem:sieve`)

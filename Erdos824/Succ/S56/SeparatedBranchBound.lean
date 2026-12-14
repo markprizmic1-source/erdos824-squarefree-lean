@@ -1,7 +1,11 @@
-import Erdos824.Succ.S56.PreCauchyTask
-import Erdos824.Succ.S56.SeparatedSaving
-import Erdos824.Succ.S56.PureMultiplicity
-import Erdos821.S56.BandEndpoint
+module
+
+public import Erdos824.Succ.S56.PreCauchyTask
+public import Erdos824.Succ.S56.SeparatedSaving
+public import Erdos824.Succ.S56.PureMultiplicity
+public import Erdos821.S56.BandEndpoint
+
+@[expose] public section
 
 noncomputable section
 open Filter

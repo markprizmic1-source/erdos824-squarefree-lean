@@ -1,4 +1,8 @@
-import Erdos824.Succ.P6Off.PulledCutoff
+module
+
+public import Erdos824.Succ.P6Off.PulledCutoff
+
+@[expose] public section
 noncomputable section
 open scoped BigOperators
 open MeasureTheory

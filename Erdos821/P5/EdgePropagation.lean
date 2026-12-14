@@ -1,4 +1,8 @@
-import Erdos821.P5.EndpointSupport
+module
+
+public import Erdos821.P5.EndpointSupport
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators Classical
@@ -68,7 +72,7 @@ theorem physicalRaw_eq_zero_of_far {F : FixedData} {G : Blueprint.Graph.PrimeGro
     exact (not_lt_of_ge h) hfar
   unfold Model.physicalRaw
   by_cases hp : G.physical (J + F.ell) n a ∧ G.physical (J + F.ell) n' b
-  · simp only [hp, ite_true]
+  · simp only [hp, and_self, ite_true]
     apply Finset.sum_eq_zero
     intro v hv
     apply Finset.sum_eq_zero

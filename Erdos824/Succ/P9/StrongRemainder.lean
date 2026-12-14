@@ -1,5 +1,9 @@
-import Erdos824.Succ.P9.PairSieveData
-import Erdos821.Blueprint.Classical
+module
+
+public import Erdos824.Succ.P9.PairSieveData
+public import Erdos821.Blueprint.Classical
+
+@[expose] public section
 
 open scoped BigOperators
 open Erdos821.P9Core
@@ -11,7 +15,7 @@ attribute [local instance] Classical.propDecidable
 
 open Erdos821.Blueprint
 
-private theorem pairBadCount_le_three_mul (p : ℕ) (belowW banned : Bool) :
+theorem pairBadCount_le_three_mul (p : ℕ) (belowW banned : Bool) :
     pairBadCount p belowW banned ≤ 3 * p := by
   cases belowW <;> cases banned <;> simp [pairBadCount] <;> omega
 

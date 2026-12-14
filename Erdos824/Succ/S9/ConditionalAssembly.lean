@@ -1,7 +1,11 @@
-import Erdos824.Succ.S9.BudgetSummation
-import Erdos821.S9.GeometryBounds
-import Erdos821.S9.NormalizationTask
-import Erdos821.P7.HarmonicPLower
+module
+
+public import Erdos824.Succ.S9.BudgetSummation
+public import Erdos821.S9.GeometryBounds
+public import Erdos821.S9.NormalizationTask
+public import Erdos821.P7.HarmonicPLower
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators

@@ -1,4 +1,8 @@
-import Erdos821.P3Clean.ProductConditioning
+module
+
+public import Erdos821.P3Clean.ProductConditioning
+
+@[expose] public section
 
 /-! The normalized small-conditioning coefficient has exactly the literal edge normalization. -/
 
